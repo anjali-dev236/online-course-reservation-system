@@ -11,6 +11,7 @@ Demo accounts (also listed in README.md):
               rohan.mehta@example.com  / Student@123
 """
 import os
+import secrets
 from datetime import date, datetime, timedelta
 from decimal import Decimal
 
@@ -74,8 +75,18 @@ RESERVATIONS = [
 ]
 
 DEMO_PASSWORD_STUDENT = "Student@123"
-# Public deployments set ADMIN_PASSWORD so the admin area is not open to everyone
-DEMO_PASSWORD_ADMIN = os.getenv("ADMIN_PASSWORD") or "Admin@123"
+
+
+def _admin_password() -> str:
+    """ADMIN_PASSWORD if set; otherwise the demo password locally, or a random one online.
+
+    A public site with no ADMIN_PASSWORD therefore has a locked admin area
+    instead of a well-known password.
+    """
+    configured = os.getenv("ADMIN_PASSWORD")
+    if configured:
+        return configured
+    return secrets.token_urlsafe(32) if os.getenv("FLASK_ENV") == "production" else "Admin@123"
 
 
 def seed_database(force: bool = False) -> None:
@@ -89,7 +100,7 @@ def seed_database(force: bool = False) -> None:
         db.session.add(categories[name])
 
     admin = Admin(username="admin", full_name="System Administrator", email="admin@edureserve.local")
-    admin.set_password(DEMO_PASSWORD_ADMIN)
+    admin.set_password(_admin_password())
     db.session.add(admin)
 
     students = []

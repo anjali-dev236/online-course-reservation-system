@@ -63,5 +63,5 @@ def register(app) -> None:
             "current_student": g.get("student"),
             "current_admin": g.get("admin"),
             "today": date.today(),
-            "show_admin_demo": not os.getenv("ADMIN_PASSWORD"),
+            "show_admin_demo": not os.getenv("ADMIN_PASSWORD") and os.getenv("FLASK_ENV") != "production",
         }
