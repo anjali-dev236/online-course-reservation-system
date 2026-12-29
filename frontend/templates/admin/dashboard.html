@@ -1,0 +1,65 @@
+{% extends "admin/layout.html" %}
+{% from "macros.html" import icon, stat, status_badge, csrf_field, seat_meter %}
+{% block title %}Admin dashboard{% endblock %}
+{% block admin_content %}
+<div class="page-head-row mb-3">
+  <div><h1 class="mb-0">Dashboard</h1><p class="text-muted mb-0">Overview of courses, seats and reservations &middot; {{ today|date('%A, %d %B %Y') }}</p></div>
+  <div class="row wrap">
+    <a class="btn btn-secondary" href="{{ url_for('admin.reports') }}">{{ icon('bar-chart') }} Reports</a>
+    <a class="btn btn-primary" href="{{ url_for('admin.course_new') }}">{{ icon('plus') }} Add course</a>
+  </div>
+</div>
+
+<div class="grid grid-4">
+  {{ stat('Registered students', stats.students, 'users', 'primary') }}
+  {{ stat('Total courses', stats.courses, 'book', 'info', stats.available_courses ~ ' open · ' ~ stats.full_courses ~ ' full · ' ~ stats.upcoming_courses ~ ' upcoming') }}
+  {{ stat('Reservations', stats.reservations, 'ticket', 'success', stats.confirmed ~ ' confirmed · ' ~ stats.pending ~ ' pending') }}
+  {{ stat('Confirmed revenue', stats.revenue|currency, 'wallet', 'warning', 'Seat utilisation ' ~ stats.utilisation ~ '%') }}
+</div>
+
+{% if stats.pending %}
+<div class="notice notice-warning mt-3">{{ icon('clock') }}<div><strong>{{ stats.pending }} reservation{{ '' if stats.pending == 1 else 's' }} awaiting approval.</strong>
+  <a href="{{ url_for('admin.reservations', status='Pending') }}">Review now &rarr;</a></div></div>
+{% endif %}
+
+<div class="grid grid-2 mt-3" style="align-items:start">
+  <div class="card">
+    <div class="card-head"><div><h3>Recent reservations</h3><p>Latest booking activity</p></div><a class="btn btn-soft btn-sm" href="{{ url_for('admin.reservations') }}">View all</a></div>
+    {% for r in recent %}
+    <div class="list-item">
+      <span class="avatar">{{ r.student.initials }}</span>
+      <div class="grow"><span class="title">{{ r.student.full_name }} &rarr; {{ r.course.title }}</span><span class="sub mono">{{ r.reservation_code }}</span><span class="sub"> &middot; {{ r.reserved_at|datetime }}</span></div>
+      {% if r.status == 'Pending' %}
+        <form method="post" action="{{ url_for('admin.reservation_action', reservation_id=r.reservation_id, action='approve') }}" class="inline-form">
+          {{ csrf_field() }}<input type="hidden" name="next" value="{{ url_for('admin.dashboard') }}">
+          <button class="btn btn-success btn-sm" type="submit">{{ icon('check', 'icon-sm') }} Approve</button>
+        </form>
+      {% else %}{{ status_badge(r.status) }}{% endif %}
+    </div>
+    {% else %}<div class="empty">No reservations yet.</div>{% endfor %}
+  </div>
+
+  <div class="card">
+    <div class="card-head"><div><h3>Seat availability monitor</h3><p>Most-booked courses</p></div><a class="btn btn-soft btn-sm" href="{{ url_for('admin.courses') }}">All courses</a></div>
+    <div class="card-body bar-list">
+      {% for c in occupancy %}
+      <div class="bar-row">
+        <div class="meter-label"><span><strong>{{ c.title }}</strong> <span class="mono">{{ c.course_code }}</span></span><span>{{ c.booked_seats }}/{{ c.max_seats }} &middot; {{ status_badge(c.status) }}</span></div>
+        {{ seat_meter(c, show_label=False) }}
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</div>
+
+<div class="card mt-3">
+  <div class="card-head"><div><h3>Reservations by category</h3><p>Booked seats against capacity</p></div></div>
+  <div class="table-wrap"><table class="table">
+    <thead><tr><th>Category</th><th>Courses</th><th>Capacity</th><th>Booked</th><th style="width:35%">Utilisation</th></tr></thead>
+    <tbody>{% for row in categories %}
+      <tr><td class="cell-title">{{ row.name }}</td><td>{{ row.courses }}</td><td>{{ row.max_seats }}</td><td>{{ row.booked }}</td>
+        <td><div class="row"><div class="meter" style="flex:1"><span style="width: {{ row.utilisation }}%"></span></div><span class="text-sm fw-bold">{{ row.utilisation }}%</span></div></td></tr>
+    {% endfor %}</tbody>
+  </table></div>
+</div>
+{% endblock %}

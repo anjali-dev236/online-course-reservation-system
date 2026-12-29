@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% from "macros.html" import icon, csrf_field %}
+{% block title %}Student login{% endblock %}
+{% block footer %}{% endblock %}
+{% block content %}
+<div class="auth">
+  <aside class="auth-aside">
+    <h2>Welcome back to {{ app_name }}</h2>
+    <p>Pick up where you left off. Your reservations and course schedule are waiting.</p>
+    <ul>
+      <li>{{ icon('check-circle') }} Track every reservation and its approval status</li>
+      <li>{{ icon('check-circle') }} Get live seat availability before you book</li>
+      <li>{{ icon('check-circle') }} Cancel in one click and free your seat for others</li>
+    </ul>
+  </aside>
+  <div class="auth-main">
+    <div class="auth-card">
+      <h1>Student login</h1>
+      <p class="sub">Don't have an account? <a href="{{ url_for('auth.register') }}">Create one for free</a></p>
+      <form method="post" novalidate data-validate-form>
+        {{ csrf_field() }}
+        <input type="hidden" name="next" value="{{ request.args.get('next', '') }}">
+        <div class="form-group">
+          <label for="email">Email address</label>
+          <div class="input-icon">{{ icon('mail') }}<input class="input" type="email" id="email" name="email" value="{{ email }}" placeholder="you@example.com" autocomplete="email" data-validate="email" required autofocus></div>
+          <div class="field-error"></div>
+        </div>
+        <div class="form-group">
+          <label for="password">Password</label>
+          <div class="input-icon">{{ icon('lock') }}<input class="input" type="password" id="password" name="password" placeholder="Your password" autocomplete="current-password" data-validate="required" required>
+            <button type="button" class="pw-toggle" aria-label="Show password">{{ icon('eye') }}</button></div>
+          <div class="field-error"></div>
+        </div>
+        <button class="btn btn-primary btn-lg btn-block" type="submit">Log in</button>
+      </form>
+      <div class="demo-box">
+        <strong>Demo account:</strong> <code>aarav.sharma@example.com</code> / <code>Student@123</code><br>
+        Administrator? <a href="{{ url_for('auth.admin_login') }}">Use the admin login</a>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

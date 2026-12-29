@@ -1,0 +1,82 @@
+{% extends "base.html" %}
+{% from "macros.html" import icon, course_card, empty_state %}
+{% block title %}Browse courses{% endblock %}
+{% macro filter_url(key, value) -%}
+{%- set args = request.args.to_dict() -%}
+{%- if args.get(key) == (value|string) or value == '' -%}{%- set _ = args.pop(key, None) -%}{%- else -%}{%- set _ = args.update({key: value}) -%}{%- endif -%}
+{%- set _ = args.pop('page', None) -%}
+{{ url_for('courses.list_courses', **args) }}
+{%- endmacro %}
+{% block content %}
+<div class="container">
+  <div class="page-head">
+    <h1>Explore courses</h1>
+    <p>Search the catalogue, filter by what matters to you and check seat availability before you reserve.</p>
+  </div>
+
+  <form class="searchbar mt-3" method="get" action="{{ url_for('courses.list_courses') }}" role="search">
+    <div class="input-icon">{{ icon('search') }}<input class="input" name="q" value="{{ filters.q }}" placeholder="Search by course name, code, category or instructor" aria-label="Search"></div>
+    {% for key in ('category', 'level', 'duration', 'status', 'sort') %}{% if request.args.get(key) %}<input type="hidden" name="{{ key }}" value="{{ request.args.get(key) }}">{% endif %}{% endfor %}
+    <button class="btn btn-primary" type="submit">Search</button>
+  </form>
+
+  <div class="listing">
+    <aside class="card filters" aria-label="Filters">
+      <div class="row-between mb-2"><strong class="row">{{ icon('filter') }} Filters</strong>
+        {% if request.args %}<a class="text-sm" href="{{ url_for('courses.list_courses') }}">Clear all</a>{% endif %}</div>
+      <h4>Category</h4>
+      <div class="chip-group">
+        {% for cat in categories %}
+          <a class="chip {{ 'active' if filters.category_id == cat.category_id }}" href="{{ filter_url('category', cat.category_id) }}">{{ cat.name }}</a>
+        {% endfor %}
+      </div>
+      <h4>Level</h4>
+      <div class="chip-group">
+        {% for level in levels %}<a class="chip {{ 'active' if filters.level == level }}" href="{{ filter_url('level', level) }}">{{ level }}</a>{% endfor %}
+      </div>
+      <h4>Duration</h4>
+      <div class="chip-group">
+        {% for key, label in [('short', 'Up to 4 weeks'), ('medium', '5-8 weeks'), ('long', '9+ weeks')] %}
+          <a class="chip {{ 'active' if filters.duration == key }}" href="{{ filter_url('duration', key) }}">{{ label }}</a>
+        {% endfor %}
+      </div>
+      <h4>Availability</h4>
+      <div class="chip-group">
+        {% for st in ['Available', 'Full', 'Upcoming'] %}<a class="chip {{ 'active' if filters.status == st }}" href="{{ filter_url('status', st) }}">{{ st }}</a>{% endfor %}
+      </div>
+    </aside>
+
+    <section>
+      <div class="toolbar">
+        <div class="count"><strong>{{ pagination.total }}</strong> course{{ '' if pagination.total == 1 else 's' }} found{% if filters.q %} for "<strong>{{ filters.q }}</strong>"{% endif %}</div>
+        <form method="get" data-autosubmit class="row">
+          {% for key, value in request.args.items() if key not in ('sort', 'page') %}<input type="hidden" name="{{ key }}" value="{{ value }}">{% endfor %}
+          <label for="sort" class="mb-0 text-sm">Sort by</label>
+          <select class="input" id="sort" name="sort" style="width:auto">
+            {% for key, label in [('start', 'Start date'), ('seats', 'Most seats available'), ('fee_low', 'Fee: low to high'), ('fee_high', 'Fee: high to low'), ('name', 'Name A-Z'), ('newest', 'Newest')] %}
+              <option value="{{ key }}" {{ 'selected' if filters.sort == key }}>{{ label }}</option>
+            {% endfor %}
+          </select>
+          <noscript><button class="btn btn-secondary btn-sm">Apply</button></noscript>
+        </form>
+      </div>
+
+      {% if courses %}
+        <div class="course-grid">{% for course in courses %}{{ course_card(course) }}{% endfor %}</div>
+        {% if pagination.pages > 1 %}
+        {% set args = request.args.to_dict() %}{% set _ = args.pop('page', None) %}
+        <nav class="pagination" aria-label="Pagination">
+          {% if pagination.has_prev %}<a href="{{ url_for('courses.list_courses', page=pagination.prev_num, **args) }}">{{ icon('arrow-left', 'icon-sm') }}</a>{% else %}<span class="disabled">{{ icon('arrow-left', 'icon-sm') }}</span>{% endif %}
+          {% for p in pagination.iter_pages() %}
+            {% if p %}{% if p == pagination.page %}<span class="current">{{ p }}</span>{% else %}<a href="{{ url_for('courses.list_courses', page=p, **args) }}">{{ p }}</a>{% endif %}{% else %}<span>&hellip;</span>{% endif %}
+          {% endfor %}
+          {% if pagination.has_next %}<a href="{{ url_for('courses.list_courses', page=pagination.next_num, **args) }}">{{ icon('arrow-right', 'icon-sm') }}</a>{% else %}<span class="disabled">{{ icon('arrow-right', 'icon-sm') }}</span>{% endif %}
+        </nav>
+        {% endif %}
+      {% else %}
+        <div class="card">{{ empty_state('No courses match your search', 'Try a different keyword or remove some filters.', 'search', url_for('courses.list_courses'), 'Reset filters') }}</div>
+      {% endif %}
+    </section>
+  </div>
+</div>
+{% endblock %}

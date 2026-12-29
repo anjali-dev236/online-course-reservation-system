@@ -1,0 +1,17 @@
+PASS  Search 'data' + Beginner filter returns Introduction to Data Science
+PASS  Client-side validation blocks invalid registration
+PASS  New student registered and redirected to dashboard
+PASS  Wrong password rejected
+PASS  Reservation redirects to confirmation page
+PASS  Seat count decreased by one (30 -> 29)
+PASS  Full course shows disabled 'Course full' button
+PASS  New reservation listed in My Reservations
+PASS  Cancellation success message shown
+PASS  Seat restored after cancellation
+PASS  Admin created a new course
+PASS  Admin updated course capacity
+PASS  Admin deleted the course
+PASS  Admin approved a pending reservation
+PASS  API health reports database connected
+
+15/15 passed

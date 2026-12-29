@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+{% from "macros.html" import icon, csrf_field %}
+{% block title %}Create account{% endblock %}
+{% block footer %}{% endblock %}
+{% block content %}
+<div class="auth">
+  <aside class="auth-aside">
+    <h2>Start learning with {{ app_name }}</h2>
+    <p>Create your free student account to reserve seats in instructor-led courses.</p>
+    <ul>
+      <li>{{ icon('check-circle') }} Courses in programming, data science, cloud, security and design</li>
+      <li>{{ icon('check-circle') }} Instant reservation ID and booking confirmation</li>
+      <li>{{ icon('check-circle') }} Your password is stored securely as a salted hash</li>
+    </ul>
+  </aside>
+  <div class="auth-main">
+    <div class="auth-card">
+      <h1>Create your account</h1>
+      <p class="sub">Already registered? <a href="{{ url_for('auth.login') }}">Log in</a></p>
+      <form method="post" novalidate data-validate-form>
+        {{ csrf_field() }}
+        <div class="form-group">
+          <label for="full_name">Full name <span class="req">*</span></label>
+          <div class="input-icon">{{ icon('user') }}<input class="input" id="full_name" name="full_name" value="{{ form.get('full_name', '') }}" placeholder="e.g. Aarav Sharma" maxlength="100" data-validate="name" required></div>
+          <div class="field-error"></div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="email">Email address <span class="req">*</span></label>
+            <input class="input" type="email" id="email" name="email" value="{{ form.get('email', '') }}" placeholder="you@example.com" maxlength="120" data-validate="email" required>
+            <div class="field-error"></div>
+          </div>
+          <div class="form-group">
+            <label for="phone">Mobile number</label>
+            <input class="input" id="phone" name="phone" value="{{ form.get('phone', '') }}" placeholder="10-digit number" maxlength="10" inputmode="numeric" data-validate="phone">
+            <div class="field-error"></div>
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="password">Password <span class="req">*</span></label>
+          <div class="input-icon">{{ icon('lock') }}<input class="input" type="password" id="password" name="password" placeholder="Create a strong password" maxlength="64" autocomplete="new-password" data-validate="password" data-strength="#pw-strength" required>
+            <button type="button" class="pw-toggle" aria-label="Show password">{{ icon('eye') }}</button></div>
+          <div class="strength" id="pw-strength"><span></span></div>
+          <ul class="checklist" id="pw-strength-list">
+            <li>8-64 characters</li><li>One uppercase letter</li><li>One lowercase letter</li><li>One number</li><li>One special character</li>
+          </ul>
+          <div class="field-error"></div>
+        </div>
+        <div class="form-group">
+          <label for="confirm_password">Confirm password <span class="req">*</span></label>
+          <input class="input" type="password" id="confirm_password" name="confirm_password" placeholder="Re-enter password" autocomplete="new-password" data-validate="match" data-match="password" required>
+          <div class="field-error"></div>
+        </div>
+        <button class="btn btn-primary btn-lg btn-block" type="submit">Create account</button>
+        <p class="hint mt-2">By creating an account you agree to receive booking confirmations by email.</p>
+      </form>
+    </div>
+  </div>
+</div>
+{% endblock %}

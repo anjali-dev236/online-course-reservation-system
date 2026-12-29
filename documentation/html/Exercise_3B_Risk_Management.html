@@ -1,0 +1,593 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Exercise 3B: Risk Management Document</title><style>
+@page { size: A4; margin: 18mm 16mm 20mm 16mm; }
+:root { --ink:#101828; --muted:#475467; --line:#d0d5dd; --brand:#2547d0; --soft:#eef2ff; }
+* { box-sizing: border-box; }
+body { font-family: "Segoe UI", "Calibri", Arial, sans-serif; color: var(--ink); font-size: 10.5pt;
+       line-height: 1.55; max-width: 980px; margin: 0 auto; padding: 24px 28px 60px; background: #fff; }
+h1 { font-size: 21pt; color: var(--brand); border-bottom: 3px solid var(--brand); padding-bottom: 6px; margin: 0 0 14px; }
+h2 { font-size: 15pt; color: #1e3a8a; margin: 26px 0 10px; border-bottom: 1px solid var(--line); padding-bottom: 4px; }
+h3 { font-size: 12.5pt; margin: 20px 0 8px; color: #1f2937; }
+h4 { font-size: 11pt; margin: 16px 0 6px; }
+p { margin: 0 0 9px; text-align: justify; }
+a { color: var(--brand); }
+table { border-collapse: collapse; width: 100%; margin: 10px 0 16px; font-size: 9.2pt; page-break-inside: auto; }
+tr { page-break-inside: avoid; }
+th { background: var(--soft); color: #1e3a8a; text-align: left; font-weight: 700; }
+th, td { border: 1px solid var(--line); padding: 5px 7px; vertical-align: top; }
+tbody tr:nth-child(even) td { background: #fafbff; }
+code { font-family: Consolas, "Courier New", monospace; font-size: 9pt; background: #f2f4f7; padding: 1px 4px; border-radius: 3px; }
+pre { background: #0f172a; color: #e2e8f0; padding: 12px 14px; border-radius: 6px; overflow-x: auto; font-size: 8.6pt;
+      line-height: 1.45; page-break-inside: avoid; }
+pre code { background: none; color: inherit; padding: 0; font-size: inherit; }
+blockquote { margin: 10px 0; padding: 8px 14px; border-left: 4px solid var(--brand); background: var(--soft); color: #1f2937; }
+img { max-width: 100%; height: auto; display: block; margin: 10px auto 4px; border: 1px solid #e4e7ec; border-radius: 4px;
+      page-break-inside: avoid; }
+p > img + em, p > em:only-child { display: block; }
+p:has(> img) { text-align: center; page-break-inside: avoid; }
+em { color: var(--muted); }
+hr { border: 0; border-top: 1px solid var(--line); margin: 22px 0; }
+ul, ol { margin: 0 0 10px 20px; padding: 0; }
+li { margin: 2px 0; }
+.doc-break { page-break-before: always; }
+.cover { height: 250mm; display: flex; flex-direction: column; justify-content: center; text-align: center; page-break-after: always; }
+.cover .badge { display: inline-block; margin: 0 auto 18px; background: var(--brand); color: #fff; padding: 6px 16px; border-radius: 99px; font-weight: 700; letter-spacing: .05em; font-size: 10pt; }
+.cover h1 { border: 0; font-size: 30pt; margin-bottom: 6px; }
+.cover .sub { font-size: 14pt; color: var(--muted); margin-bottom: 36px; }
+.cover table { width: 70%; margin: 0 auto; font-size: 11pt; }
+.toc { page-break-after: always; }
+.toc ol { font-size: 12pt; line-height: 2; }
+nav.top { font-size: 9.5pt; margin-bottom: 14px; color: var(--muted); }
+@media print { nav.top { display: none; } body { padding: 0; max-width: none; } }
+</style></head><body><nav class="top"><a href="index.html">&larr; Contents</a></nav><h1>Exercise 3B: Risk Management Document</h1>
+<p><strong>Project:</strong> Online Course Reservation System (EduReserve)</p>
+<p><strong>Aim:</strong> To identify, analyse, prioritise and plan responses to the risks of the Online Course Reservation System project, and to prepare a Risk Register and a Probability–Impact Matrix.</p>
+<hr />
+<h2>1. Introduction to Risk Management</h2>
+<p>A <strong>risk</strong> is an uncertain event that, if it occurs, has a negative effect on a project's schedule, cost, quality or scope. <strong>Risk management</strong> is the systematic process of identifying, analysing and responding to risks across the project life-cycle. It includes maximising the probability and impact of positive events and minimising those of negative events.</p>
+<p>For EduReserve the most serious risks are <strong>technical integrity risks</strong> (overbooking or double booking of seats), <strong>security risks</strong> (theft of student credentials), and <strong>schedule risks</strong> typical of a time-boxed academic project. Risk management follows Boehm's approach: <em>identify → analyse → prioritise → plan → monitor → control</em>.</p>
+<pre><code class="language-text">  Identify ──► Analyse ──► Prioritise ──► Plan responses ──► Monitor &amp; control
+     ▲                                                                │
+     └────────────────────── re-assess every week ─────────────────────┘
+</code></pre>
+<h2>2. Risk Identification</h2>
+<p>Risks were identified through brainstorming, a checklist of common software project risks, review of the SRS (especially concurrency and security requirements) and lessons from similar web projects. They are grouped into categories.</p>
+<table>
+<thead>
+<tr>
+<th>Category</th>
+<th>Examples relevant to EduReserve</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Project / schedule</td>
+<td>Underestimated effort, academic deadlines clashing with exams</td>
+</tr>
+<tr>
+<td>Requirements</td>
+<td>Ambiguous or changing requirements (approval workflow, cancellation rules)</td>
+</tr>
+<tr>
+<td>Technical</td>
+<td>Race conditions on the last seat, MySQL connectivity/configuration, dependency versions</td>
+</tr>
+<tr>
+<td>Security</td>
+<td>Weak password storage, SQL injection, XSS, CSRF, exposed secrets</td>
+</tr>
+<tr>
+<td>Data</td>
+<td>Data loss, inconsistent seat counts, corrupt sample data</td>
+</tr>
+<tr>
+<td>People</td>
+<td>Single developer unavailable, limited experience with a technology</td>
+</tr>
+<tr>
+<td>Operational</td>
+<td>Demo machine failure during the viva, no internet in the exam hall</td>
+</tr>
+<tr>
+<td>Quality</td>
+<td>Insufficient testing, UI not responsive</td>
+</tr>
+</tbody>
+</table>
+<h2>3. Risk Analysis</h2>
+<p>Each risk is rated on two 1–5 scales:</p>
+<table>
+<thead>
+<tr>
+<th>Score</th>
+<th>Probability (P)</th>
+<th>Impact (I)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Very low (&lt; 10%)</td>
+<td>Negligible: no visible effect</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Low (10–30%)</td>
+<td>Minor: small delay or cosmetic defect</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Medium (30–50%)</td>
+<td>Moderate: feature degraded, ≤ 1 week delay</td>
+</tr>
+<tr>
+<td>4</td>
+<td>High (50–70%)</td>
+<td>Major: key feature fails, demo affected</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Very high (&gt; 70%)</td>
+<td>Critical: project failure, data breach or data loss</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Risk score (exposure) = P × I</strong> (range 1–25). <strong>Severity:</strong> 1–5 <strong>Low</strong>, 6–11 <strong>Medium</strong>, 12–19 <strong>High</strong>, 20–25 <strong>Critical</strong>.</p>
+<h2>4. Risk Register</h2>
+<table>
+<thead>
+<tr>
+<th>Risk ID</th>
+<th>Risk description</th>
+<th>P</th>
+<th>I</th>
+<th>Score</th>
+<th>Severity</th>
+<th>Mitigation strategy</th>
+<th>Contingency plan</th>
+<th>Responsible</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>R-01</td>
+<td><strong>Race condition</strong>: two students reserve the last seat simultaneously, causing overbooking</td>
+<td>4</td>
+<td>5</td>
+<td>20</td>
+<td>Critical</td>
+<td>Atomic conditional <code>UPDATE … WHERE available_seats &gt; 0</code> inside a transaction; InnoDB row lock; CHECK constraint <code>available_seats ≥ 0</code>; concurrency test IT-18</td>
+<td>Run consistency query (useful_queries #4); reject the extra reservation and notify the student; restore the seat count</td>
+<td>Developer</td>
+</tr>
+<tr>
+<td>R-02</td>
+<td><strong>Duplicate reservations</strong> by the same student (double click, two tabs)</td>
+<td>4</td>
+<td>4</td>
+<td>16</td>
+<td>High</td>
+<td>Service-level check + UNIQUE <code>active_key</code> constraint; POST-only, confirm dialog; test UT-27/WB-P6</td>
+<td>Admin rejects the duplicate from Reservation Management; seat restored automatically</td>
+<td>Developer</td>
+</tr>
+<tr>
+<td>R-03</td>
+<td><strong>Credential theft</strong>: passwords stored or transmitted insecurely</td>
+<td>3</td>
+<td>5</td>
+<td>15</td>
+<td>High</td>
+<td>PBKDF2-SHA256 salted hashing; HttpOnly/SameSite cookies; generic login errors; HTTPS in production</td>
+<td>Force password reset for all users; rotate <code>SECRET_KEY</code>; inform users</td>
+<td>Developer</td>
+</tr>
+<tr>
+<td>R-04</td>
+<td><strong>SQL injection / XSS / CSRF</strong> attacks</td>
+<td>3</td>
+<td>5</td>
+<td>15</td>
+<td>High</td>
+<td>ORM parameterised queries; Jinja2 auto-escaping; CSRF tokens; validation; tests BB-EG1–3, IT-17</td>
+<td>Take the site offline; restore DB from backup; patch and release a hotfix</td>
+<td>Developer</td>
+</tr>
+<tr>
+<td>R-05</td>
+<td><strong>Schedule overrun</strong>: scope too large for the semester timeline</td>
+<td>4</td>
+<td>4</td>
+<td>16</td>
+<td>High</td>
+<td>Phased plan (8 phases); prioritised requirements (H/M/L); weekly progress review; timebox low-priority features</td>
+<td>Drop L-priority features (sorting, CSV) and present the core workflow; request guide's approval</td>
+<td>Student / project manager</td>
+</tr>
+<tr>
+<td>R-06</td>
+<td><strong>MySQL installation or connection failure</strong> on the demo / examiner machine</td>
+<td>3</td>
+<td>4</td>
+<td>12</td>
+<td>High</td>
+<td>Documented setup in README; <code>.env.example</code>; <code>/api/health</code> check; <code>--init-db</code> command</td>
+<td>Switch to the built-in SQLite demo mode (<code>DATABASE_URL=sqlite:///ocrs_demo.db</code>), with no code change</td>
+<td>Developer</td>
+</tr>
+<tr>
+<td>R-07</td>
+<td><strong>Requirement ambiguity</strong> (approval workflow, cancellation deadline, course status meanings)</td>
+<td>3</td>
+<td>3</td>
+<td>9</td>
+<td>Medium</td>
+<td>Explicit assumptions AS-01..AS-10 documented and reviewed with the guide; prototype screens shown early</td>
+<td>Change request through CCB (Exercise 3A); adjust the service rule (single place)</td>
+<td>Analyst</td>
+</tr>
+<tr>
+<td>R-08</td>
+<td><strong>Inconsistent seat count</strong> after admin edits capacity below bookings</td>
+<td>3</td>
+<td>4</td>
+<td>12</td>
+<td>High</td>
+<td>Validation <code>max_seats ≥ booked</code>; available seats recomputed from active reservations; test IT-13</td>
+<td>Recompute available seats with the SQL consistency query and fix the data</td>
+<td>Developer</td>
+</tr>
+<tr>
+<td>R-09</td>
+<td><strong>Data loss</strong> (disk failure, accidental <code>DROP</code>)</td>
+<td>2</td>
+<td>5</td>
+<td>10</td>
+<td>Medium</td>
+<td>Daily <code>mysqldump</code>; Git remote for code; separate least-privilege DB user</td>
+<td>Restore the latest dump; re-run <code>sample_data.sql</code> for the demo</td>
+<td>Config. manager</td>
+</tr>
+<tr>
+<td>R-10</td>
+<td><strong>Dependency / version incompatibility</strong> (Flask, SQLAlchemy, Python upgrades)</td>
+<td>2</td>
+<td>3</td>
+<td>6</td>
+<td>Medium</td>
+<td>Exact versions pinned in <code>requirements.txt</code>; isolated virtual environment</td>
+<td>Recreate the venv from <code>requirements.txt</code>; roll back to the last working tag</td>
+<td>Developer</td>
+</tr>
+<tr>
+<td>R-11</td>
+<td><strong>Insufficient testing</strong> lets defects reach the viva</td>
+<td>3</td>
+<td>4</td>
+<td>12</td>
+<td>High</td>
+<td>156 automated tests; coverage ≥ 80% (93% achieved); E2E script; regression before each commit</td>
+<td>Freeze features; fix-only period; demo only verified flows</td>
+<td>Tester</td>
+</tr>
+<tr>
+<td>R-12</td>
+<td><strong>Demo machine / network failure</strong> in the exam hall</td>
+<td>2</td>
+<td>4</td>
+<td>8</td>
+<td>Medium</td>
+<td>Fully offline-capable app (no CDN needed); screenshots and PDF documentation as backup; copy on USB and GitHub</td>
+<td>Present from a backup laptop or use screenshots and recorded test reports</td>
+<td>Student</td>
+</tr>
+<tr>
+<td>R-13</td>
+<td><strong>Developer unavailability</strong> (illness, exams) — single-person team</td>
+<td>2</td>
+<td>4</td>
+<td>8</td>
+<td>Medium</td>
+<td>Buffer week in the schedule; clear documentation and code comments; work committed daily</td>
+<td>Re-plan the scope with the guide; use buffer time</td>
+<td>Student</td>
+</tr>
+<tr>
+<td>R-14</td>
+<td><strong>Poor usability / non-responsive UI</strong> reduces evaluation score</td>
+<td>2</td>
+<td>3</td>
+<td>6</td>
+<td>Medium</td>
+<td>Design system, usability heuristics, responsive breakpoints; mobile screenshots verified</td>
+<td>UI polish iteration in the release branch</td>
+<td>UI designer</td>
+</tr>
+<tr>
+<td>R-15</td>
+<td><strong>Secrets committed to Git</strong> (<code>.env</code>, DB password)</td>
+<td>2</td>
+<td>4</td>
+<td>8</td>
+<td>Medium</td>
+<td><code>.gitignore</code> for <code>.env</code>; <code>.env.example</code> only; PCA audit <code>git grep</code></td>
+<td>Rotate the exposed secret immediately; purge history with <code>git filter-repo</code></td>
+<td>Config. manager</td>
+</tr>
+</tbody>
+</table>
+<h2>5. Risk Prioritisation</h2>
+<p>Risks are ranked by score. Risks with score ≥ 12 (High/Critical) receive active mitigation <strong>before</strong> implementation of the related module.</p>
+<table>
+<thead>
+<tr>
+<th>Rank</th>
+<th>Risk ID</th>
+<th>Score</th>
+<th>Severity</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>R-01 Race condition on last seat</td>
+<td>20</td>
+<td>Critical</td>
+</tr>
+<tr>
+<td>2</td>
+<td>R-02 Duplicate reservations</td>
+<td>16</td>
+<td>High</td>
+</tr>
+<tr>
+<td>2</td>
+<td>R-05 Schedule overrun</td>
+<td>16</td>
+<td>High</td>
+</tr>
+<tr>
+<td>4</td>
+<td>R-03 Credential theft</td>
+<td>15</td>
+<td>High</td>
+</tr>
+<tr>
+<td>4</td>
+<td>R-04 Injection / XSS / CSRF</td>
+<td>15</td>
+<td>High</td>
+</tr>
+<tr>
+<td>6</td>
+<td>R-06 MySQL connectivity at demo</td>
+<td>12</td>
+<td>High</td>
+</tr>
+<tr>
+<td>6</td>
+<td>R-08 Inconsistent seat count on edit</td>
+<td>12</td>
+<td>High</td>
+</tr>
+<tr>
+<td>6</td>
+<td>R-11 Insufficient testing</td>
+<td>12</td>
+<td>High</td>
+</tr>
+<tr>
+<td>9</td>
+<td>R-09 Data loss</td>
+<td>10</td>
+<td>Medium</td>
+</tr>
+<tr>
+<td>10</td>
+<td>R-07 Requirement ambiguity</td>
+<td>9</td>
+<td>Medium</td>
+</tr>
+<tr>
+<td>11</td>
+<td>R-12, R-13, R-15</td>
+<td>8</td>
+<td>Medium</td>
+</tr>
+<tr>
+<td>14</td>
+<td>R-10, R-14</td>
+<td>6</td>
+<td>Medium</td>
+</tr>
+</tbody>
+</table>
+<h2>6. Probability–Impact Matrix</h2>
+<p>Cells show the risk IDs. Colour bands: <strong>Critical</strong> (20–25), <strong>High</strong> (12–19), <strong>Medium</strong> (6–11), <strong>Low</strong> (1–5).</p>
+<table>
+<thead>
+<tr>
+<th>Probability ↓ / Impact →</th>
+<th>1 Negligible</th>
+<th>2 Minor</th>
+<th>3 Moderate</th>
+<th>4 Major</th>
+<th>5 Critical</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>5 Very high</strong></td>
+<td>Low (5)</td>
+<td>Medium (10)</td>
+<td>High (15)</td>
+<td>Critical (20)</td>
+<td>Critical (25)</td>
+</tr>
+<tr>
+<td><strong>4 High</strong></td>
+<td>Low (4)</td>
+<td>Medium (8)</td>
+<td>High (12)</td>
+<td><strong>R-02, R-05</strong> (16)</td>
+<td><strong>R-01</strong> (20)</td>
+</tr>
+<tr>
+<td><strong>3 Medium</strong></td>
+<td>Low (3)</td>
+<td>Medium (6)</td>
+<td><strong>R-07</strong> (9)</td>
+<td><strong>R-06, R-08, R-11</strong> (12)</td>
+<td><strong>R-03, R-04</strong> (15)</td>
+</tr>
+<tr>
+<td><strong>2 Low</strong></td>
+<td>Low (2)</td>
+<td>Low (4)</td>
+<td><strong>R-10, R-14</strong> (6)</td>
+<td><strong>R-12, R-13, R-15</strong> (8)</td>
+<td><strong>R-09</strong> (10)</td>
+</tr>
+<tr>
+<td><strong>1 Very low</strong></td>
+<td>Low (1)</td>
+<td>Low (2)</td>
+<td>Low (3)</td>
+<td>Low (4)</td>
+<td>Low (5)</td>
+</tr>
+</tbody>
+</table>
+<h2>7. Explanation of Major Risks</h2>
+<p><strong>R-01: Race condition on the last seat (Critical).</strong> In a naïve implementation the server reads <code>available_seats = 1</code>, both requests pass the check, and both write <code>0</code> with two reservations: the course is overbooked. This was treated as the most important technical risk. The mitigation moves the check <em>into the database</em>: a single conditional <code>UPDATE … WHERE available_seats &gt; 0</code> that InnoDB executes under a row lock, so the second transaction sees 0 rows affected and fails cleanly. A CHECK constraint is a second safety net. The mitigation is <strong>verified</strong> by test IT-18, in which 10 threads compete for 1 seat: exactly 1 succeeds and 9 receive "course is full".</p>
+<p><strong>R-02: Duplicate reservations (High).</strong> Double-clicks, two browser tabs or replayed requests could create two active reservations for one student. Mitigation: an application-level check (friendly message) plus a database-level UNIQUE index on <code>active_key</code>, which cannot be bypassed even under concurrency (WB-P6 simulates that bypass and proves the constraint holds).</p>
+<p><strong>R-03 / R-04: Security (High).</strong> A reservation system stores names, e-mails and phone numbers. Mitigations follow the OWASP Top 10: salted password hashing, ORM parameterised SQL, auto-escaped templates, CSRF tokens, session regeneration on login, role decorators and safe redirects. Black-box error-guessing tests (BB-EG1–EG9) check these defences.</p>
+<p><strong>R-05: Schedule overrun (High).</strong> All eight exercises plus a complete application make a large scope. Mitigation: work in phases (requirements → database → backend → frontend → tests → diagrams → documentation → validation), give requirements priorities, and automate repetitive work (diagram generator, screenshot script).</p>
+<p><strong>R-06: Database unavailable at demo (High).</strong> Mitigation: a step-by-step MySQL setup in the README, a health endpoint, and an <strong>SQLite fallback</strong>. Because the application uses SQLAlchemy, switching databases needs only one environment variable.</p>
+<h2>8. Risk Mitigation Summary (RMMM)</h2>
+<table>
+<thead>
+<tr>
+<th>Strategy type</th>
+<th>Applied to</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Avoidance</strong> (remove the cause)</td>
+<td>R-01 (atomic SQL instead of read-check-write), R-15 (never store secrets in code)</td>
+</tr>
+<tr>
+<td><strong>Reduction / mitigation</strong> (lower P or I)</td>
+<td>R-02, R-03, R-04, R-08, R-10, R-11, R-14</td>
+</tr>
+<tr>
+<td><strong>Transfer</strong></td>
+<td>R-09 partly transferred to the GitHub / cloud backup provider</td>
+</tr>
+<tr>
+<td><strong>Acceptance with contingency</strong></td>
+<td>R-12, R-13 (low probability; contingency plans ready)</td>
+</tr>
+</tbody>
+</table>
+<h2>9. Risk Monitoring</h2>
+<table>
+<thead>
+<tr>
+<th>Risk</th>
+<th>Indicator (trigger) monitored</th>
+<th>Frequency</th>
+<th>Status on 03 Nov 2026</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>R-01, R-02</td>
+<td>IT-18 / UT-27 / WB-P6 failing; consistency query returns rows</td>
+<td>Every test run</td>
+<td>Closed: tests pass</td>
+</tr>
+<tr>
+<td>R-03, R-04</td>
+<td>Security tests failing; dependency advisories</td>
+<td>Every test run / monthly</td>
+<td>Mitigated</td>
+</tr>
+<tr>
+<td>R-05</td>
+<td>Planned vs. actual phase completion more than 3 days late</td>
+<td>Weekly</td>
+<td>Closed: all phases complete</td>
+</tr>
+<tr>
+<td>R-06</td>
+<td><code>/api/health</code> not "connected" on the demo machine</td>
+<td>Before demo</td>
+<td>Mitigated (SQLite fallback ready)</td>
+</tr>
+<tr>
+<td>R-08</td>
+<td>IT-13 failing</td>
+<td>Every test run</td>
+<td>Closed</td>
+</tr>
+<tr>
+<td>R-11</td>
+<td>Coverage &lt; 80% or any failing test</td>
+<td>Every commit</td>
+<td>Closed: 93%, 156/156</td>
+</tr>
+<tr>
+<td>Others</td>
+<td>Weekly review of the register</td>
+<td>Weekly</td>
+<td>Open / monitored</td>
+</tr>
+</tbody>
+</table>
+<p>The register is reviewed weekly. New risks are added with the next free ID, and closed risks remain in the register for audit.</p>
+<h2>10. Risk Contingency Planning</h2>
+<table>
+<thead>
+<tr>
+<th>Trigger event</th>
+<th>Contingency action</th>
+<th>Owner</th>
+<th>Time to execute</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Overbooking detected (consistency query returns a row)</td>
+<td>Lock the course (set Upcoming), reject the latest extra reservation, recompute seats, investigate the logs</td>
+<td>Admin + developer</td>
+<td>&lt; 30 min</td>
+</tr>
+<tr>
+<td>Security breach suspected</td>
+<td>Take the site offline, rotate <code>SECRET_KEY</code> and DB password, force password resets, restore a clean backup, patch via <code>hotfix/*</code></td>
+<td>Developer</td>
+<td>&lt; 4 h</td>
+</tr>
+<tr>
+<td>MySQL unavailable during viva</td>
+<td>Set <code>DATABASE_URL=sqlite:///ocrs_demo.db</code>, run <code>python backend/run.py --init-db</code>, continue the demo</td>
+<td>Student</td>
+<td>&lt; 5 min</td>
+</tr>
+<tr>
+<td>Laptop failure during viva</td>
+<td>Clone from GitHub onto a lab PC, or present the PDF documentation and screenshots</td>
+<td>Student</td>
+<td>&lt; 15 min</td>
+</tr>
+<tr>
+<td>Deadline at risk</td>
+<td>Freeze features, drop L-priority items, focus on the core workflow and documentation</td>
+<td>Student + guide</td>
+<td>Immediate</td>
+</tr>
+</tbody>
+</table>
+<h2>11. Conclusion</h2>
+<p>Fifteen risks were identified and analysed for EduReserve, and one of them was rated Critical. The highest-exposure risks (concurrency, duplicates and security) were handled by design decisions built into the database and service layer. These decisions are verified by automated tests, so the risk response is demonstrable, not only planned. Weekly monitoring and contingency plans keep the remaining risks under control.</p></body></html>

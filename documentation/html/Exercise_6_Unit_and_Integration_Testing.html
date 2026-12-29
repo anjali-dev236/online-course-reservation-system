@@ -1,0 +1,898 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Exercise 6: Test Cases for Unit Testing and Integration Testing</title><style>
+@page { size: A4; margin: 18mm 16mm 20mm 16mm; }
+:root { --ink:#101828; --muted:#475467; --line:#d0d5dd; --brand:#2547d0; --soft:#eef2ff; }
+* { box-sizing: border-box; }
+body { font-family: "Segoe UI", "Calibri", Arial, sans-serif; color: var(--ink); font-size: 10.5pt;
+       line-height: 1.55; max-width: 980px; margin: 0 auto; padding: 24px 28px 60px; background: #fff; }
+h1 { font-size: 21pt; color: var(--brand); border-bottom: 3px solid var(--brand); padding-bottom: 6px; margin: 0 0 14px; }
+h2 { font-size: 15pt; color: #1e3a8a; margin: 26px 0 10px; border-bottom: 1px solid var(--line); padding-bottom: 4px; }
+h3 { font-size: 12.5pt; margin: 20px 0 8px; color: #1f2937; }
+h4 { font-size: 11pt; margin: 16px 0 6px; }
+p { margin: 0 0 9px; text-align: justify; }
+a { color: var(--brand); }
+table { border-collapse: collapse; width: 100%; margin: 10px 0 16px; font-size: 9.2pt; page-break-inside: auto; }
+tr { page-break-inside: avoid; }
+th { background: var(--soft); color: #1e3a8a; text-align: left; font-weight: 700; }
+th, td { border: 1px solid var(--line); padding: 5px 7px; vertical-align: top; }
+tbody tr:nth-child(even) td { background: #fafbff; }
+code { font-family: Consolas, "Courier New", monospace; font-size: 9pt; background: #f2f4f7; padding: 1px 4px; border-radius: 3px; }
+pre { background: #0f172a; color: #e2e8f0; padding: 12px 14px; border-radius: 6px; overflow-x: auto; font-size: 8.6pt;
+      line-height: 1.45; page-break-inside: avoid; }
+pre code { background: none; color: inherit; padding: 0; font-size: inherit; }
+blockquote { margin: 10px 0; padding: 8px 14px; border-left: 4px solid var(--brand); background: var(--soft); color: #1f2937; }
+img { max-width: 100%; height: auto; display: block; margin: 10px auto 4px; border: 1px solid #e4e7ec; border-radius: 4px;
+      page-break-inside: avoid; }
+p > img + em, p > em:only-child { display: block; }
+p:has(> img) { text-align: center; page-break-inside: avoid; }
+em { color: var(--muted); }
+hr { border: 0; border-top: 1px solid var(--line); margin: 22px 0; }
+ul, ol { margin: 0 0 10px 20px; padding: 0; }
+li { margin: 2px 0; }
+.doc-break { page-break-before: always; }
+.cover { height: 250mm; display: flex; flex-direction: column; justify-content: center; text-align: center; page-break-after: always; }
+.cover .badge { display: inline-block; margin: 0 auto 18px; background: var(--brand); color: #fff; padding: 6px 16px; border-radius: 99px; font-weight: 700; letter-spacing: .05em; font-size: 10pt; }
+.cover h1 { border: 0; font-size: 30pt; margin-bottom: 6px; }
+.cover .sub { font-size: 14pt; color: var(--muted); margin-bottom: 36px; }
+.cover table { width: 70%; margin: 0 auto; font-size: 11pt; }
+.toc { page-break-after: always; }
+.toc ol { font-size: 12pt; line-height: 2; }
+nav.top { font-size: 9.5pt; margin-bottom: 14px; color: var(--muted); }
+@media print { nav.top { display: none; } body { padding: 0; max-width: none; } }
+</style></head><body><nav class="top"><a href="index.html">&larr; Contents</a></nav><h1>Exercise 6: Test Cases for Unit Testing and Integration Testing</h1>
+<p><strong>Project:</strong> Online Course Reservation System (EduReserve)</p>
+<p><strong>Aim:</strong> To design, implement and execute unit test cases and integration test cases for the Online Course Reservation System.</p>
+<hr />
+<h2>1. Introduction</h2>
+<p>Every test case below is <strong>implemented as an automated Pytest test</strong> and was <strong>actually executed</strong>. The <em>Actual Result</em> and <em>Status</em> columns come from the recorded run on 03 Nov 2026 (<code>tests/reports/pytest_output.txt</code>, <code>tests/reports/junit.xml</code>). Test function names contain the test-case ID, e.g. <code>test_ut27_duplicate_reservation_prevented</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Unit test file</td>
+<td><code>tests/unit/test_unit.py</code></td>
+</tr>
+<tr>
+<td>Integration test files</td>
+<td><code>tests/integration/test_integration.py</code>, <code>test_concurrency.py</code>, <code>test_system.py</code></td>
+</tr>
+<tr>
+<td>Fixtures</td>
+<td><code>tests/conftest.py</code>: a fresh app and in-memory database per test; factory helpers</td>
+</tr>
+<tr>
+<td>Command</td>
+<td><code>python -m pytest tests/unit tests/integration -v</code></td>
+</tr>
+<tr>
+<td>Result</td>
+<td><strong>39 unit test executions</strong> (36 test cases; UT-13 is parameterised ×4) and <strong>26 integration/system tests</strong>: <strong>all passed</strong></td>
+</tr>
+</tbody>
+</table>
+<h2>2. Difference between Unit Testing and Integration Testing</h2>
+<table>
+<thead>
+<tr>
+<th>Basis</th>
+<th>Unit testing</th>
+<th>Integration testing</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Definition</td>
+<td>Tests the smallest testable part (a function or class) <strong>in isolation</strong></td>
+<td>Tests the <strong>interfaces and interaction</strong> between combined modules</td>
+</tr>
+<tr>
+<td>Object under test</td>
+<td>e.g. <code>validate_password()</code>, <code>reserve_course()</code></td>
+<td>e.g. browser form → route → service → database → rendered page</td>
+</tr>
+<tr>
+<td>Goal</td>
+<td>Verify internal logic and correctness of one unit</td>
+<td>Detect interface defects: wrong data passing, session handling, transaction boundaries, DB constraints</td>
+</tr>
+<tr>
+<td>Dependencies</td>
+<td>Minimal; other parts are stubbed or simple fixtures</td>
+<td>Real collaborating modules (Flask routing, sessions, CSRF, ORM, DB)</td>
+</tr>
+<tr>
+<td>Performed by</td>
+<td>Developer</td>
+<td>Developer / tester</td>
+</tr>
+<tr>
+<td>When</td>
+<td>First, during coding</td>
+<td>After unit testing, before system testing</td>
+</tr>
+<tr>
+<td>Knowledge needed</td>
+<td>White-box (code)</td>
+<td>Mostly black-box with knowledge of interfaces</td>
+</tr>
+<tr>
+<td>Defects found</td>
+<td>Logic errors, wrong boundary handling, wrong calculations</td>
+<td>Mismatched interfaces, wrong redirects, missing commits, broken data flow</td>
+</tr>
+<tr>
+<td>Speed / cost to fix</td>
+<td>Fast, cheap</td>
+<td>Slower; defects harder to localise</td>
+</tr>
+<tr>
+<td>Example in EduReserve</td>
+<td>UT-12: a 7-character password is rejected</td>
+<td>IT-08: POST <code>/courses/5/reserve</code> decrements seats <strong>in the DB</strong> and the confirmation page shows the code</td>
+</tr>
+<tr>
+<td>Approaches</td>
+<td>—</td>
+<td>Big-bang, <strong>bottom-up (used)</strong>, top-down, sandwich</td>
+</tr>
+</tbody>
+</table>
+<h2>3. Unit Test Cases</h2>
+<p>Positive cases (P) verify correct behaviour on valid input; negative cases (N) verify rejection of invalid input.</p>
+<table>
+<thead>
+<tr>
+<th>Test Case ID</th>
+<th>Module</th>
+<th>Test Scenario</th>
+<th>Input</th>
+<th>Expected Result</th>
+<th>Actual Result</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>UT-01 (P)</td>
+<td>Student registration</td>
+<td>Register with valid data</td>
+<td>Aarav Sharma, aarav@example.com, 9876543210, <code>Secure@123</code> ×2</td>
+<td>Student created with an ID; exactly 1 row with that e-mail</td>
+<td>Student created, 1 row found</td>
+<td>Pass</td>
+</tr>
+<tr>
+<td>UT-02 (N)</td>
+<td>Student registration</td>
+<td>Duplicate e-mail</td>
+<td>Same e-mail registered twice</td>
+<td><code>ValidationError</code> "already exists"</td>
+<td>ValidationError raised with message</td>
+<td>Pass</td>
+</tr>
+<tr>
+<td>UT-03 (N)</td>
+<td>Student registration</td>
+<td>Invalid e-mail format</td>
+<td><code>aarav.example.com</code></td>
+<td><code>ValidationError</code> "valid email"</td>
+<td>ValidationError raised</td>
+<td>Pass</td>
+</tr>
+<tr>
+<td>UT-04 (N)</td>
+<td>Student registration</td>
+<td>Password ≠ confirmation</td>
+<td><code>Secure@123</code> / <code>Different@123</code></td>
+<td><code>ValidationError</code> "do not match"</td>
+<td>ValidationError raised</td>
+<td>Pass</td>
+</tr>
+<tr>
+<td>UT-05 (P)</td>
+<td>Student registration</td>
+<td>Password stored hashed</td>
+<td><code>Secure@123</code></td>
+<td>Hash ≠ plain text, starts with <code>pbkdf2:sha256</code>; <code>check_password</code> True</td>
+<td>Hash stored, verification True</td>
+<td>Pass</td>
+</tr>
+<tr>
+<td>UT-06 (P)</td>
+<td>Student login</td>
+<td>Valid credentials</td>
+<td>student@test.com / <code>Student@123</code></td>
+<td>Student returned; <code>last_login</code> set</td>
+<td>Student returned, last_login set</td>
+<td>Pass</td>
+</tr>
+<tr>
+<td>UT-07 (N)</td>
+<td>Student login</td>
+<td>Wrong password</td>
+<td>student@test.com / <code>Wrong@123</code></td>
+<td><code>AuthenticationError</code> "Invalid email or password"</td>
+<td>Raised with generic message</td>
+<td>Pass</td>
+</tr>
+<tr>
+<td>UT-08 (N)</td>
+<td>Student login</td>
+<td>Unregistered e-mail</td>
+<td>nobody@test.com</td>
+<td>Same generic error (no user enumeration)</td>
+<td>Raised with generic message</td>
+<td>Pass</td>
+</tr>
+<tr>
+<td>UT-09 (N)</td>
+<td>Student login</td>
+<td>Deactivated account</td>
+<td>is_active = False</td>
+<td><code>AuthenticationError</code> "deactivated"</td>
+<td>Raised</td>
+<td>Pass</td>
+</tr>
+<tr>
+<td>UT-10 (P)</td>
+<td>Student login</td>
+<td>E-mail case/space insensitive</td>
+<td><code>"  STUDENT@Test.com "</code></td>
+<td>Login succeeds</td>
+<td>Login succeeded</td>
+<td>Pass</td>
+</tr>
+<tr>
+<td>UT-11 (P)</td>
+<td>Password validation</td>
+<td>Strong password</td>
+<td><code>Secure@123</code></td>
+<td>No errors (<code>[]</code>)</td>
+<td><code>[]</code></td>
+<td>Pass</td>
+</tr>
+<tr>
+<td>UT-12 (N)</td>
+<td>Password validation</td>
+<td>Too short (7 chars)</td>
+<td><code>Ab@1xyz</code></td>
+<td>Error "at least 8"</td>
+<td>Error returned</td>
+<td>Pass</td>
+</tr>
+<tr>
+<td>UT-13 (N)</td>
+<td>Password validation</td>
+<td>Missing a character class (4 sub-cases)</td>
+<td><code>secure@123</code>, <code>SECURE@123</code>, <code>Secure@abc</code>, <code>Secure1234</code></td>
+<td>Errors: uppercase / lowercase / digit / special</td>
+<td>Each specific error returned</td>
+<td>Pass ×4</td>
+</tr>
+<tr>
+<td>UT-14 (P)</td>
+<td>Course creation</td>
+<td>Valid course form</td>
+<td>ML-320, 25 seats, valid dates</td>
+<td>Course created; available = max = 25; status Available</td>
+<td>As expected</td>
+<td>Pass</td>
+</tr>
+<tr>
+<td>UT-15 (N)</td>
+<td>Course creation</td>
+<td>End date before start</td>
+<td>end = today + 1, start = today + 30</td>
+<td><code>ValidationError</code> "End date cannot be before"</td>
+<td>Raised</td>
+<td>Pass</td>
+</tr>
+<tr>
+<td>UT-16 (N)</td>
+<td>Course creation</td>
+<td>Duplicate course code</td>
+<td>ML-320 twice</td>
+<td><code>ValidationError</code> "already in use"</td>
+<td>Raised</td>
+<td>Pass</td>
+</tr>
+<tr>
+<td>UT-17 (N)</td>
+<td>Course creation</td>
+<td>Invalid capacity</td>
+<td>max_seats = 0</td>
+<td><code>ValidationError</code> "Maximum seats"</td>
+<td>Raised</td>
+<td>Pass</td>
+</tr>
+<tr>
+<td>UT-18 (P)</td>
+<td>Course searching</td>
+<td>Search by name</td>
+<td>q = <code>python</code></td>
+<td>Only PY-101 returned</td>
+<td>[PY-101]</td>
+<td>Pass</td>
+</tr>
+<tr>
+<td>UT-19 (P)</td>
+<td>Course searching</td>
+<td>Search by category name</td>
+<td>q = <code>design</code></td>
+<td>Only UX-140 returned</td>
+<td>[UX-140]</td>
+<td>Pass</td>
+</tr>
+<tr>
+<td>UT-20 (P)</td>
+<td>Course searching</td>
+<td>Combined filters</td>
+<td>level = Advanced, duration = long</td>
+<td>Only DSA-301 (12 wks) returned</td>
+<td>[DSA-301]</td>
+<td>Pass</td>
+</tr>
+<tr>
+<td>UT-21 (N)</td>
+<td>Course searching</td>
+<td>No match</td>
+<td>q = <code>quantum</code></td>
+<td>Empty list</td>
+<td><code>[]</code></td>
+<td>Pass</td>
+</tr>
+<tr>
+<td>UT-22 (P)</td>
+<td>Course availability</td>
+<td>Status when 0 seats</td>
+<td>available = 0</td>
+<td><code>Full</code></td>
+<td>Full</td>
+<td>Pass</td>
+</tr>
+<tr>
+<td>UT-23 (P)</td>
+<td>Course availability</td>
+<td>Upcoming preserved</td>
+<td>status Upcoming, available 0</td>
+<td><code>Upcoming</code></td>
+<td>Upcoming</td>
+<td>Pass</td>
+</tr>
+<tr>
+<td>UT-24 (P)</td>
+<td>Course reservation</td>
+<td>Reserve available course</td>
+<td>10-seat course</td>
+<td>Status Pending; code <code>RSV-…</code>; seats 10 → 9</td>
+<td>As expected</td>
+<td>Pass</td>
+</tr>
+<tr>
+<td>UT-25 (N)</td>
+<td>Course reservation</td>
+<td>Reserve Upcoming course</td>
+<td>status Upcoming</td>
+<td><code>CourseNotReservableError</code></td>
+<td>Raised</td>
+<td>Pass</td>
+</tr>
+<tr>
+<td>UT-26 (N)</td>
+<td>Course reservation</td>
+<td>Non-existent course</td>
+<td>course_id 9999</td>
+<td><code>NotFoundError</code></td>
+<td>Raised</td>
+<td>Pass</td>
+</tr>
+<tr>
+<td>UT-27 (N)</td>
+<td>Duplicate reservation prevention</td>
+<td>Same student reserves twice</td>
+<td>same student + course</td>
+<td>2nd call → <code>DuplicateReservationError</code>; seats only −1</td>
+<td>Raised; seats = 9</td>
+<td>Pass</td>
+</tr>
+<tr>
+<td>UT-28 (P)</td>
+<td>Seat availability update</td>
+<td>Last seat taken</td>
+<td>1-seat course</td>
+<td>available 0; status Full</td>
+<td>0, Full</td>
+<td>Pass</td>
+</tr>
+<tr>
+<td>UT-29 (N)</td>
+<td>Seat availability update</td>
+<td>Reserve full course</td>
+<td>available 0</td>
+<td><code>CourseFullError</code>; no reservation row</td>
+<td>Raised; 0 rows</td>
+<td>Pass</td>
+</tr>
+<tr>
+<td>UT-30 (P)</td>
+<td>Reservation cancellation</td>
+<td>Cancel restores seat</td>
+<td>reserve then cancel (1-seat course)</td>
+<td>Cancelled; active_key NULL; seats 1; status Available</td>
+<td>As expected</td>
+<td>Pass</td>
+</tr>
+<tr>
+<td>UT-31 (N)</td>
+<td>Reservation cancellation</td>
+<td>Cancel twice</td>
+<td>cancelled reservation</td>
+<td><code>InvalidStateError</code></td>
+<td>Raised</td>
+<td>Pass</td>
+</tr>
+<tr>
+<td>UT-32 (N)</td>
+<td>Reservation cancellation</td>
+<td>Cancel another student's reservation</td>
+<td>other student_id</td>
+<td><code>NotFoundError</code></td>
+<td>Raised</td>
+<td>Pass</td>
+</tr>
+<tr>
+<td>UT-33 (P)</td>
+<td>Reservation cancellation</td>
+<td>Re-book after cancel</td>
+<td>reserve → cancel → reserve</td>
+<td>New reservation allowed; 2 rows in history</td>
+<td>2 rows</td>
+<td>Pass</td>
+</tr>
+<tr>
+<td>UT-34 (P)</td>
+<td>Admin authentication</td>
+<td>Valid admin login</td>
+<td>admin / <code>Admin@123</code></td>
+<td>Admin returned</td>
+<td>Admin returned</td>
+<td>Pass</td>
+</tr>
+<tr>
+<td>UT-35 (N)</td>
+<td>Admin authentication</td>
+<td>Wrong password</td>
+<td>admin / <code>admin123</code></td>
+<td><code>AuthenticationError</code> "Invalid administrator credentials"</td>
+<td>Raised</td>
+<td>Pass</td>
+</tr>
+<tr>
+<td>UT-36 (N)</td>
+<td>Admin authentication</td>
+<td>Empty fields</td>
+<td>"", ""</td>
+<td><code>AuthenticationError</code> "required"</td>
+<td>Raised</td>
+<td>Pass</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Unit test summary:</strong> 36 test cases (39 executions including parameters): 16 positive and 20 negative, <strong>all passed</strong>.</p>
+<h2>4. Integration Test Cases</h2>
+<p>Integration tests use the Flask <strong>test client</strong>. Each request passes through routing, the session/CSRF layer, services, the ORM and the database. Results are checked both in the HTTP response and <strong>directly in the database</strong>.</p>
+<table>
+<thead>
+<tr>
+<th>Test Case ID</th>
+<th>Integrated modules</th>
+<th>Test scenario</th>
+<th>Preconditions</th>
+<th>Test steps</th>
+<th>Expected result</th>
+<th>Actual result</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>IT-01</td>
+<td>Student registration ↔ Database ↔ Session</td>
+<td>Successful registration persists and logs in</td>
+<td>Empty students table</td>
+<td>1. POST <code>/register</code> with valid data 2. Follow redirect</td>
+<td>200, "Your account has been created"; row in <code>students</code> with hashed password; session role = student</td>
+<td>As expected</td>
+<td>Pass</td>
+</tr>
+<tr>
+<td>IT-02</td>
+<td>Registration ↔ Validation ↔ Database</td>
+<td>Invalid registration not stored</td>
+<td>Empty table</td>
+<td>POST <code>/register</code> with password <code>weak</code></td>
+<td>HTTP 422; message "at least 8 characters"; 0 rows</td>
+<td>422, message shown, 0 rows</td>
+<td>Pass</td>
+</tr>
+<tr>
+<td>IT-03</td>
+<td>Login module ↔ Authentication ↔ Session</td>
+<td>Login/logout life-cycle</td>
+<td>Student exists</td>
+<td>1. POST <code>/login</code> 2. GET <code>/dashboard</code> 3. POST <code>/logout</code> 4. GET <code>/dashboard</code></td>
+<td>302 → /dashboard; dashboard 200; after logout dashboard → 302</td>
+<td>As expected</td>
+<td>Pass</td>
+</tr>
+<tr>
+<td>IT-04</td>
+<td>Authorisation ↔ Student pages</td>
+<td>Protected pages need login</td>
+<td>Not logged in</td>
+<td>GET <code>/dashboard</code>, <code>/my-reservations</code>, <code>/profile</code></td>
+<td>Each 302 → <code>/login</code></td>
+<td>All redirected</td>
+<td>Pass</td>
+</tr>
+<tr>
+<td>IT-05</td>
+<td>Authentication ↔ Admin module</td>
+<td>Student cannot open admin area</td>
+<td>Logged in as student</td>
+<td>GET <code>/admin/</code></td>
+<td>302 → <code>/admin/login</code></td>
+<td>Redirected</td>
+<td>Pass</td>
+</tr>
+<tr>
+<td>IT-06</td>
+<td>Course module ↔ Database ↔ API</td>
+<td>Listing and search reflect DB</td>
+<td>2 courses</td>
+<td>1. GET <code>/courses/?q=python</code> 2. GET <code>/api/courses?q=design</code></td>
+<td>Page shows only the Python course; API count 1 = UX-140</td>
+<td>As expected</td>
+<td>Pass</td>
+</tr>
+<tr>
+<td>IT-07</td>
+<td>Course API ↔ Database</td>
+<td>Availability API matches DB</td>
+<td>Course 20 seats / 7 free</td>
+<td>GET <code>/api/courses/&lt;id&gt;/availability</code></td>
+<td>JSON available 7, max 20, reservable true</td>
+<td>As expected</td>
+<td>Pass</td>
+</tr>
+<tr>
+<td>IT-08</td>
+<td>Reservation ↔ Seat availability ↔ Confirmation page</td>
+<td>Reserve via HTTP</td>
+<td>Student logged in; 5-seat course</td>
+<td>POST <code>/courses/&lt;id&gt;/reserve</code>, follow redirect</td>
+<td>Confirmation shows reservation code and "Seat reserved!"; DB seats 5 → 4</td>
+<td>As expected</td>
+<td>Pass</td>
+</tr>
+<tr>
+<td>IT-09</td>
+<td>Reservation ↔ Seat availability</td>
+<td>Full course blocked</td>
+<td>Course 2 seats / 0 free</td>
+<td>POST reserve</td>
+<td>Flash "this course is full"; 0 reservations</td>
+<td>As expected</td>
+<td>Pass</td>
+</tr>
+<tr>
+<td>IT-10</td>
+<td>Reservation ↔ Duplicate check ↔ DB</td>
+<td>Duplicate blocked end-to-end</td>
+<td>Student already reserved</td>
+<td>POST reserve twice</td>
+<td>2nd shows "already have an active reservation"; 1 row; seats 4</td>
+<td>As expected</td>
+<td>Pass</td>
+</tr>
+<tr>
+<td>IT-11</td>
+<td>Cancellation ↔ Seat restoration ↔ Course status</td>
+<td>Cancel reopens a full course</td>
+<td>1-seat course reserved (Full)</td>
+<td>POST <code>/reservations/&lt;id&gt;/cancel</code></td>
+<td>"cancelled" shown; seats 1; status Available</td>
+<td>As expected</td>
+<td>Pass</td>
+</tr>
+<tr>
+<td>IT-12</td>
+<td>Admin module ↔ Course management ↔ Catalogue</td>
+<td>Admin creates a course</td>
+<td>Admin logged in</td>
+<td>POST <code>/admin/courses/new</code>, then GET <code>/courses/</code></td>
+<td>"created successfully"; new course visible publicly</td>
+<td>As expected</td>
+<td>Pass</td>
+</tr>
+<tr>
+<td>IT-13</td>
+<td>Admin course edit ↔ Reservations ↔ Seats</td>
+<td>Capacity change recalculates seats</td>
+<td>10-seat course with 1 reservation</td>
+<td>Admin POST edit with max_seats 15</td>
+<td>max 15, available 14; reservation kept</td>
+<td>As expected</td>
+<td>Pass</td>
+</tr>
+<tr>
+<td>IT-14</td>
+<td>Admin delete ↔ Reservation integrity</td>
+<td>Cannot delete a course with active reservations</td>
+<td>Course A reserved, course B empty</td>
+<td>POST delete A, POST delete B</td>
+<td>A refused ("has active reservations"), still exists; B deleted</td>
+<td>As expected</td>
+<td>Pass</td>
+</tr>
+<tr>
+<td>IT-15</td>
+<td>Admin reservation management ↔ Seats</td>
+<td>Reject restores seat</td>
+<td>3-seat course, 1 reservation</td>
+<td>Admin POST <code>/admin/reservations/&lt;id&gt;/reject</code> with remarks</td>
+<td>Status Rejected; seats back to 3</td>
+<td>As expected</td>
+<td>Pass</td>
+</tr>
+<tr>
+<td>IT-16</td>
+<td>Reservation ↔ Student dashboard ↔ Admin approval</td>
+<td>Dashboard reflects reservation and approval</td>
+<td>Student and admin exist</td>
+<td>1. Student reserves 2. Dashboard 3. Admin approves 4. Student opens My Reservations</td>
+<td>Dashboard shows course + Pending; later page shows Confirmed</td>
+<td>As expected</td>
+<td>Pass</td>
+</tr>
+<tr>
+<td>IT-17</td>
+<td>Security (CSRF) ↔ Login form</td>
+<td>Missing CSRF token rejected</td>
+<td>CSRF enabled</td>
+<td>POST <code>/login</code> without token</td>
+<td>HTTP 400</td>
+<td>400</td>
+<td>Pass</td>
+</tr>
+<tr>
+<td>IT-18</td>
+<td>Reservation ↔ Database transactions (concurrency)</td>
+<td>10 students race for the last seat</td>
+<td>Course 30 seats / 1 free; 10 students; SQLite file DB with separate connections (MySQL via <code>TEST_MYSQL_URL</code>)</td>
+<td>10 threads call <code>reserve_course</code> simultaneously (barrier)</td>
+<td>Exactly 1 "reserved", 9 "full"; available 0; status Full; 1 row</td>
+<td>1 reserved, 9 full, 1 row</td>
+<td>Pass</td>
+</tr>
+<tr>
+<td>ST-01</td>
+<td>Seed module ↔ Database</td>
+<td>Demo data consistent</td>
+<td>Empty DB</td>
+<td><code>seed_database()</code></td>
+<td>14 courses, 3 students; for every course, available = max − active; 1 Full course</td>
+<td>As expected</td>
+<td>Pass</td>
+</tr>
+<tr>
+<td>ST-02</td>
+<td>All public routes</td>
+<td>Public pages render</td>
+<td>1 course</td>
+<td>GET <code>/</code>, <code>/courses/</code>, details, login, register, admin login, health; GET unknown URL</td>
+<td>200 for all; 404 for unknown</td>
+<td>As expected</td>
+<td>Pass</td>
+</tr>
+<tr>
+<td>ST-03</td>
+<td>All student routes</td>
+<td>Student pages render</td>
+<td>Logged in, 1 reservation</td>
+<td>GET dashboard, reservations (3 tabs), profile, confirmation</td>
+<td>200 for all</td>
+<td>As expected</td>
+<td>Pass</td>
+</tr>
+<tr>
+<td>ST-04</td>
+<td>Profile ↔ Auth service ↔ DB</td>
+<td>Update profile and change password</td>
+<td>Logged in</td>
+<td>Update name/phone; wrong current password; correct change; re-login with new password</td>
+<td>Data saved; wrong password rejected; new password works</td>
+<td>As expected</td>
+<td>Pass</td>
+</tr>
+<tr>
+<td>ST-05</td>
+<td>All admin routes</td>
+<td>Admin pages render</td>
+<td>Admin logged in</td>
+<td>GET 11 admin URLs incl. filters</td>
+<td>200 for all</td>
+<td>As expected</td>
+<td>Pass</td>
+</tr>
+<tr>
+<td>ST-06</td>
+<td>Reports ↔ DB ↔ CSV</td>
+<td>CSV export</td>
+<td>1 reservation</td>
+<td>GET <code>/admin/reports/reservations.csv</code></td>
+<td><code>text/csv</code>; header + 1 data row</td>
+<td>As expected</td>
+<td>Pass</td>
+</tr>
+<tr>
+<td>ST-07</td>
+<td>Admin student management ↔ Login</td>
+<td>Deactivated student cannot log in</td>
+<td>Student exists</td>
+<td>Admin toggles account, student tries login</td>
+<td>HTTP 401, "deactivated"</td>
+<td>As expected</td>
+<td>Pass</td>
+</tr>
+<tr>
+<td>ST-08</td>
+<td>Admin course form ↔ Validation</td>
+<td>Invalid course form</td>
+<td>Admin logged in</td>
+<td>POST bad code/title</td>
+<td>HTTP 422; "Course code must look like"</td>
+<td>As expected</td>
+<td>Pass</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Integration test summary:</strong> 26 test cases (18 IT + 8 ST), <strong>all passed</strong>.</p>
+<h2>5. Requirement Traceability Matrix (extract)</h2>
+<table>
+<thead>
+<tr>
+<th>Requirement</th>
+<th>Unit tests</th>
+<th>Integration tests</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>FR-STU-01/02/03 Registration and validation</td>
+<td>UT-01..05, UT-11..13</td>
+<td>IT-01, IT-02</td>
+</tr>
+<tr>
+<td>FR-STU-04/05/06 Login/logout</td>
+<td>UT-06..10</td>
+<td>IT-03, IT-04, ST-07</td>
+</tr>
+<tr>
+<td>FR-STU-07 Profile</td>
+<td>—</td>
+<td>ST-04</td>
+</tr>
+<tr>
+<td>FR-CRS-02/03 Search and filter</td>
+<td>UT-18..21</td>
+<td>IT-06</td>
+</tr>
+<tr>
+<td>FR-CRS-06 Live availability</td>
+<td>—</td>
+<td>IT-07</td>
+</tr>
+<tr>
+<td>FR-CRS-07 Status derivation</td>
+<td>UT-22, UT-23, UT-28</td>
+<td>IT-11</td>
+</tr>
+<tr>
+<td>FR-RES-03 Not reservable</td>
+<td>UT-25, UT-26</td>
+<td>—</td>
+</tr>
+<tr>
+<td>FR-RES-04 Duplicate prevention</td>
+<td>UT-27</td>
+<td>IT-10</td>
+</tr>
+<tr>
+<td>FR-RES-05/06 Capacity and atomic seat update</td>
+<td>UT-24, UT-28, UT-29</td>
+<td>IT-08, IT-09, IT-18</td>
+</tr>
+<tr>
+<td>FR-RES-09/10/11 Cancellation</td>
+<td>UT-30..33</td>
+<td>IT-11</td>
+</tr>
+<tr>
+<td>FR-ADM-01/02 Admin auth</td>
+<td>UT-34..36</td>
+<td>IT-05</td>
+</tr>
+<tr>
+<td>FR-ADM-04/05/06 Course CRUD</td>
+<td>UT-14..17</td>
+<td>IT-12, IT-13, IT-14, ST-08</td>
+</tr>
+<tr>
+<td>FR-ADM-09 Approve/reject</td>
+<td>—</td>
+<td>IT-15, IT-16</td>
+</tr>
+<tr>
+<td>FR-ADM-10 Reports</td>
+<td>—</td>
+<td>ST-06</td>
+</tr>
+<tr>
+<td>NFR-SEC-01 Hashing</td>
+<td>UT-05</td>
+<td>IT-01</td>
+</tr>
+<tr>
+<td>NFR-SEC-04 CSRF</td>
+<td>—</td>
+<td>IT-17</td>
+</tr>
+<tr>
+<td>NFR-REL-03 Concurrency</td>
+<td>—</td>
+<td>IT-18</td>
+</tr>
+</tbody>
+</table>
+<h2>6. Sample Test Code</h2>
+<pre><code class="language-python"># tests/unit/test_unit.py
+def test_ut27_duplicate_reservation_prevented(app):
+    student, course = make_student(), make_course(seats=10)
+    reserve_course(student.student_id, course.course_id)
+    with pytest.raises(DuplicateReservationError):
+        reserve_course(student.student_id, course.course_id)
+    assert db.session.get(Course, course.course_id).available_seats == 9  # only one seat taken
+</code></pre>
+<pre><code class="language-python"># tests/integration/test_integration.py
+def test_it11_cancellation_restores_seat_and_reopens_course(client):
+    make_student()
+    course = make_course(seats=1)
+    login_student(client)
+    client.post(f&quot;/courses/{course.course_id}/reserve&quot;)
+    assert _course(course.course_id).status == &quot;Full&quot;
+    reservation = Reservation.query.one()
+    response = client.post(f&quot;/reservations/{reservation.reservation_id}/cancel&quot;, follow_redirects=True)
+    assert b&quot;cancelled&quot; in response.data
+    course = _course(course.course_id)
+    assert course.available_seats == 1 and course.status == &quot;Available&quot;
+</code></pre>
+<h2>7. Execution Evidence</h2>
+<p>Actual console output (saved in <code>tests/reports/ex6_unit_integration_run.txt</code>):</p>
+<pre><code class="language-text">&gt; python -m pytest tests/unit tests/integration -q
+collected 65 items
+
+tests\unit\test_unit.py .......................................          [ 60%]
+tests\integration\test_concurrency.py .                                  [ 61%]
+tests\integration\test_integration.py .................                  [ 87%]
+tests\integration\test_system.py ........                                [100%]
+
+======================= 65 passed in 179.60s (0:02:59) ========================
+</code></pre>
+<p>(The complete run of all 156 tests, with coverage, is in <code>tests/reports/pytest_output.txt</code>.)</p>
+<h2>8. Conclusion</h2>
+<p>36 unit test cases and 26 integration test cases, covering positive and negative scenarios, were designed for every module named in the exercise: registration, login, password validation, course creation, searching and availability, reservation, duplicate prevention, seat update, cancellation and admin authentication. Integration tests also covered registration ↔ DB, login ↔ authentication, course ↔ DB, reservation ↔ seats, cancellation ↔ restoration, admin ↔ course management and reservation ↔ dashboard. All tests were executed and passed. The concurrency test IT-18 additionally proves that the last seat cannot be double-booked.</p></body></html>

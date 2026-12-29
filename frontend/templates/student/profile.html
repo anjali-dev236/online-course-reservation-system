@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+{% from "macros.html" import icon, csrf_field %}
+{% block title %}My profile{% endblock %}
+{% block content %}
+{% set s = current_student %}
+<div class="container">
+  <div class="page-head"><h1>My profile</h1><p>Manage your personal details and password.</p></div>
+  <div class="split mt-3">
+    <div class="stack">
+      <div class="card">
+        <div class="card-head"><div><h3>Personal information</h3><p>Your email address is your login and cannot be changed.</p></div></div>
+        <form class="card-body" method="post" novalidate data-validate-form>
+          {{ csrf_field() }}<input type="hidden" name="action" value="profile">
+          <div class="form-group">
+            <label for="full_name">Full name <span class="req">*</span></label>
+            <input class="input" id="full_name" name="full_name" value="{{ s.full_name }}" maxlength="100" data-validate="name" required>
+            <div class="field-error"></div>
+          </div>
+          <div class="form-row">
+            <div class="form-group"><label for="email">Email</label><input class="input" id="email" value="{{ s.email }}" disabled></div>
+            <div class="form-group"><label for="phone">Mobile number</label>
+              <input class="input" id="phone" name="phone" value="{{ s.phone or '' }}" maxlength="10" data-validate="phone"><div class="field-error"></div></div>
+          </div>
+          <button class="btn btn-primary" type="submit">Save changes</button>
+        </form>
+      </div>
+      <div class="card">
+        <div class="card-head"><div><h3>Change password</h3><p>Use 8-64 characters with upper/lower case, a number and a symbol.</p></div></div>
+        <form class="card-body" method="post" novalidate data-validate-form>
+          {{ csrf_field() }}<input type="hidden" name="action" value="password">
+          <div class="form-group"><label for="current_password">Current password</label>
+            <input class="input" type="password" id="current_password" name="current_password" autocomplete="current-password" data-validate="required"><div class="field-error"></div></div>
+          <div class="form-row">
+            <div class="form-group"><label for="new_password">New password</label>
+              <input class="input" type="password" id="new_password" name="new_password" autocomplete="new-password" data-validate="password" data-strength="#pw2"><div class="strength" id="pw2"><span></span></div><div class="field-error"></div></div>
+            <div class="form-group"><label for="confirm_password">Confirm new password</label>
+              <input class="input" type="password" id="confirm_password" name="confirm_password" autocomplete="new-password" data-validate="match" data-match="new_password"><div class="field-error"></div></div>
+          </div>
+          <button class="btn btn-secondary" type="submit">{{ icon('lock') }} Update password</button>
+        </form>
+      </div>
+    </div>
+    <aside class="card">
+      <div class="card-body" style="text-align:center">
+        <div class="avatar avatar-lg" style="margin: 0 auto 12px">{{ s.initials }}</div>
+        <h3 class="mb-0">{{ s.full_name }}</h3>
+        <p class="text-muted text-sm">{{ s.email }}</p>
+        <ul class="facts" style="text-align:left">
+          <li><span>Member since</span><strong>{{ s.created_at|date }}</strong></li>
+          <li><span>Last login</span><strong>{{ s.last_login|datetime if s.last_login else '—' }}</strong></li>
+          <li><span>Active reservations</span><strong>{{ stats.active }}</strong></li>
+          <li><span>Total reservations</span><strong>{{ stats.total }}</strong></li>
+        </ul>
+      </div>
+    </aside>
+  </div>
+</div>
+{% endblock %}

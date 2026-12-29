@@ -1,0 +1,65 @@
+{% extends "admin/layout.html" %}
+{% from "macros.html" import icon, status_badge, csrf_field, empty_state %}
+{% block title %}Reservation management{% endblock %}
+{% block admin_content %}
+<div class="page-head-row mb-3">
+  <div><h1 class="mb-0">Reservation management</h1><p class="text-muted mb-0">Approve pending bookings, reject invalid ones and track every reservation.</p></div>
+  <a class="btn btn-secondary" href="{{ url_for('admin.reservations_csv') }}">{{ icon('download') }} Export CSV</a>
+</div>
+
+<div class="tabs">
+  <a href="{{ url_for('admin.reservations') }}" class="{{ 'active' if not status }}">All <span class="n">{{ stats.reservations }}</span></a>
+  <a href="{{ url_for('admin.reservations', status='Pending') }}" class="{{ 'active' if status == 'Pending' }}">Pending <span class="n">{{ stats.pending }}</span></a>
+  <a href="{{ url_for('admin.reservations', status='Confirmed') }}" class="{{ 'active' if status == 'Confirmed' }}">Confirmed <span class="n">{{ stats.confirmed }}</span></a>
+  <a href="{{ url_for('admin.reservations', status='Cancelled') }}" class="{{ 'active' if status == 'Cancelled' }}">Cancelled <span class="n">{{ stats.cancelled }}</span></a>
+  <a href="{{ url_for('admin.reservations', status='Rejected') }}" class="{{ 'active' if status == 'Rejected' }}">Rejected <span class="n">{{ stats.rejected }}</span></a>
+</div>
+
+<div class="card">
+  <form class="card-head" method="get" data-autosubmit>
+    {% if status %}<input type="hidden" name="status" value="{{ status }}">{% endif %}
+    <div class="input-icon" style="flex:1; max-width:380px">{{ icon('search') }}<input class="input" name="q" value="{{ q }}" placeholder="Reservation ID, student or course"></div>
+    <div class="row">
+      <select class="input" name="course" style="width:auto; max-width:260px" aria-label="Filter by course">
+        <option value="">All courses</option>
+        {% for c in courses %}<option value="{{ c.course_id }}" {{ 'selected' if course_id == c.course_id }}>{{ c.course_code }} &middot; {{ c.title }}</option>{% endfor %}
+      </select>
+      <button class="btn btn-secondary" type="submit">Filter</button>
+    </div>
+  </form>
+  {% if reservations %}
+  <div class="table-wrap"><table class="table">
+    <thead><tr><th>Reservation ID</th><th>Student</th><th>Course</th><th>Reserved on</th><th>Amount</th><th>Status</th><th class="text-right">Actions</th></tr></thead>
+    <tbody>
+    {% for r in reservations %}
+      <tr>
+        <td class="mono fw-bold">{{ r.reservation_code }}</td>
+        <td><a class="cell-title" href="{{ url_for('admin.student_detail', student_id=r.student_id) }}">{{ r.student.full_name }}</a><div class="cell-sub">{{ r.student.email }}</div></td>
+        <td>{{ r.course.title }}<div class="cell-sub"><span class="mono">{{ r.course.course_code }}</span> &middot; {{ r.course.available_seats }}/{{ r.course.max_seats }} seats free</div></td>
+        <td>{{ r.reserved_at|datetime }}</td>
+        <td>{{ r.amount|currency }}</td>
+        <td>{{ status_badge(r.status) }}{% if r.admin_remarks %}<div class="cell-sub">{{ r.admin_remarks }}</div>{% endif %}</td>
+        <td><div class="actions">
+          {% if r.status == 'Pending' %}
+          <form method="post" action="{{ url_for('admin.reservation_action', reservation_id=r.reservation_id, action='approve') }}" class="inline-form">
+            {{ csrf_field() }}<input type="hidden" name="next" value="{{ request.full_path }}">
+            <button class="btn btn-success btn-sm" type="submit">{{ icon('check', 'icon-sm') }} Approve</button>
+          </form>
+          {% endif %}
+          {% if r.is_active %}
+          <form method="post" action="{{ url_for('admin.reservation_action', reservation_id=r.reservation_id, action='reject') }}" class="inline-form"
+                data-confirm="Reject reservation {{ r.reservation_code }} by {{ r.student.full_name }}? The seat will be released."
+                data-confirm-title="Reject reservation?" data-confirm-ok="Reject" data-confirm-tone="danger">
+            {{ csrf_field() }}<input type="hidden" name="next" value="{{ request.full_path }}">
+            <button class="btn btn-danger-soft btn-sm" type="submit">{{ icon('x', 'icon-sm') }} Reject</button>
+          </form>
+          {% else %}<span class="cell-sub">Closed {{ r.cancelled_at|date if r.cancelled_at }}</span>{% endif %}
+        </div></td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table></div>
+  {% else %}{{ empty_state('No reservations found', 'No reservation matches the selected filters.', 'ticket') }}{% endif %}
+  <div class="card-foot text-sm text-muted">{{ reservations|length }} reservation{{ '' if reservations|length == 1 else 's' }} shown</div>
+</div>
+{% endblock %}

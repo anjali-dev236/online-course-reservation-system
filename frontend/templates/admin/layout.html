@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% from "macros.html" import icon %}
+{% block body_class %}admin{% endblock %}
+{% block footer %}{% endblock %}
+{% block content %}
+{% set ep = request.endpoint or '' %}
+<div class="admin-shell">
+  <nav class="sidebar" aria-label="Admin navigation">
+    <div class="label">Overview</div>
+    <a href="{{ url_for('admin.dashboard') }}" class="{{ 'active' if ep == 'admin.dashboard' }}">{{ icon('grid') }} Dashboard</a>
+    <a href="{{ url_for('admin.reports') }}" class="{{ 'active' if ep == 'admin.reports' }}">{{ icon('bar-chart') }} Reports</a>
+    <div class="label">Management</div>
+    <a href="{{ url_for('admin.courses') }}" class="{{ 'active' if ep.startswith('admin.course') }}">{{ icon('book') }} Courses</a>
+    <a href="{{ url_for('admin.reservations') }}" class="{{ 'active' if ep.startswith('admin.reservation') }}">{{ icon('ticket') }} Reservations</a>
+    <a href="{{ url_for('admin.students') }}" class="{{ 'active' if ep.startswith('admin.student') }}">{{ icon('users') }} Students</a>
+    <div class="label">Shortcuts</div>
+    <a href="{{ url_for('admin.course_new') }}">{{ icon('plus') }} Add course</a>
+    <a href="{{ url_for('admin.reservations', status='Pending') }}">{{ icon('clock') }} Pending approvals</a>
+    <a href="{{ url_for('courses.list_courses') }}">{{ icon('eye') }} Public catalogue</a>
+  </nav>
+  <div class="admin-main">{% block admin_content %}{% endblock %}</div>
+</div>
+{% endblock %}

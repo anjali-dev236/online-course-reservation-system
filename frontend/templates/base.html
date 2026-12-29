@@ -1,0 +1,116 @@
+<!doctype html>
+{% from "macros.html" import icon, csrf_field %}
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}{{ app_name }}{% endblock %} &middot; {{ app_name }}</title>
+  <meta name="description" content="EduReserve - Online Course Reservation System">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232547d0'/%3E%3Cpath d='M9 11l7-4 7 4-7 4z' fill='white'/%3E%3Cpath d='M12 14v5c2 2 6 2 8 0v-5' stroke='white' stroke-width='2' fill='none'/%3E%3C/svg%3E">
+</head>
+<body class="{% block body_class %}{% endblock %}">
+  {% set ep = request.endpoint or '' %}
+  <header class="navbar">
+    <div class="container">
+      <a class="brand" href="{{ url_for('admin.dashboard') if current_admin else url_for('main.index') }}">
+        <span class="brand-mark">{{ icon('cap') }}</span>{{ app_name }}{% if current_admin %}<small>ADMIN</small>{% endif %}
+      </a>
+      <button class="nav-toggle" aria-label="Toggle navigation">{{ icon('menu', 'icon-lg') }}</button>
+      <nav class="nav-links">
+        {% if current_admin %}
+          <a href="{{ url_for('admin.dashboard') }}" class="{{ 'active' if ep == 'admin.dashboard' }}">Dashboard</a>
+          <a href="{{ url_for('admin.courses') }}" class="{{ 'active' if ep.startswith('admin.course') }}">Courses</a>
+          <a href="{{ url_for('admin.reservations') }}" class="{{ 'active' if ep.startswith('admin.reservation') }}">Reservations</a>
+          <a href="{{ url_for('courses.list_courses') }}">View Catalogue</a>
+        {% else %}
+          <a href="{{ url_for('main.index') }}" class="{{ 'active' if ep == 'main.index' }}">Home</a>
+          <a href="{{ url_for('courses.list_courses') }}" class="{{ 'active' if ep.startswith('courses.') }}">Browse Courses</a>
+          {% if current_student %}
+            <a href="{{ url_for('student.dashboard') }}" class="{{ 'active' if ep == 'student.dashboard' }}">Dashboard</a>
+            <a href="{{ url_for('student.my_reservations') }}" class="{{ 'active' if ep in ('student.my_reservations', 'student.confirmation') }}">My Reservations</a>
+          {% endif %}
+        {% endif %}
+      </nav>
+      <div class="nav-actions">
+        {% if current_student or current_admin %}
+          {% set who = current_student or current_admin %}
+          <a class="user-chip" href="{{ url_for('student.profile') if current_student else url_for('admin.dashboard') }}">
+            <span class="avatar">{{ who.initials }}</span>
+            <span class="meta"><strong>{{ who.full_name }}</strong><span>{{ 'Student' if current_student else 'Administrator' }}</span></span>
+          </a>
+          <form method="post" action="{{ url_for('auth.logout_view') }}" class="inline-form">
+            {{ csrf_field() }}
+            <button class="btn btn-ghost btn-sm" type="submit" title="Log out">{{ icon('logout') }} Logout</button>
+          </form>
+        {% else %}
+          <a class="btn btn-ghost" href="{{ url_for('auth.login') }}">Log in</a>
+          <a class="btn btn-primary" href="{{ url_for('auth.register') }}">Sign up free</a>
+        {% endif %}
+      </div>
+    </div>
+  </header>
+
+  <div class="toasts" aria-live="polite">
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% for category, message in messages %}
+        {% set ico = {'success': 'check-circle', 'danger': 'x-circle', 'warning': 'alert'}.get(category, 'info') %}
+        <div class="toast {{ category }}" role="alert">
+          {{ icon(ico) }}<div class="msg">{{ message }}</div>
+          <button class="close" aria-label="Dismiss">{{ icon('x', 'icon-sm') }}</button>
+        </div>
+      {% endfor %}
+    {% endwith %}
+  </div>
+
+  <main>{% block content %}{% endblock %}</main>
+
+  {% block footer %}
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a class="brand" href="{{ url_for('main.index') }}"><span class="brand-mark">{{ icon('cap') }}</span>{{ app_name }}</a>
+          <p class="mt-2">An online course reservation platform: discover courses, check seat availability in real time and reserve your place in seconds.</p>
+        </div>
+        <div><h4>Explore</h4><ul>
+          <li><a href="{{ url_for('courses.list_courses') }}">All courses</a></li>
+          <li><a href="{{ url_for('courses.list_courses', status='Available') }}">Open for booking</a></li>
+          <li><a href="{{ url_for('courses.list_courses', status='Upcoming') }}">Upcoming</a></li>
+        </ul></div>
+        <div><h4>Students</h4><ul>
+          <li><a href="{{ url_for('auth.register') }}">Create account</a></li>
+          <li><a href="{{ url_for('auth.login') }}">Student login</a></li>
+          <li><a href="{{ url_for('student.my_reservations') }}">My reservations</a></li>
+        </ul></div>
+        <div><h4>Administration</h4><ul>
+          <li><a href="{{ url_for('auth.admin_login') }}">Admin login</a></li>
+          <li><a href="{{ url_for('api.health') }}">System status</a></li>
+        </ul></div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; {{ today.year }} {{ app_name }} &middot; Online Course Reservation System</span>
+        <span>Software Engineering Practical Project</span>
+      </div>
+    </div>
+  </footer>
+  {% endblock %}
+
+  <div class="modal-backdrop" id="confirm-modal" role="dialog" aria-modal="true" aria-labelledby="confirm-title">
+    <div class="modal">
+      <div class="stat-icon tone-primary">{{ icon('alert') }}</div>
+      <h3 id="confirm-title" data-title>Are you sure?</h3>
+      <p data-message></p>
+      <div class="row">
+        <button type="button" class="btn btn-secondary" data-cancel>Go back</button>
+        <button type="button" class="btn btn-primary" data-ok>Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

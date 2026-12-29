@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% from "macros.html" import icon, status_badge, csrf_field %}
+{% block title %}Booking confirmation {{ reservation.reservation_code }}{% endblock %}
+{% block content %}
+{% set c = reservation.course %}
+<div class="container">
+  <div class="page-head no-print"><a href="{{ url_for('student.my_reservations') }}">{{ icon('arrow-left', 'icon-sm') }} Back to my reservations</a></div>
+  <div class="card ticket mt-2">
+    <div class="ticket-top" {% if not reservation.is_active %}style="background: linear-gradient(160deg, #f2f4f7, #fff)"{% endif %}>
+      {% if reservation.is_active %}
+        <div class="check">{{ icon('check') }}</div>
+        <h1>{{ 'Booking confirmed!' if reservation.status == 'Confirmed' else 'Seat reserved!' }}</h1>
+        <p class="text-muted mb-0">{% if reservation.status == 'Pending' %}Your seat is held. The reservation is awaiting administrator approval.{% else %}Your place in this course is confirmed. See you in class!{% endif %}</p>
+      {% else %}
+        <div class="check" style="background: var(--muted); box-shadow:none">{{ icon('x') }}</div>
+        <h1>Reservation {{ reservation.status|lower }}</h1>
+        <p class="text-muted mb-0">This reservation is no longer active and its seat has been released.</p>
+      {% endif %}
+      <div class="ticket-code">{{ reservation.reservation_code }}</div>
+      <div class="hint">Reservation ID &middot; quote this in any correspondence</div>
+    </div>
+    <dl class="ticket-grid mb-0">
+      <div><dt>Course</dt><dd>{{ c.title }}</dd></div>
+      <div><dt>Course ID</dt><dd class="mono">{{ c.course_code }}</dd></div>
+      <div><dt>Student</dt><dd>{{ reservation.student.full_name }}</dd></div>
+      <div><dt>Email</dt><dd>{{ reservation.student.email }}</dd></div>
+      <div><dt>Instructor</dt><dd>{{ c.instructor_name }}</dd></div>
+      <div><dt>Level / Duration</dt><dd>{{ c.level }} &middot; {{ c.duration_weeks }} weeks</dd></div>
+      <div><dt>Schedule</dt><dd>{{ c.start_date|date }} &ndash; {{ c.end_date|date }}</dd></div>
+      <div><dt>Amount</dt><dd>{{ reservation.amount|currency }}</dd></div>
+      <div><dt>Reserved on</dt><dd>{{ reservation.reserved_at|datetime }}</dd></div>
+      <div><dt>Status</dt><dd>{{ status_badge(reservation.status) }}</dd></div>
+      {% if reservation.admin_remarks %}<div style="grid-column: 1 / -1"><dt>Administrator remarks</dt><dd>{{ reservation.admin_remarks }}</dd></div>{% endif %}
+    </dl>
+    <div class="card-foot row-between wrap no-print">
+      <span class="text-sm text-muted">{{ icon('info', 'icon-sm') }} Free cancellation until {{ c.start_date|date }}.</span>
+      <div class="row wrap">
+        <button class="btn btn-secondary" type="button" onclick="window.print()">{{ icon('printer') }} Print</button>
+        {% if reservation.is_active and c.start_date > today %}
+        <form method="post" action="{{ url_for('student.cancel', reservation_id=reservation.reservation_id) }}" class="inline-form"
+              data-confirm="Cancel reservation {{ reservation.reservation_code }}? Your seat will be released to other students."
+              data-confirm-title="Cancel reservation?" data-confirm-ok="Yes, cancel it" data-confirm-tone="danger">
+          {{ csrf_field() }}
+          <button class="btn btn-danger-soft" type="submit">{{ icon('x') }} Cancel reservation</button>
+        </form>
+        {% endif %}
+        <a class="btn btn-primary" href="{{ url_for('student.dashboard') }}">Go to dashboard</a>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

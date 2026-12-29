@@ -1,0 +1,24 @@
+# Secrets and local configuration
+.env
+
+# Python
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+
+# Local databases created by --init-db (SQLite demo mode / tests)
+backend/instance/
+*.db
+
+# Editors / OS
+.vscode/*
+!.vscode/launch.json
+.idea/
+.DS_Store
+Thumbs.db
+
+# Generated test reports
+tests/reports/coverage_html/
+tests/reports/junit.xml

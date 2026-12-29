@@ -1,0 +1,86 @@
+{% extends "base.html" %}
+{% from "macros.html" import icon, course_card %}
+{% block title %}Reserve your seat in top courses{% endblock %}
+{% block content %}
+<section class="hero">
+  <div class="container">
+    <div>
+      <span class="eyebrow">{{ icon('star', 'icon-sm') }} Live seat availability &middot; Instant booking</span>
+      <h1>Learn from expert instructors. <em>Reserve your seat</em> before it's gone.</h1>
+      <p class="lead">Browse curated programmes in programming, data science, cloud and design. Check real-time seat availability and secure your place in a few clicks.</p>
+      <form class="hero-search" action="{{ url_for('courses.list_courses') }}" method="get" role="search">
+        <div class="input-icon" style="flex:1">{{ icon('search') }}<input class="input" name="q" placeholder="Search by course, category or instructor" aria-label="Search courses"></div>
+        <button class="btn btn-primary btn-lg" type="submit">Search</button>
+      </form>
+      <div class="hero-stats">
+        <div><strong>{{ stats.courses }}+</strong><span>Courses</span></div>
+        <div><strong>{{ stats.categories }}</strong><span>Categories</span></div>
+        <div><strong>{{ stats.instructors }}</strong><span>Expert instructors</span></div>
+        <div><strong>{{ stats.students }}+</strong><span>Registered learners</span></div>
+      </div>
+    </div>
+    <div class="hero-panel" aria-hidden="true">
+      <div class="row-between"><strong>Filling fast</strong><span class="live">Live</span></div>
+      {% for c in featured[:3] %}
+      <div class="mini">
+        <span class="dot" style="background: {{ c.category.name|gradient }}"></span>
+        <div style="flex:1; min-width:0">
+          <strong>{{ c.title }}</strong>
+          <small>{{ c.available_seats }} of {{ c.max_seats }} seats left &middot; starts {{ c.start_date|date('%d %b') }}</small>
+        </div>
+      </div>
+      {% endfor %}
+      <a class="btn btn-primary btn-block mt-2" href="{{ url_for('courses.list_courses') }}">Explore all courses {{ icon('arrow-right') }}</a>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="row-between mb-3 wrap">
+      <div><h2 class="mb-0">Featured courses</h2><p class="text-muted mb-0">Open for reservation right now</p></div>
+      <a class="btn btn-secondary" href="{{ url_for('courses.list_courses') }}">View all {{ icon('arrow-right') }}</a>
+    </div>
+    <div class="course-grid">
+      {% for course in featured %}{{ course_card(course) }}{% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section" style="background:#fff; border-top:1px solid var(--line); border-bottom:1px solid var(--line)">
+  <div class="container">
+    <div class="section-title"><h2>Browse by category</h2><p>Find the right course for where you are and where you want to go.</p></div>
+    <div class="grid grid-4">
+      {% for cat in categories %}
+      <a class="category-pill" href="{{ url_for('courses.list_courses', category=cat.category_id) }}">
+        <span class="swatch" style="background: {{ cat.name|gradient }}"></span>
+        <span>{{ cat.name }}<br><small class="text-muted" style="font-weight:600">{{ cat.courses|length }} courses</small></span>
+      </a>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-title"><h2>Why students choose {{ app_name }}</h2><p>Everything you need to plan your learning, in one place.</p></div>
+    <div class="grid grid-3">
+      <div class="card feature"><div class="stat-icon tone-primary">{{ icon('eye') }}</div><h3>Real-time availability</h3><p>Seat counts update the instant a reservation is made or cancelled, so you always see the true picture.</p></div>
+      <div class="card feature"><div class="stat-icon tone-success">{{ icon('shield') }}</div><h3>Guaranteed fair booking</h3><p>Transaction-safe reservations mean the last seat can never be double-booked, and duplicates are blocked automatically.</p></div>
+      <div class="card feature"><div class="stat-icon tone-warning">{{ icon('ticket') }}</div><h3>Instant confirmation</h3><p>Receive a unique reservation ID immediately and manage or cancel bookings from your dashboard.</p></div>
+    </div>
+    <div class="grid grid-3 steps mt-4">
+      <div class="card step"><h3>Create your account</h3><p>Sign up in under a minute with your email address.</p></div>
+      <div class="card step"><h3>Find a course</h3><p>Search and filter by category, level and duration.</p></div>
+      <div class="card step"><h3>Reserve your seat</h3><p>Confirm the booking and get your reservation ID instantly.</p></div>
+    </div>
+    <div class="cta mt-4">
+      <div><h2>Ready to start learning?</h2><p>Join {{ app_name }} today and reserve a seat in your next course.</p></div>
+      <div class="row wrap">
+        <a class="btn btn-light btn-lg" href="{{ url_for('auth.register') }}">Create free account</a>
+        <a class="btn btn-outline-light btn-lg" href="{{ url_for('courses.list_courses') }}">Browse courses</a>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

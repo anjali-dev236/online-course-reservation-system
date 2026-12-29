@@ -1,0 +1,80 @@
+{% extends "admin/layout.html" %}
+{% from "macros.html" import icon, csrf_field, seat_meter %}
+{% block title %}{{ 'Edit course' if course else 'Add course' }}{% endblock %}
+{% block admin_content %}
+<div class="mb-3">
+  <a href="{{ url_for('admin.courses') }}" class="text-sm">{{ icon('arrow-left', 'icon-sm') }} Back to courses</a>
+  <h1 class="mt-1 mb-0">{{ 'Edit course' if course else 'Add a new course' }}</h1>
+  <p class="text-muted mb-0">{{ 'Update details for ' ~ course.course_code if course else 'Fill in the details below. All fields marked * are required.' }}</p>
+</div>
+
+<form method="post" novalidate data-validate-form>
+  {{ csrf_field() }}
+  <div class="split">
+    <div class="stack">
+      <div class="card">
+        <div class="card-head"><h3>Basic information</h3></div>
+        <div class="card-body">
+          <div class="form-row">
+            <div class="form-group"><label for="course_code">Course ID / code <span class="req">*</span></label>
+              <input class="input mono" id="course_code" name="course_code" value="{{ form.get('course_code', '') }}" placeholder="e.g. CS-101" maxlength="20" data-validate="required" required>
+              <div class="hint">2-6 letters, optional hyphen, 2-4 digits.</div><div class="field-error"></div></div>
+            <div class="form-group"><label for="category_id">Category <span class="req">*</span></label>
+              <select class="input" id="category_id" name="category_id" data-validate="required" required>
+                <option value="">Select category</option>
+                {% for cat in categories %}<option value="{{ cat.category_id }}" {{ 'selected' if form.get('category_id')|string == cat.category_id|string }}>{{ cat.name }}</option>{% endfor %}
+              </select><div class="field-error"></div></div>
+          </div>
+          <div class="form-group"><label for="title">Course name <span class="req">*</span></label>
+            <input class="input" id="title" name="title" value="{{ form.get('title', '') }}" maxlength="150" data-validate="required" required><div class="field-error"></div></div>
+          <div class="form-group"><label for="description">Description <span class="req">*</span></label>
+            <textarea class="input" id="description" name="description" rows="6" data-validate="required" required>{{ form.get('description', '') }}</textarea>
+            <div class="hint">Minimum 20 characters.</div><div class="field-error"></div></div>
+          <div class="form-group mb-0"><label for="instructor_name">Instructor name <span class="req">*</span></label>
+            <input class="input" id="instructor_name" name="instructor_name" value="{{ form.get('instructor_name', '') }}" maxlength="100" data-validate="name" required><div class="field-error"></div></div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-head"><h3>Schedule & pricing</h3></div>
+        <div class="card-body">
+          <div class="form-row-3">
+            <div class="form-group"><label for="level">Level <span class="req">*</span></label>
+              <select class="input" id="level" name="level">{% for l in levels %}<option {{ 'selected' if form.get('level') == l }}>{{ l }}</option>{% endfor %}</select></div>
+            <div class="form-group"><label for="duration_weeks">Duration (weeks) <span class="req">*</span></label>
+              <input class="input" type="number" min="1" max="52" id="duration_weeks" name="duration_weeks" value="{{ form.get('duration_weeks', '') }}" data-validate="required" required><div class="field-error"></div></div>
+            <div class="form-group"><label for="fee">Fee (&#8377;) <span class="req">*</span></label>
+              <input class="input" type="number" min="0" step="0.01" id="fee" name="fee" value="{{ form.get('fee', '') }}" data-validate="required" required><div class="field-error"></div></div>
+          </div>
+          <div class="form-row">
+            <div class="form-group mb-0"><label for="start_date">Start date <span class="req">*</span></label>
+              <input class="input" type="date" id="start_date" name="start_date" value="{{ form.get('start_date', '') }}" data-validate="required" required><div class="field-error"></div></div>
+            <div class="form-group mb-0"><label for="end_date">End date <span class="req">*</span></label>
+              <input class="input" type="date" id="end_date" name="end_date" value="{{ form.get('end_date', '') }}" data-validate="required" required><div class="field-error"></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <aside class="stack">
+      <div class="card">
+        <div class="card-head"><h3>Capacity & status</h3></div>
+        <div class="card-body">
+          <div class="form-group"><label for="max_seats">Maximum seat capacity <span class="req">*</span></label>
+            <input class="input" type="number" min="1" max="500" id="max_seats" name="max_seats" value="{{ form.get('max_seats', '') }}" data-validate="required" required>
+            <div class="hint">{% if course %}{{ course.booked_seats }} seat(s) currently reserved &mdash; capacity cannot go below this.{% else %}Available seats start equal to capacity.{% endif %}</div><div class="field-error"></div></div>
+          {% if course %}<div class="form-group">{{ seat_meter(course) }}</div>{% endif %}
+          <div class="form-group mb-0"><label for="status">Enrolment status</label>
+            <select class="input" id="status" name="status">
+              <option value="Available" {{ 'selected' if form.get('status') != 'Upcoming' }}>Open for reservation</option>
+              <option value="Upcoming" {{ 'selected' if form.get('status') == 'Upcoming' }}>Upcoming (not yet open)</option>
+            </select>
+            <div class="hint">"Full" is set automatically when available seats reach zero.</div></div>
+        </div>
+      </div>
+      <div class="card"><div class="card-body">
+        <button class="btn btn-primary btn-block btn-lg" type="submit">{{ icon('check') }} {{ 'Save changes' if course else 'Create course' }}</button>
+        <a class="btn btn-ghost btn-block mt-1" href="{{ url_for('admin.courses') }}">Cancel</a>
+      </div></div>
+    </aside>
+  </div>
+</form>
+{% endblock %}

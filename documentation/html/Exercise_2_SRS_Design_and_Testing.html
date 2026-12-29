@@ -1,0 +1,2016 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Exercise 2: Software Requirement Specification, Design Documents and Testing-Phase Documents</title><style>
+@page { size: A4; margin: 18mm 16mm 20mm 16mm; }
+:root { --ink:#101828; --muted:#475467; --line:#d0d5dd; --brand:#2547d0; --soft:#eef2ff; }
+* { box-sizing: border-box; }
+body { font-family: "Segoe UI", "Calibri", Arial, sans-serif; color: var(--ink); font-size: 10.5pt;
+       line-height: 1.55; max-width: 980px; margin: 0 auto; padding: 24px 28px 60px; background: #fff; }
+h1 { font-size: 21pt; color: var(--brand); border-bottom: 3px solid var(--brand); padding-bottom: 6px; margin: 0 0 14px; }
+h2 { font-size: 15pt; color: #1e3a8a; margin: 26px 0 10px; border-bottom: 1px solid var(--line); padding-bottom: 4px; }
+h3 { font-size: 12.5pt; margin: 20px 0 8px; color: #1f2937; }
+h4 { font-size: 11pt; margin: 16px 0 6px; }
+p { margin: 0 0 9px; text-align: justify; }
+a { color: var(--brand); }
+table { border-collapse: collapse; width: 100%; margin: 10px 0 16px; font-size: 9.2pt; page-break-inside: auto; }
+tr { page-break-inside: avoid; }
+th { background: var(--soft); color: #1e3a8a; text-align: left; font-weight: 700; }
+th, td { border: 1px solid var(--line); padding: 5px 7px; vertical-align: top; }
+tbody tr:nth-child(even) td { background: #fafbff; }
+code { font-family: Consolas, "Courier New", monospace; font-size: 9pt; background: #f2f4f7; padding: 1px 4px; border-radius: 3px; }
+pre { background: #0f172a; color: #e2e8f0; padding: 12px 14px; border-radius: 6px; overflow-x: auto; font-size: 8.6pt;
+      line-height: 1.45; page-break-inside: avoid; }
+pre code { background: none; color: inherit; padding: 0; font-size: inherit; }
+blockquote { margin: 10px 0; padding: 8px 14px; border-left: 4px solid var(--brand); background: var(--soft); color: #1f2937; }
+img { max-width: 100%; height: auto; display: block; margin: 10px auto 4px; border: 1px solid #e4e7ec; border-radius: 4px;
+      page-break-inside: avoid; }
+p > img + em, p > em:only-child { display: block; }
+p:has(> img) { text-align: center; page-break-inside: avoid; }
+em { color: var(--muted); }
+hr { border: 0; border-top: 1px solid var(--line); margin: 22px 0; }
+ul, ol { margin: 0 0 10px 20px; padding: 0; }
+li { margin: 2px 0; }
+.doc-break { page-break-before: always; }
+.cover { height: 250mm; display: flex; flex-direction: column; justify-content: center; text-align: center; page-break-after: always; }
+.cover .badge { display: inline-block; margin: 0 auto 18px; background: var(--brand); color: #fff; padding: 6px 16px; border-radius: 99px; font-weight: 700; letter-spacing: .05em; font-size: 10pt; }
+.cover h1 { border: 0; font-size: 30pt; margin-bottom: 6px; }
+.cover .sub { font-size: 14pt; color: var(--muted); margin-bottom: 36px; }
+.cover table { width: 70%; margin: 0 auto; font-size: 11pt; }
+.toc { page-break-after: always; }
+.toc ol { font-size: 12pt; line-height: 2; }
+nav.top { font-size: 9.5pt; margin-bottom: 14px; color: var(--muted); }
+@media print { nav.top { display: none; } body { padding: 0; max-width: none; } }
+</style></head><body><nav class="top"><a href="index.html">&larr; Contents</a></nav><h1>Exercise 2: Software Requirement Specification, Design Documents and Testing-Phase Documents</h1>
+<p><strong>Project:</strong> Online Course Reservation System (EduReserve)</p>
+<p><strong>Aim:</strong> To prepare an IEEE 830-style Software Requirement Specification (SRS), the Software Design Document (SDD) and the testing-phase documents for the Online Course Reservation System.</p>
+<hr />
+<h1>PART A: SOFTWARE REQUIREMENT SPECIFICATION (SRS)</h1>
+<p><em>Prepared in accordance with IEEE Std 830-1998 / ISO/IEC/IEEE 29148 recommended practice.</em></p>
+<table>
+<thead>
+<tr>
+<th>Document</th>
+<th>SRS for Online Course Reservation System</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Version</td>
+<td>1.0</td>
+</tr>
+<tr>
+<td>Status</td>
+<td>Baselined (CI-DOC-02)</td>
+</tr>
+<tr>
+<td>Prepared by</td>
+<td>Development team (student)</td>
+</tr>
+</tbody>
+</table>
+<h2>1. Introduction</h2>
+<h3>1.1 Purpose</h3>
+<p>This SRS specifies the functional and non-functional requirements of the <strong>Online Course Reservation System (EduReserve)</strong>. It is the agreed basis for design, implementation and testing. Its intended readers are the developer, the tester, the project guide/evaluator and the institute administrators who will accept the system.</p>
+<h3>1.2 Scope</h3>
+<p>EduReserve is a web application that lets <strong>students</strong> browse a course catalogue, check live seat availability, reserve and cancel seats and view their reservation history. It lets <strong>administrators</strong> manage courses, students and reservations and obtain reports. The system enforces seat capacity, prevents duplicate reservations and handles concurrent bookings safely. Online payment, notifications and waiting lists are excluded (see Exercise 1 §8).</p>
+<h3>1.3 Definitions, Acronyms and Abbreviations</h3>
+<table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Definition</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>OCRS</td>
+<td>Online Course Reservation System</td>
+</tr>
+<tr>
+<td>Student</td>
+<td>A registered learner who can reserve seats</td>
+</tr>
+<tr>
+<td>Visitor</td>
+<td>An unauthenticated user browsing the public catalogue</td>
+</tr>
+<tr>
+<td>Administrator (Admin)</td>
+<td>Staff member who manages courses, students and reservations</td>
+</tr>
+<tr>
+<td>Course</td>
+<td>An instructor-led programme with fixed dates and limited seats</td>
+</tr>
+<tr>
+<td>Seat / Capacity</td>
+<td>One place in a course / the maximum number of places (<code>max_seats</code>)</td>
+</tr>
+<tr>
+<td>Available seats</td>
+<td>Capacity minus active reservations (<code>available_seats</code>)</td>
+</tr>
+<tr>
+<td>Reservation</td>
+<td>A student's claim on one seat in one course</td>
+</tr>
+<tr>
+<td>Active reservation</td>
+<td>A reservation in status <em>Pending</em> or <em>Confirmed</em> (it occupies a seat)</td>
+</tr>
+<tr>
+<td>Reservation ID</td>
+<td>Unique human-readable code, format <code>RSV-YYYYMMDD-XXXXXX</code></td>
+</tr>
+<tr>
+<td>CRUD</td>
+<td>Create, Read, Update, Delete</td>
+</tr>
+<tr>
+<td>CSRF</td>
+<td>Cross-Site Request Forgery</td>
+</tr>
+<tr>
+<td>ORM</td>
+<td>Object Relational Mapper (SQLAlchemy)</td>
+</tr>
+<tr>
+<td>PBKDF2</td>
+<td>Password-Based Key Derivation Function 2 (password hashing)</td>
+</tr>
+<tr>
+<td>3NF</td>
+<td>Third Normal Form</td>
+</tr>
+<tr>
+<td>API</td>
+<td>Application Programming Interface (JSON endpoints under <code>/api</code>)</td>
+</tr>
+<tr>
+<td>UI</td>
+<td>User Interface</td>
+</tr>
+</tbody>
+</table>
+<h3>1.4 References</h3>
+<ol>
+<li>IEEE Std 830-1998, <em>Recommended Practice for Software Requirements Specifications</em>.</li>
+<li>Exercise 1: Problem Statement of the Online Course Reservation System.</li>
+<li>Flask 3 documentation (flask.palletsprojects.com); SQLAlchemy 2 documentation; MySQL 8.0 Reference Manual.</li>
+<li>OWASP Top 10 Web Application Security Risks.</li>
+</ol>
+<h3>1.5 Overview</h3>
+<p>Section 2 gives the overall description. Section 3 lists the specific functional and non-functional requirements with unique IDs. Sections 4–7 cover external interfaces, database requirements, use cases, and assumptions and dependencies. Part B contains the design documents and Part C the testing-phase documents.</p>
+<h2>2. Overall Description</h2>
+<h3>2.1 Product Perspective</h3>
+<p>EduReserve is a new, self-contained product that replaces a manual enrolment process. It follows a <strong>three-tier client–server architecture</strong>:</p>
+<ul>
+<li><strong>Presentation tier:</strong> web browser rendering HTML5/CSS3 pages with JavaScript for validation, dialogs and live seat checks.</li>
+<li><strong>Application tier:</strong> a Python Flask application organised into blueprints (HTTP layer) and services (business logic).</li>
+<li><strong>Data tier:</strong> a MySQL 8 relational database accessed through SQLAlchemy ORM and the PyMySQL driver.</li>
+</ul>
+<p><img alt="Figure 1: System Architecture" src="../../diagrams/svg/01_system_architecture.svg" /></p>
+<p><em>Figure 1: System architecture of EduReserve (see Exercise 5 for a full explanation).</em></p>
+<h3>2.2 Product Functions</h3>
+<ol>
+<li>Student registration, authentication and profile management.</li>
+<li>Course catalogue: listing, search, filters, sorting, pagination and details.</li>
+<li>Live seat availability (server-rendered and through the JSON API).</li>
+<li>Seat reservation with duplicate and overbooking prevention and a unique ID.</li>
+<li>Booking confirmation and reservation history.</li>
+<li>Reservation cancellation with seat restoration.</li>
+<li>Administrator dashboard with statistics.</li>
+<li>Course management (add, edit, delete) with capacity rules.</li>
+<li>Student management (view, activate/deactivate).</li>
+<li>Reservation management (approve, reject, filter, search).</li>
+<li>Reports and CSV export.</li>
+</ol>
+<h3>2.3 User Characteristics</h3>
+<table>
+<thead>
+<tr>
+<th>User class</th>
+<th>Characteristics</th>
+<th>Technical expertise</th>
+<th>Frequency</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Visitor</td>
+<td>Prospective learner exploring courses</td>
+<td>Basic web browsing</td>
+<td>Occasional</td>
+</tr>
+<tr>
+<td>Student</td>
+<td>College/working learner, 17–40 years</td>
+<td>Comfortable with online booking sites</td>
+<td>Several times per term</td>
+</tr>
+<tr>
+<td>Administrator</td>
+<td>Institute office staff</td>
+<td>Basic computer literacy; trained on the dashboard in under an hour</td>
+<td>Daily</td>
+</tr>
+</tbody>
+</table>
+<h3>2.4 Operating Environment</h3>
+<ul>
+<li><strong>Server:</strong> Windows 10/11, Linux or macOS; Python 3.10+; MySQL Server 8.0 (InnoDB).</li>
+<li><strong>Client:</strong> any modern browser (Chrome, Edge, Firefox, Safari; latest two versions) on a desktop, tablet or mobile phone (≥ 360 px wide).</li>
+<li><strong>Network:</strong> HTTP(S) over LAN or the internet. The demo runs on <code>localhost:5000</code>.</li>
+</ul>
+<h3>2.5 Design and Implementation Constraints</h3>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Constraint</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CON-1</td>
+<td>The back end must be written in Python using the Flask framework.</td>
+</tr>
+<tr>
+<td>CON-2</td>
+<td>The database must be MySQL, accessed through Flask-SQLAlchemy.</td>
+</tr>
+<tr>
+<td>CON-3</td>
+<td>Secrets (secret key, DB password) must come from environment variables (<code>.env</code>), never from source code.</td>
+</tr>
+<tr>
+<td>CON-4</td>
+<td>Passwords must be hashed. Plain text must never be stored or logged.</td>
+</tr>
+<tr>
+<td>CON-5</td>
+<td>All state-changing operations must use HTTP POST with a CSRF token.</td>
+</tr>
+<tr>
+<td>CON-6</td>
+<td>The system must run offline on a single laptop for the practical examination (no CDN is required for functionality).</td>
+</tr>
+<tr>
+<td>CON-7</td>
+<td>The code must be versioned in Git following the SCM plan (Exercise 3A).</td>
+</tr>
+</tbody>
+</table>
+<h2>3. Specific Requirements</h2>
+<p>Priority: <strong>H</strong> = High (must have), <strong>M</strong> = Medium (should have), <strong>L</strong> = Low (could have).</p>
+<h3>3.1 Functional Requirements</h3>
+<h4>3.1.1 Student Module</h4>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Requirement</th>
+<th>Priority</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>FR-STU-01</td>
+<td>The system shall allow a visitor to register by providing full name, e-mail, optional mobile number, password and password confirmation.</td>
+<td>H</td>
+</tr>
+<tr>
+<td>FR-STU-02</td>
+<td>The system shall validate registration data: name 3–100 letters; valid e-mail ≤ 120 characters; mobile number of 10 digits starting 6–9 (optional); password 8–64 characters with upper-case, lower-case, digit and special character; confirmation matching.</td>
+<td>H</td>
+</tr>
+<tr>
+<td>FR-STU-03</td>
+<td>The system shall reject registration with an e-mail address that is already registered (case-insensitive).</td>
+<td>H</td>
+</tr>
+<tr>
+<td>FR-STU-04</td>
+<td>The system shall authenticate a student by e-mail and password and start a session. Invalid credentials shall produce the generic message "Invalid email or password."</td>
+<td>H</td>
+</tr>
+<tr>
+<td>FR-STU-05</td>
+<td>The system shall prevent login for accounts deactivated by the administrator.</td>
+<td>M</td>
+</tr>
+<tr>
+<td>FR-STU-06</td>
+<td>The system shall allow a logged-in student to log out, which destroys the session.</td>
+<td>H</td>
+</tr>
+<tr>
+<td>FR-STU-07</td>
+<td>The system shall allow a student to update their full name and mobile number, and to change their password after supplying the current password.</td>
+<td>M</td>
+</tr>
+<tr>
+<td>FR-STU-08</td>
+<td>The system shall show a student dashboard with counts of active, confirmed and pending reservations, the amount invested, enrolled courses, recent activity and recommended courses.</td>
+<td>M</td>
+</tr>
+</tbody>
+</table>
+<h4>3.1.2 Course Module</h4>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Requirement</th>
+<th>Priority</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>FR-CRS-01</td>
+<td>The system shall list all courses as cards showing code, name, category, instructor, level, duration, start date, fee, seat meter and status.</td>
+<td>H</td>
+</tr>
+<tr>
+<td>FR-CRS-02</td>
+<td>The system shall search courses by partial, case-insensitive match on name, code, instructor or category name.</td>
+<td>H</td>
+</tr>
+<tr>
+<td>FR-CRS-03</td>
+<td>The system shall filter courses by category, level (Beginner/Intermediate/Advanced), duration (≤4, 5–8, ≥9 weeks) and status (Available/Full/Upcoming), in any combination with search.</td>
+<td>H</td>
+</tr>
+<tr>
+<td>FR-CRS-04</td>
+<td>The system shall sort results by start date, seats available, fee (ascending/descending), name or newest, and paginate them (9 per page).</td>
+<td>L</td>
+</tr>
+<tr>
+<td>FR-CRS-05</td>
+<td>The system shall display complete course details: course ID, name, description, instructor, category, duration, fee, level, maximum seats, available seats, start date, end date and status.</td>
+<td>H</td>
+</tr>
+<tr>
+<td>FR-CRS-06</td>
+<td>The system shall display live seat availability and refresh it from the server API every 15 s and on demand ("Check seats").</td>
+<td>M</td>
+</tr>
+<tr>
+<td>FR-CRS-07</td>
+<td>The system shall derive course status automatically: <em>Full</em> when available seats = 0, <em>Available</em> otherwise, unless the administrator has marked the course <em>Upcoming</em>.</td>
+<td>H</td>
+</tr>
+</tbody>
+</table>
+<h4>3.1.3 Reservation Module</h4>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Requirement</th>
+<th>Priority</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>FR-RES-01</td>
+<td>The system shall allow only a logged-in student to reserve a seat. Unauthenticated users shall be redirected to login.</td>
+<td>H</td>
+</tr>
+<tr>
+<td>FR-RES-02</td>
+<td>The system shall ask the student to confirm the reservation in a dialog before submitting it.</td>
+<td>M</td>
+</tr>
+<tr>
+<td>FR-RES-03</td>
+<td>The system shall reject a reservation if the course does not exist, is <em>Upcoming</em> or has already ended.</td>
+<td>H</td>
+</tr>
+<tr>
+<td>FR-RES-04</td>
+<td>The system shall prevent a student from holding more than one active reservation for the same course (duplicate prevention).</td>
+<td>H</td>
+</tr>
+<tr>
+<td>FR-RES-05</td>
+<td>The system shall prevent a reservation when no seat is available (full-capacity restriction).</td>
+<td>H</td>
+</tr>
+<tr>
+<td>FR-RES-06</td>
+<td>On a successful reservation the system shall decrement available seats by exactly one in the same database transaction. Concurrent requests for the last seat shall result in exactly one success.</td>
+<td>H</td>
+</tr>
+<tr>
+<td>FR-RES-07</td>
+<td>The system shall generate a unique reservation ID (<code>RSV-YYYYMMDD-XXXXXX</code>) and record the reservation timestamp, amount and status <em>Pending</em>.</td>
+<td>H</td>
+</tr>
+<tr>
+<td>FR-RES-08</td>
+<td>The system shall display a booking confirmation page showing the reservation ID and the course, student, schedule, amount and status, with a print option.</td>
+<td>H</td>
+</tr>
+<tr>
+<td>FR-RES-09</td>
+<td>The system shall allow a student to cancel their own Pending or Confirmed reservation before the course start date, after a confirmation dialog.</td>
+<td>H</td>
+</tr>
+<tr>
+<td>FR-RES-10</td>
+<td>On cancellation the system shall set the status to <em>Cancelled</em>, record the cancellation timestamp and restore one seat (status Full → Available).</td>
+<td>H</td>
+</tr>
+<tr>
+<td>FR-RES-11</td>
+<td>The system shall allow a student to re-book a course after cancelling.</td>
+<td>M</td>
+</tr>
+<tr>
+<td>FR-RES-12</td>
+<td>The system shall show each student their reservations in tabs: Active, Cancelled/Rejected and Full history.</td>
+<td>M</td>
+</tr>
+</tbody>
+</table>
+<h4>3.1.4 Administrator Module</h4>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Requirement</th>
+<th>Priority</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>FR-ADM-01</td>
+<td>The system shall authenticate administrators by username and password through a separate admin login.</td>
+<td>H</td>
+</tr>
+<tr>
+<td>FR-ADM-02</td>
+<td>The system shall restrict all <code>/admin</code> pages to authenticated administrators.</td>
+<td>H</td>
+</tr>
+<tr>
+<td>FR-ADM-03</td>
+<td>The system shall display an admin dashboard with total students, courses (open/full/upcoming), reservations (confirmed/pending), confirmed revenue, seat utilisation, recent reservations, a seat availability monitor and category statistics.</td>
+<td>H</td>
+</tr>
+<tr>
+<td>FR-ADM-04</td>
+<td>The system shall allow the administrator to add a course with validated fields: unique course code, name, description (≥ 20 characters), instructor, category, duration 1–52 weeks, fee ≥ 0, level, capacity 1–500, start/end dates (end ≥ start) and status.</td>
+<td>H</td>
+</tr>
+<tr>
+<td>FR-ADM-05</td>
+<td>The system shall allow the administrator to edit a course. Capacity shall not be reduced below the number of active reservations, and available seats shall be recalculated.</td>
+<td>H</td>
+</tr>
+<tr>
+<td>FR-ADM-06</td>
+<td>The system shall allow the administrator to delete a course after confirmation, unless it has active reservations.</td>
+<td>H</td>
+</tr>
+<tr>
+<td>FR-ADM-07</td>
+<td>The system shall list registered students with search, show each student's reservation history and allow activation/deactivation.</td>
+<td>M</td>
+</tr>
+<tr>
+<td>FR-ADM-08</td>
+<td>The system shall list all reservations with filters (status, course) and search (reservation ID, student, course).</td>
+<td>H</td>
+</tr>
+<tr>
+<td>FR-ADM-09</td>
+<td>The system shall allow the administrator to approve a Pending reservation (→ Confirmed) or reject a Pending/Confirmed reservation (→ Rejected, seat restored) with optional remarks.</td>
+<td>H</td>
+</tr>
+<tr>
+<td>FR-ADM-10</td>
+<td>The system shall provide reports (status breakdown, category performance, course occupancy) and a CSV export of all reservations.</td>
+<td>M</td>
+</tr>
+</tbody>
+</table>
+<h4>3.1.5 System / API</h4>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Requirement</th>
+<th>Priority</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>FR-SYS-01</td>
+<td>The system shall expose <code>GET /api/courses</code> (search/filter) and <code>GET /api/courses/&lt;id&gt;/availability</code> returning JSON.</td>
+<td>M</td>
+</tr>
+<tr>
+<td>FR-SYS-02</td>
+<td>The system shall expose <code>GET /api/health</code> reporting database connectivity.</td>
+<td>L</td>
+</tr>
+<tr>
+<td>FR-SYS-03</td>
+<td>The system shall show user-friendly error pages for 400, 403, 404 and 500 errors.</td>
+<td>M</td>
+</tr>
+<tr>
+<td>FR-SYS-04</td>
+<td>The system shall show success, error, warning and information notifications (toasts) after every user action.</td>
+<td>M</td>
+</tr>
+</tbody>
+</table>
+<h3>3.2 Non-Functional Requirements</h3>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Category</th>
+<th>Requirement</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>NFR-PERF-01</td>
+<td>Performance</td>
+<td>95% of page requests shall complete within 2 s with 100 concurrent users on recommended hardware.</td>
+</tr>
+<tr>
+<td>NFR-PERF-02</td>
+<td>Performance</td>
+<td>The seat availability API shall respond within 500 ms.</td>
+</tr>
+<tr>
+<td>NFR-PERF-03</td>
+<td>Performance</td>
+<td>Frequently filtered columns (title, category, level, status, student, course) shall be indexed.</td>
+</tr>
+<tr>
+<td>NFR-REL-01</td>
+<td>Reliability</td>
+<td><code>available_seats</code> shall always satisfy 0 ≤ available ≤ capacity (enforced by a database CHECK constraint).</td>
+</tr>
+<tr>
+<td>NFR-REL-02</td>
+<td>Reliability</td>
+<td>Reservation and cancellation shall be atomic: either all changes commit or none do.</td>
+</tr>
+<tr>
+<td>NFR-REL-03</td>
+<td>Reliability</td>
+<td>Under concurrent requests the system shall never allocate more seats than capacity (verified by test IT-18).</td>
+</tr>
+<tr>
+<td>NFR-SEC-01</td>
+<td>Security</td>
+<td>Passwords shall be stored as salted PBKDF2-SHA256 hashes.</td>
+</tr>
+<tr>
+<td>NFR-SEC-02</td>
+<td>Security</td>
+<td>All database access shall use parameterised queries through the ORM (SQL-injection protection).</td>
+</tr>
+<tr>
+<td>NFR-SEC-03</td>
+<td>Security</td>
+<td>All template output shall be auto-escaped (XSS protection).</td>
+</tr>
+<tr>
+<td>NFR-SEC-04</td>
+<td>Security</td>
+<td>All POST forms shall carry a per-session CSRF token.</td>
+</tr>
+<tr>
+<td>NFR-SEC-05</td>
+<td>Security</td>
+<td>Session cookies shall be HttpOnly and SameSite=Lax. Sessions expire after 2 h. The session is regenerated at login.</td>
+</tr>
+<tr>
+<td>NFR-SEC-06</td>
+<td>Security</td>
+<td>Redirect targets after login shall be restricted to relative paths (no open redirect).</td>
+</tr>
+<tr>
+<td>NFR-SEC-07</td>
+<td>Security</td>
+<td>A student shall only view or cancel their own reservations.</td>
+</tr>
+<tr>
+<td>NFR-USE-01</td>
+<td>Usability</td>
+<td>The UI shall be responsive from 360 px to 1920 px wide.</td>
+</tr>
+<tr>
+<td>NFR-USE-02</td>
+<td>Usability</td>
+<td>Irreversible actions (reserve, cancel, delete, reject, deactivate) shall require confirmation.</td>
+</tr>
+<tr>
+<td>NFR-USE-03</td>
+<td>Usability</td>
+<td>Form errors shall be shown next to the field (client side) and as notifications (server side).</td>
+</tr>
+<tr>
+<td>NFR-MNT-01</td>
+<td>Maintainability</td>
+<td>Code shall follow a layered architecture with separate routes, services and models, and shall be commented.</td>
+</tr>
+<tr>
+<td>NFR-MNT-02</td>
+<td>Maintainability</td>
+<td>Automated tests shall cover at least 80% of statements (achieved: 93%).</td>
+</tr>
+<tr>
+<td>NFR-PORT-01</td>
+<td>Portability</td>
+<td>The system shall run on Windows, Linux and macOS without code changes.</td>
+</tr>
+<tr>
+<td>NFR-AVL-01</td>
+<td>Availability</td>
+<td>The system shall target 99% uptime during enrolment periods.</td>
+</tr>
+</tbody>
+</table>
+<h2>4. External Interface Requirements</h2>
+<h3>4.1 User Interfaces</h3>
+<p>The application provides the following screens (designs are shown in Part B §16 and the screenshots in Exercise 8):</p>
+<table>
+<thead>
+<tr>
+<th>Screen</th>
+<th>URL</th>
+<th>Users</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Landing page</td>
+<td><code>/</code></td>
+<td>All</td>
+</tr>
+<tr>
+<td>Course listing (search &amp; filters)</td>
+<td><code>/courses/</code></td>
+<td>All</td>
+</tr>
+<tr>
+<td>Course details</td>
+<td><code>/courses/&lt;id&gt;</code></td>
+<td>All</td>
+</tr>
+<tr>
+<td>Login / Registration</td>
+<td><code>/login</code>, <code>/register</code></td>
+<td>Visitor</td>
+</tr>
+<tr>
+<td>Student dashboard</td>
+<td><code>/dashboard</code></td>
+<td>Student</td>
+</tr>
+<tr>
+<td>Reservation confirmation</td>
+<td><code>/reservations/&lt;id&gt;/confirmation</code></td>
+<td>Student</td>
+</tr>
+<tr>
+<td>My reservations</td>
+<td><code>/my-reservations</code></td>
+<td>Student</td>
+</tr>
+<tr>
+<td>Profile</td>
+<td><code>/profile</code></td>
+<td>Student</td>
+</tr>
+<tr>
+<td>Admin login</td>
+<td><code>/admin/login</code></td>
+<td>Admin</td>
+</tr>
+<tr>
+<td>Admin dashboard</td>
+<td><code>/admin/</code></td>
+<td>Admin</td>
+</tr>
+<tr>
+<td>Course management / form</td>
+<td><code>/admin/courses</code>, <code>/admin/courses/new</code>, <code>/admin/courses/&lt;id&gt;/edit</code></td>
+<td>Admin</td>
+</tr>
+<tr>
+<td>Student management</td>
+<td><code>/admin/students</code></td>
+<td>Admin</td>
+</tr>
+<tr>
+<td>Reservation management</td>
+<td><code>/admin/reservations</code></td>
+<td>Admin</td>
+</tr>
+<tr>
+<td>Reports</td>
+<td><code>/admin/reports</code></td>
+<td>Admin</td>
+</tr>
+</tbody>
+</table>
+<h3>4.2 Hardware Interfaces</h3>
+<p>No special hardware is required. The system interacts with standard input devices (keyboard, mouse, touch) through the browser.</p>
+<h3>4.3 Software Interfaces</h3>
+<table>
+<thead>
+<tr>
+<th>Interface</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>MySQL 8.0</td>
+<td>Through SQLAlchemy ORM and the PyMySQL driver over TCP port 3306; connection string assembled from <code>DB_*</code> environment variables.</td>
+</tr>
+<tr>
+<td>Web browser</td>
+<td>HTTP/1.1; HTML5, CSS3, ES5+ JavaScript (<code>fetch</code>).</td>
+</tr>
+<tr>
+<td>Operating system</td>
+<td>File system for configuration (<code>.env</code>) and logs.</td>
+</tr>
+</tbody>
+</table>
+<h3>4.4 Communication Interfaces</h3>
+<ul>
+<li>HTTP (HTTPS in production) between browser and server; form posts use <code>application/x-www-form-urlencoded</code>.</li>
+<li>JSON API: <code>GET /api/courses?q=&amp;category=&amp;level=&amp;duration=&amp;status=&amp;limit=</code>, <code>GET /api/courses/&lt;id&gt;/availability</code>, <code>GET /api/health</code>.</li>
+</ul>
+<p>Sample response from <code>/api/courses/1/availability</code>:</p>
+<pre><code class="language-json">{&quot;course_id&quot;: 1, &quot;available_seats&quot;: 39, &quot;max_seats&quot;: 40, &quot;status&quot;: &quot;Available&quot;, &quot;reservable&quot;: true}
+</code></pre>
+<h2>5. Database Requirements</h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Requirement</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>DB-01</td>
+<td>The database shall contain five tables: <code>categories</code>, <code>students</code>, <code>admins</code>, <code>courses</code>, <code>reservations</code> (3NF).</td>
+</tr>
+<tr>
+<td>DB-02</td>
+<td>Every table shall have an auto-increment integer primary key.</td>
+</tr>
+<tr>
+<td>DB-03</td>
+<td><code>students.email</code>, <code>admins.username</code>, <code>admins.email</code>, <code>categories.name</code>, <code>courses.course_code</code> and <code>reservations.reservation_code</code> shall be UNIQUE.</td>
+</tr>
+<tr>
+<td>DB-04</td>
+<td><code>courses.category_id</code> → <code>categories</code> (ON DELETE RESTRICT); <code>reservations.student_id</code> → <code>students</code> and <code>reservations.course_id</code> → <code>courses</code> (ON DELETE CASCADE).</td>
+</tr>
+<tr>
+<td>DB-05</td>
+<td>CHECK constraints: <code>max_seats &gt; 0</code>, <code>0 ≤ available_seats ≤ max_seats</code>, <code>fee ≥ 0</code>, <code>end_date ≥ start_date</code>, <code>duration_weeks &gt; 0</code>.</td>
+</tr>
+<tr>
+<td>DB-06</td>
+<td><code>reservations.active_key</code> shall be UNIQUE and contain <code>student_id:course_id</code> only while the reservation is active, so the database itself makes duplicate active reservations impossible while keeping history.</td>
+</tr>
+<tr>
+<td>DB-07</td>
+<td>Seat decrement shall use the atomic conditional statement <code>UPDATE … SET available_seats = available_seats − 1 WHERE course_id = ? AND available_seats &gt; 0</code> inside the reservation transaction (InnoDB row lock).</td>
+</tr>
+<tr>
+<td>DB-08</td>
+<td>The complete creation script (<code>database/schema.sql</code>) and sample data (<code>database/sample_data.sql</code>) shall be provided.</td>
+</tr>
+</tbody>
+</table>
+<p>The schema, ER diagram and data dictionary are given in Part B §12–14.</p>
+<h2>6. Use Case Descriptions</h2>
+<p><img alt="Figure 5: Use Case Diagram" src="../../diagrams/svg/05_use_case_diagram.svg" /></p>
+<p><em>Figure 5: UML use case diagram.</em></p>
+<h3>UC-01 Register Account</h3>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Actor</td>
+<td>Visitor</td>
+</tr>
+<tr>
+<td>Precondition</td>
+<td>The visitor is not logged in.</td>
+</tr>
+<tr>
+<td>Main flow</td>
+<td>1. Visitor opens <em>Sign up</em>. 2. Enters name, e-mail, mobile, password and confirmation. 3. Client-side validation runs and the password strength meter updates. 4. Visitor submits. 5. System validates (FR-STU-02/03), hashes the password, stores the student and starts a session. 6. System redirects to the dashboard with a welcome message.</td>
+</tr>
+<tr>
+<td>Alternate flow</td>
+<td>4a. Invalid data → errors shown next to the fields (client) or as notifications (server, HTTP 422); no record is created. 5a. E-mail already exists → "An account with this email already exists."</td>
+</tr>
+<tr>
+<td>Postcondition</td>
+<td>Student account exists; the student is logged in.</td>
+</tr>
+<tr>
+<td>Requirements</td>
+<td>FR-STU-01, 02, 03</td>
+</tr>
+</tbody>
+</table>
+<h3>UC-02 Login / Logout</h3>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Actor</td>
+<td>Student, Administrator</td>
+</tr>
+<tr>
+<td>Precondition</td>
+<td>The account exists (and is active).</td>
+</tr>
+<tr>
+<td>Main flow</td>
+<td>1. User opens the login page (student <code>/login</code>, admin <code>/admin/login</code>). 2. Enters credentials. 3. System verifies the password hash, clears and regenerates the session, records <code>last_login</code> and redirects to the dashboard. 4. <em>Logout</em> (POST) clears the session.</td>
+</tr>
+<tr>
+<td>Alternate flow</td>
+<td>3a. Wrong credentials → generic error, HTTP 401. 3b. Deactivated student → "account has been deactivated".</td>
+</tr>
+<tr>
+<td>Requirements</td>
+<td>FR-STU-04/05/06, FR-ADM-01</td>
+</tr>
+</tbody>
+</table>
+<h3>UC-03 Browse, Search and Filter Courses</h3>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Actor</td>
+<td>Visitor, Student</td>
+</tr>
+<tr>
+<td>Main flow</td>
+<td>1. User opens <em>Browse Courses</em>. 2. System lists courses (9 per page). 3. User types a keyword and/or selects category, level, duration or availability chips and a sort order. 4. System shows the matching courses and their count.</td>
+</tr>
+<tr>
+<td>Alternate flow</td>
+<td>4a. No match → empty state with <em>Reset filters</em>.</td>
+</tr>
+<tr>
+<td>Requirements</td>
+<td>FR-CRS-01..04</td>
+</tr>
+</tbody>
+</table>
+<h3>UC-04 View Course Details and Check Seat Availability</h3>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Actor</td>
+<td>Visitor, Student</td>
+</tr>
+<tr>
+<td>Main flow</td>
+<td>1. User opens a course card. 2. System shows all course attributes, a seat meter and the reservation policy. 3. The browser calls <code>/api/courses/&lt;id&gt;/availability</code> every 15 s or on <em>Check seats</em> and updates the seat count.</td>
+</tr>
+<tr>
+<td>Requirements</td>
+<td>FR-CRS-05/06, FR-SYS-01</td>
+</tr>
+</tbody>
+</table>
+<h3>UC-05 Reserve Course</h3>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Actor</td>
+<td>Student</td>
+</tr>
+<tr>
+<td>Precondition</td>
+<td>The student is logged in; the course exists.</td>
+</tr>
+<tr>
+<td>Main flow</td>
+<td>1. Student clicks <em>Reserve my seat</em>. 2. System shows the confirmation dialog. 3. Student confirms; the browser POSTs with the CSRF token. 4. System checks the course is open and not ended (FR-RES-03). 5. System checks that no active reservation exists (FR-RES-04). 6. System atomically decrements the seat (FR-RES-05/06). 7. System creates a <em>Pending</em> reservation with a unique ID (FR-RES-07). 8. System refreshes the course status and commits. 9. System shows the booking confirmation (FR-RES-08).</td>
+</tr>
+<tr>
+<td>Alternate flows</td>
+<td>1a. Not logged in → redirect to login, then back. 4a. Upcoming/ended → error, no change. 5a. Duplicate → "You already have an active reservation for this course." 6a. No seat (including losing a race) → "Sorry, this course is full." and rollback.</td>
+</tr>
+<tr>
+<td>Postcondition</td>
+<td>Seat count reduced by one; reservation recorded.</td>
+</tr>
+<tr>
+<td>Includes</td>
+<td>UC-04 Check Seat Availability, Receive Booking Confirmation</td>
+</tr>
+</tbody>
+</table>
+<h3>UC-06 Cancel Reservation</h3>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Actor</td>
+<td>Student</td>
+</tr>
+<tr>
+<td>Precondition</td>
+<td>The student owns an active reservation and today &lt; course start date.</td>
+</tr>
+<tr>
+<td>Main flow</td>
+<td>1. Student clicks <em>Cancel</em> on <em>My reservations</em> or the confirmation page. 2. Confirms in the dialog. 3. System sets the status to <em>Cancelled</em>, records <code>cancelled_at</code>, clears <code>active_key</code>, adds one seat back and refreshes the course status. 4. Success message shown.</td>
+</tr>
+<tr>
+<td>Alternate flows</td>
+<td>3a. Course already started → "Reservations can only be cancelled before the course start date." 3b. Already cancelled/rejected → invalid-state error. 3c. Reservation of another student → "Reservation not found."</td>
+</tr>
+<tr>
+<td>Requirements</td>
+<td>FR-RES-09/10/11</td>
+</tr>
+</tbody>
+</table>
+<h3>UC-07 View My Reservations and History</h3>
+<table>
+<thead>
+<tr>
+<th>Actor</th>
+<th>Student</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Main flow</td>
+<td>Student opens <em>My reservations</em>; the system lists reservations with ID, course, schedule, fee, reserved date and status in three tabs (Active, Cancelled/Rejected, Full history).</td>
+</tr>
+<tr>
+<td>Requirements</td>
+<td>FR-RES-12, FR-STU-08</td>
+</tr>
+</tbody>
+</table>
+<h3>UC-08 Manage Courses</h3>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Actor</td>
+<td>Administrator</td>
+</tr>
+<tr>
+<td>Main flow</td>
+<td>1. Admin opens <em>Courses</em>. 2. Clicks <em>Add new course</em>, completes the form and saves → course created with available seats equal to capacity. 3. <em>Edit</em> → changes saved; available seats recalculated as capacity − active reservations. 4. <em>Delete</em> → confirmation → course removed.</td>
+</tr>
+<tr>
+<td>Alternate flows</td>
+<td>2a/3a. Validation error → messages shown, HTTP 422. 3b. Capacity below booked seats → rejected. 4a. Course has active reservations → deletion refused.</td>
+</tr>
+<tr>
+<td>Requirements</td>
+<td>FR-ADM-04/05/06</td>
+</tr>
+</tbody>
+</table>
+<h3>UC-09 Manage Reservations (Approve / Reject)</h3>
+<table>
+<thead>
+<tr>
+<th>Actor</th>
+<th>Administrator</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Main flow</td>
+<td>Admin filters reservations (e.g. <em>Pending</em>) and clicks <em>Approve</em> (Pending → Confirmed) or <em>Reject</em> (confirmation dialog; Pending/Confirmed → Rejected, seat restored, remarks stored).</td>
+</tr>
+<tr>
+<td>Alternate flow</td>
+<td>The action is invalid for the current state → error notification.</td>
+</tr>
+<tr>
+<td>Requirements</td>
+<td>FR-ADM-08/09</td>
+</tr>
+</tbody>
+</table>
+<h3>UC-10 View Students, Dashboard and Reports</h3>
+<table>
+<thead>
+<tr>
+<th>Actor</th>
+<th>Administrator</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Main flow</td>
+<td>Admin views dashboard statistics, the student list (search, view details, activate/deactivate) and the reports page, and downloads the reservations CSV.</td>
+</tr>
+<tr>
+<td>Requirements</td>
+<td>FR-ADM-03/07/10</td>
+</tr>
+</tbody>
+</table>
+<h2>7. Assumptions and Dependencies</h2>
+<ul>
+<li>Assumptions AS-01 to AS-10 listed in the Project Overview apply.</li>
+<li>MySQL 8.0 (InnoDB engine) is installed and reachable with the configured credentials.</li>
+<li>Python 3.10+ and the packages in <code>requirements.txt</code> are installed.</li>
+<li>Users have JavaScript enabled. If it is not, server-side validation and plain forms still work, but live seat refresh and dialogs are unavailable.</li>
+<li>The server clock is correct, because course status and the cancellation deadline depend on the current date.</li>
+</ul>
+<hr />
+<h1>PART B: SOFTWARE DESIGN DOCUMENT (SDD)</h1>
+<h2>8. System Architecture Diagram</h2>
+<p>Figure 1 (above) shows the layered architecture. Requests flow <strong>Browser → Flask blueprint (route) → service → ORM model → MySQL</strong>, and responses flow back as rendered HTML or JSON. Cross-cutting concerns (sessions, role checks, CSRF) are handled in <code>security.py</code> as <code>before_request</code> hooks and decorators. Configuration is loaded from <code>.env</code> through <code>config.py</code>.</p>
+<h2>9. High-Level Design (HLD)</h2>
+<table>
+<thead>
+<tr>
+<th>Layer</th>
+<th>Component</th>
+<th>Responsibility</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Presentation</td>
+<td>Jinja2 templates</td>
+<td>Render 12+ screens using shared macros (course card, badges, seat meter)</td>
+<td><code>frontend/templates/</code></td>
+</tr>
+<tr>
+<td>Presentation</td>
+<td><code>style.css</code>, <code>app.js</code></td>
+<td>Design system; toasts, confirmation modal, validation, password meter, live seat polling</td>
+<td><code>frontend/static/</code></td>
+</tr>
+<tr>
+<td>Controller</td>
+<td><code>main</code>, <code>auth</code>, <code>courses</code>, <code>student</code>, <code>admin</code>, <code>api</code> blueprints</td>
+<td>Map URLs to actions, read form data, call services, choose the response</td>
+<td><code>backend/app/routes/</code></td>
+</tr>
+<tr>
+<td>Cross-cutting</td>
+<td><code>security.py</code></td>
+<td>Load the current user, <code>@student_required</code>, <code>@admin_required</code>, CSRF, safe redirects</td>
+<td><code>backend/app/security.py</code></td>
+</tr>
+<tr>
+<td>Business</td>
+<td><code>auth_service</code></td>
+<td>Registration, authentication, profile, password change</td>
+<td><code>services/auth_service.py</code></td>
+</tr>
+<tr>
+<td>Business</td>
+<td><code>course_service</code></td>
+<td>Search/filter, CRUD, status derivation, capacity rules</td>
+<td><code>services/course_service.py</code></td>
+</tr>
+<tr>
+<td>Business</td>
+<td><code>reservation_service</code></td>
+<td>Reserve (atomic), cancel, approve, reject, ID generation</td>
+<td><code>services/reservation_service.py</code></td>
+</tr>
+<tr>
+<td>Business</td>
+<td><code>report_service</code></td>
+<td>Dashboard and report aggregates</td>
+<td><code>services/report_service.py</code></td>
+</tr>
+<tr>
+<td>Business</td>
+<td><code>validators</code></td>
+<td>Pure input-validation functions</td>
+<td><code>services/validators.py</code></td>
+</tr>
+<tr>
+<td>Data</td>
+<td><code>models.py</code></td>
+<td>ORM entities, constraints, derived properties</td>
+<td><code>backend/app/models.py</code></td>
+</tr>
+<tr>
+<td>Data</td>
+<td>MySQL</td>
+<td>Persistent storage, constraints, row locking</td>
+<td><code>database/schema.sql</code></td>
+</tr>
+</tbody>
+</table>
+<h2>10. Module Decomposition</h2>
+<p><img alt="Figure 15: Module Decomposition" src="../../diagrams/svg/15_module_decomposition.svg" /></p>
+<p><em>Figure 15: Module decomposition of EduReserve.</em></p>
+<table>
+<thead>
+<tr>
+<th>Module</th>
+<th>Sub-functions</th>
+<th>Requirements</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. Student</td>
+<td>Registration, login/logout, profile, dashboard, my reservations, history</td>
+<td>FR-STU-01..08, FR-RES-12</td>
+</tr>
+<tr>
+<td>2. Course</td>
+<td>Catalogue, search, filters, sort, pagination, details, status</td>
+<td>FR-CRS-01..07</td>
+</tr>
+<tr>
+<td>3. Reservation</td>
+<td>Reserve, duplicate/capacity checks, seat update, ID, confirmation, cancellation</td>
+<td>FR-RES-01..11</td>
+</tr>
+<tr>
+<td>4. Administrator</td>
+<td>Admin login, dashboard, course CRUD, students, approve/reject, reports</td>
+<td>FR-ADM-01..10</td>
+</tr>
+<tr>
+<td>5. Common services</td>
+<td>Validation, hashing, session/CSRF, error pages, JSON API, configuration</td>
+<td>FR-SYS-01..04, NFR-SEC-*</td>
+</tr>
+</tbody>
+</table>
+<h2>11. Low-Level Design (LLD)</h2>
+<h3>11.1 Key Classes</h3>
+<p>See the class diagram (Figure 6). The entities are <code>Category</code>, <code>Course</code>, <code>Reservation</code>, <code>Student</code> and <code>Admin</code>. <code>Student</code> and <code>Admin</code> share <code>PasswordMixin</code> (<code>set_password</code>, <code>check_password</code>). The service classes are implemented as Python modules with functions.</p>
+<p><img alt="Figure 6: Class Diagram" src="../../diagrams/svg/06_class_diagram.svg" /></p>
+<p><em>Figure 6: UML class diagram.</em></p>
+<h3>11.2 Algorithm: <code>reserve_course(student_id, course_id)</code></h3>
+<pre><code class="language-text">1  course ← SELECT course BY id;              if none → raise NotFoundError
+2  if course.status = 'Upcoming'             → raise CourseNotReservableError
+3  if course.end_date &lt; today                → raise CourseNotReservableError
+4  if EXISTS reservation WHERE active_key = 'sid:cid' → raise DuplicateReservationError
+5  rows ← UPDATE courses SET available_seats = available_seats − 1
+          WHERE course_id = cid AND available_seats &gt; 0        -- atomic, row-locked
+6  if rows = 0  → ROLLBACK; raise CourseFullError
+7  INSERT reservation(code = RSV-date-random, status = 'Pending', active_key = 'sid:cid', amount = fee)
+8  if UNIQUE(active_key) violated → ROLLBACK; raise DuplicateReservationError
+9  course.status ← (available_seats = 0 ? 'Full' : 'Available')
+10 COMMIT; return reservation
+</code></pre>
+<h3>11.3 Algorithm: <code>cancel_reservation(reservation_id, student_id)</code></h3>
+<pre><code class="language-text">1  r ← SELECT reservation; if none OR r.student_id ≠ student_id → raise NotFoundError
+2  if r.status ∉ {Pending, Confirmed}         → raise InvalidStateError
+3  if r.course.start_date ≤ today             → raise InvalidStateError
+4  r.status ← 'Cancelled'; r.active_key ← NULL; r.cancelled_at ← now
+5  UPDATE courses SET available_seats = available_seats + 1
+     WHERE course_id = r.course_id AND available_seats &lt; max_seats
+6  refresh course status; COMMIT
+</code></pre>
+<h3>11.4 Algorithm: <code>update_course(course_id, data)</code></h3>
+<pre><code class="language-text">1  booked ← COUNT active reservations of course
+2  validate(data) with rule  max_seats ≥ booked
+3  ensure course_code unique (excluding this course)
+4  copy fields; available_seats ← max_seats − booked; refresh status; COMMIT
+</code></pre>
+<h3>11.5 Request Handling Sequence</h3>
+<p>The detailed sequence for "Reserve a seat" is in Figure 7, and the activity flow in Figure 8.</p>
+<p><img alt="Figure 7: Sequence Diagram" src="../../diagrams/svg/07_sequence_reserve.svg" /></p>
+<p><em>Figure 7: UML sequence diagram for reserving a seat.</em></p>
+<p><img alt="Figure 8: Activity Diagram" src="../../diagrams/svg/08_activity_reserve.svg" /></p>
+<p><em>Figure 8: UML activity diagram for reservation and cancellation.</em></p>
+<h2>12. Data Flow Diagrams</h2>
+<p><img alt="Figure 2: Level 0 DFD" src="../../diagrams/svg/02_dfd_level0_context.svg" /></p>
+<p><em>Figure 2: Context-level (Level 0) DFD.</em></p>
+<p><img alt="Figure 3: Level 1 DFD" src="../../diagrams/svg/03_dfd_level1.svg" /></p>
+<p><em>Figure 3: Level 1 DFD.</em></p>
+<p><img alt="Figure 4: Level 2 DFD" src="../../diagrams/svg/04_dfd_level2_reserve.svg" /></p>
+<p><em>Figure 4: Level 2 DFD for process 3.0 "Reserve Seat".</em></p>
+<h2>13. Entity Relationship Diagram and Database Schema</h2>
+<p><img alt="Figure 9: ER Diagram" src="../../diagrams/svg/09_er_diagram.svg" /></p>
+<p><em>Figure 9: ER diagram (Chen notation).</em></p>
+<p><img alt="Figure 10: Database Schema" src="../../diagrams/svg/10_database_schema.svg" /></p>
+<p><em>Figure 10: Physical database design.</em></p>
+<p><strong>Normalisation:</strong></p>
+<ul>
+<li><strong>1NF:</strong> all attributes are atomic (no repeating groups such as a "courses" list inside a student row).</li>
+<li><strong>2NF:</strong> every table has a single-column surrogate key, so there are no partial dependencies.</li>
+<li><strong>3NF:</strong> there are no transitive dependencies. The category name is stored only in <code>categories</code>, and student details are stored only in <code>students</code>. <code>reservations.amount</code> deliberately records the fee <em>at booking time</em> (historical fact), so it is not a derived duplicate of <code>courses.fee</code>. <code>courses.available_seats</code> is a controlled, constraint-checked denormalisation kept for atomic locking and fast reads; its consistency is checked by query 4 in <code>database/useful_queries.sql</code>.</li>
+</ul>
+<h2>14. Data Dictionary</h2>
+<h3>Table: <code>categories</code></h3>
+<table>
+<thead>
+<tr>
+<th>Column</th>
+<th>Data type</th>
+<th>Null</th>
+<th>Key / Constraint</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>category_id</td>
+<td>INT AUTO_INCREMENT</td>
+<td>No</td>
+<td>PK</td>
+<td>Category identifier</td>
+</tr>
+<tr>
+<td>name</td>
+<td>VARCHAR(60)</td>
+<td>No</td>
+<td>UNIQUE</td>
+<td>Category name, e.g. "Data Science"</td>
+</tr>
+<tr>
+<td>description</td>
+<td>VARCHAR(255)</td>
+<td>Yes</td>
+<td></td>
+<td>Short description</td>
+</tr>
+</tbody>
+</table>
+<h3>Table: <code>students</code></h3>
+<table>
+<thead>
+<tr>
+<th>Column</th>
+<th>Data type</th>
+<th>Null</th>
+<th>Key / Constraint</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>student_id</td>
+<td>INT AUTO_INCREMENT</td>
+<td>No</td>
+<td>PK</td>
+<td>Student identifier</td>
+</tr>
+<tr>
+<td>full_name</td>
+<td>VARCHAR(100)</td>
+<td>No</td>
+<td></td>
+<td>3–100 letters</td>
+</tr>
+<tr>
+<td>email</td>
+<td>VARCHAR(120)</td>
+<td>No</td>
+<td>UNIQUE, index</td>
+<td>Login ID, stored in lower case</td>
+</tr>
+<tr>
+<td>phone</td>
+<td>VARCHAR(15)</td>
+<td>Yes</td>
+<td></td>
+<td>10-digit mobile</td>
+</tr>
+<tr>
+<td>password_hash</td>
+<td>VARCHAR(255)</td>
+<td>No</td>
+<td></td>
+<td>PBKDF2-SHA256 salted hash</td>
+</tr>
+<tr>
+<td>is_active</td>
+<td>BOOLEAN</td>
+<td>No</td>
+<td>DEFAULT TRUE</td>
+<td>False = deactivated by admin</td>
+</tr>
+<tr>
+<td>created_at</td>
+<td>DATETIME</td>
+<td>No</td>
+<td>DEFAULT now</td>
+<td>Registration time</td>
+</tr>
+<tr>
+<td>last_login</td>
+<td>DATETIME</td>
+<td>Yes</td>
+<td></td>
+<td>Last successful login</td>
+</tr>
+</tbody>
+</table>
+<h3>Table: <code>admins</code></h3>
+<table>
+<thead>
+<tr>
+<th>Column</th>
+<th>Data type</th>
+<th>Null</th>
+<th>Key / Constraint</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>admin_id</td>
+<td>INT AUTO_INCREMENT</td>
+<td>No</td>
+<td>PK</td>
+<td>Administrator identifier</td>
+</tr>
+<tr>
+<td>username</td>
+<td>VARCHAR(50)</td>
+<td>No</td>
+<td>UNIQUE</td>
+<td>Login name</td>
+</tr>
+<tr>
+<td>full_name</td>
+<td>VARCHAR(100)</td>
+<td>No</td>
+<td></td>
+<td>Display name</td>
+</tr>
+<tr>
+<td>email</td>
+<td>VARCHAR(120)</td>
+<td>No</td>
+<td>UNIQUE</td>
+<td>Contact e-mail</td>
+</tr>
+<tr>
+<td>password_hash</td>
+<td>VARCHAR(255)</td>
+<td>No</td>
+<td></td>
+<td>Salted hash</td>
+</tr>
+<tr>
+<td>created_at / last_login</td>
+<td>DATETIME</td>
+<td>No / Yes</td>
+<td></td>
+<td>Audit timestamps</td>
+</tr>
+</tbody>
+</table>
+<h3>Table: <code>courses</code></h3>
+<table>
+<thead>
+<tr>
+<th>Column</th>
+<th>Data type</th>
+<th>Null</th>
+<th>Key / Constraint</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>course_id</td>
+<td>INT AUTO_INCREMENT</td>
+<td>No</td>
+<td>PK</td>
+<td>Internal identifier</td>
+</tr>
+<tr>
+<td>course_code</td>
+<td>VARCHAR(20)</td>
+<td>No</td>
+<td>UNIQUE</td>
+<td>Public course ID, e.g. <code>PY-101</code></td>
+</tr>
+<tr>
+<td>title</td>
+<td>VARCHAR(150)</td>
+<td>No</td>
+<td>index</td>
+<td>Course name</td>
+</tr>
+<tr>
+<td>description</td>
+<td>TEXT</td>
+<td>No</td>
+<td></td>
+<td>≥ 20 characters</td>
+</tr>
+<tr>
+<td>instructor_name</td>
+<td>VARCHAR(100)</td>
+<td>No</td>
+<td></td>
+<td>Instructor</td>
+</tr>
+<tr>
+<td>category_id</td>
+<td>INT</td>
+<td>No</td>
+<td>FK → categories (RESTRICT), index</td>
+<td>Category</td>
+</tr>
+<tr>
+<td>duration_weeks</td>
+<td>INT</td>
+<td>No</td>
+<td>CHECK &gt; 0</td>
+<td>1–52 weeks</td>
+</tr>
+<tr>
+<td>fee</td>
+<td>DECIMAL(10,2)</td>
+<td>No</td>
+<td>CHECK ≥ 0</td>
+<td>Course fee (₹)</td>
+</tr>
+<tr>
+<td>level</td>
+<td>ENUM('Beginner','Intermediate','Advanced')</td>
+<td>No</td>
+<td>index</td>
+<td>Difficulty</td>
+</tr>
+<tr>
+<td>max_seats</td>
+<td>INT</td>
+<td>No</td>
+<td>CHECK &gt; 0</td>
+<td>Capacity (1–500)</td>
+</tr>
+<tr>
+<td>available_seats</td>
+<td>INT</td>
+<td>No</td>
+<td>CHECK 0..max_seats</td>
+<td>Seats left</td>
+</tr>
+<tr>
+<td>start_date / end_date</td>
+<td>DATE</td>
+<td>No</td>
+<td>CHECK end ≥ start</td>
+<td>Schedule</td>
+</tr>
+<tr>
+<td>status</td>
+<td>ENUM('Available','Full','Upcoming')</td>
+<td>No</td>
+<td>index</td>
+<td>Derived / admin-set status</td>
+</tr>
+<tr>
+<td>created_at / updated_at</td>
+<td>DATETIME</td>
+<td>No</td>
+<td></td>
+<td>Audit timestamps</td>
+</tr>
+</tbody>
+</table>
+<h3>Table: <code>reservations</code></h3>
+<table>
+<thead>
+<tr>
+<th>Column</th>
+<th>Data type</th>
+<th>Null</th>
+<th>Key / Constraint</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>reservation_id</td>
+<td>INT AUTO_INCREMENT</td>
+<td>No</td>
+<td>PK</td>
+<td>Internal identifier</td>
+</tr>
+<tr>
+<td>reservation_code</td>
+<td>VARCHAR(24)</td>
+<td>No</td>
+<td>UNIQUE</td>
+<td>Public reservation ID <code>RSV-YYYYMMDD-XXXXXX</code></td>
+</tr>
+<tr>
+<td>student_id</td>
+<td>INT</td>
+<td>No</td>
+<td>FK → students (CASCADE), index</td>
+<td>Who reserved</td>
+</tr>
+<tr>
+<td>course_id</td>
+<td>INT</td>
+<td>No</td>
+<td>FK → courses (CASCADE), index</td>
+<td>Which course</td>
+</tr>
+<tr>
+<td>status</td>
+<td>ENUM('Pending','Confirmed','Cancelled','Rejected')</td>
+<td>No</td>
+<td>index</td>
+<td>Life-cycle state (Figure 11)</td>
+</tr>
+<tr>
+<td>active_key</td>
+<td>VARCHAR(40)</td>
+<td>Yes</td>
+<td>UNIQUE</td>
+<td><code>sid:cid</code> while active, NULL otherwise</td>
+</tr>
+<tr>
+<td>amount</td>
+<td>DECIMAL(10,2)</td>
+<td>No</td>
+<td></td>
+<td>Fee at booking time</td>
+</tr>
+<tr>
+<td>reserved_at / updated_at</td>
+<td>DATETIME</td>
+<td>No</td>
+<td></td>
+<td>Timestamps</td>
+</tr>
+<tr>
+<td>cancelled_at</td>
+<td>DATETIME</td>
+<td>Yes</td>
+<td></td>
+<td>When cancelled or rejected</td>
+</tr>
+<tr>
+<td>admin_remarks</td>
+<td>VARCHAR(255)</td>
+<td>Yes</td>
+<td></td>
+<td>Reason for approval/rejection</td>
+</tr>
+</tbody>
+</table>
+<h2>15. State Models</h2>
+<p><img alt="Figure 11: Reservation State Machine" src="../../diagrams/svg/11_state_reservation.svg" /></p>
+<p><em>Figure 11: Reservation life-cycle.</em></p>
+<p><img alt="Figure 12: Course State Machine" src="../../diagrams/svg/12_state_course.svg" /></p>
+<p><em>Figure 12: Course status transitions.</em></p>
+<h2>16. Interface Design</h2>
+<p><strong>Design language:</strong> clean SaaS style inspired by Coursera and Udemy. Primary colour royal blue <code>#2547D0</code>, accent amber <code>#F59E0B</code>, success green <code>#15803D</code>, danger red <code>#C81E1E</code>, neutral greys, 12 px card radius and soft shadows. Typeface: <em>Plus Jakarta Sans</em>, falling back to <em>Segoe UI</em> / system fonts (works offline).</p>
+<table>
+<thead>
+<tr>
+<th>Principle</th>
+<th>Implementation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Consistency</td>
+<td>One stylesheet with design tokens (<code>:root</code> variables); shared macros for course cards, badges, stats and seat meters</td>
+</tr>
+<tr>
+<td>Navigation</td>
+<td>Sticky top navigation adapted to role (visitor / student / admin); admin sidebar; breadcrumbs on course pages</td>
+</tr>
+<tr>
+<td>Feedback</td>
+<td>Toast notifications (auto-dismiss), inline field errors, live seat meter, empty states</td>
+</tr>
+<tr>
+<td>Error prevention</td>
+<td>Confirmation modal for reserve, cancel, delete, reject and deactivate; disabled buttons for full/upcoming courses</td>
+</tr>
+<tr>
+<td>Responsiveness</td>
+<td>CSS grid with breakpoints at 1080 px and 760 px; mobile hamburger menu; tables scroll horizontally</td>
+</tr>
+<tr>
+<td>Accessibility</td>
+<td>Semantic HTML, labels for every input, focus outlines, <code>aria</code> attributes on dialogs and toasts, colour + text for status</td>
+</tr>
+</tbody>
+</table>
+<p>Representative screens (full set in Exercise 8):</p>
+<p><img alt="Course listing" src="../../screenshots/02_course_listing.png" /></p>
+<p><em>Figure 16: Course listing with search and filters.</em></p>
+<p><img alt="Admin dashboard" src="../../screenshots/22_admin_dashboard.png" /></p>
+<p><em>Figure 17: Administrator dashboard.</em></p>
+<hr />
+<h1>PART C: TESTING-PHASE DOCUMENTS</h1>
+<h2>17. Software Testing Strategy</h2>
+<p>Testing follows the <strong>V-model</strong>: each development phase has a matching test level.</p>
+<table>
+<thead>
+<tr>
+<th>Development phase</th>
+<th>Test level</th>
+<th>Technique / tool</th>
+<th>Location</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Requirements (SRS)</td>
+<td>System / acceptance testing</td>
+<td>End-to-end browser scenarios (Playwright + Edge), manual demo</td>
+<td><code>tools/capture_screenshots.py</code>, Exercise 8</td>
+</tr>
+<tr>
+<td>High-level design</td>
+<td>Integration testing</td>
+<td>Flask test client through HTTP → DB</td>
+<td><code>tests/integration/</code></td>
+</tr>
+<tr>
+<td>Low-level design</td>
+<td>Unit testing</td>
+<td>Pytest on services and validators</td>
+<td><code>tests/unit/</code></td>
+</tr>
+<tr>
+<td>Code</td>
+<td>White-box testing</td>
+<td>Statement, branch, condition, path and loop coverage; coverage.py</td>
+<td><code>tests/whitebox/</code></td>
+</tr>
+<tr>
+<td>Specification</td>
+<td>Black-box testing</td>
+<td>EP, BVA, decision table, state transition, error guessing</td>
+<td><code>tests/blackbox/</code></td>
+</tr>
+</tbody>
+</table>
+<p>Testing proceeds <strong>bottom-up</strong>: validators and services first, then routes and database integration, then complete user workflows.</p>
+<h2>18. Testing Objectives</h2>
+<ol>
+<li>Verify that every functional requirement (FR-*) is implemented correctly.</li>
+<li>Verify the critical business rules: no overbooking, no duplicate reservations, correct seat restoration and the cancellation deadline.</li>
+<li>Verify security requirements: hashing, access control, CSRF, injection and XSS resistance.</li>
+<li>Verify concurrency safety for the last seat.</li>
+<li>Reach ≥ 80% statement coverage of the back end (achieved 93%).</li>
+<li>Find and fix defects before release v1.0.0.</li>
+</ol>
+<h2>19. Testing Scope</h2>
+<p><strong>In scope:</strong> all modules (student, course, reservation, administrator, API), database constraints, validation, authentication/authorisation, concurrency of reservation, UI workflows and responsive layout (screenshots at 1366 px and 390 px).</p>
+<p><strong>Out of scope:</strong> load testing above 100 users, penetration testing by third parties, cross-browser testing beyond Edge/Chromium, and payment/e-mail (not implemented).</p>
+<h2>20. Testing Methodology</h2>
+<ul>
+<li><strong>Automated unit and integration tests</strong> with Pytest. Each test creates a fresh application and an in-memory database (isolation, repeatability).</li>
+<li><strong>Test design techniques</strong> from Exercises 6 and 7 (positive/negative cases, EP, BVA, decision tables, state transitions, error guessing, coverage-based white-box tests).</li>
+<li><strong>Coverage measurement</strong> with <code>pytest-cov</code> (statement + branch).</li>
+<li><strong>End-to-end automated scenario</strong> driving the real running application in Microsoft Edge with 15 assertions and 35 screenshots.</li>
+<li><strong>Manual exploratory testing</strong> of the UI during development.</li>
+<li><strong>Regression testing:</strong> the full suite is re-run before every commit to <code>develop</code> and every release (SCM plan).</li>
+</ul>
+<h2>21. Testing Environment</h2>
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Specification</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Hardware</td>
+<td>Laptop, x64 CPU, 8 GB RAM</td>
+</tr>
+<tr>
+<td>OS</td>
+<td>Windows 11 Home</td>
+</tr>
+<tr>
+<td>Runtime</td>
+<td>Python 3.11.9, Flask 3.1.3, SQLAlchemy 2.1, Werkzeug 3.1</td>
+</tr>
+<tr>
+<td>Database</td>
+<td>SQLite in-memory (unit/integration), SQLite file with real concurrent connections (IT-18), MySQL 8.0 (application runtime)</td>
+</tr>
+<tr>
+<td>Test tools</td>
+<td>Pytest 9.2, pytest-cov 7.1, Playwright 1.64 with Microsoft Edge</td>
+</tr>
+<tr>
+<td>Browser</td>
+<td>Microsoft Edge (Chromium), viewports 1366×800 and 390×844</td>
+</tr>
+</tbody>
+</table>
+<h2>22. Entry and Exit Criteria</h2>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Criteria</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Entry</strong></td>
+<td>SRS baselined; module code complete and compiling; test environment set up (<code>pip install -r requirements.txt</code>); test data fixtures ready; unit tests written for the module.</td>
+</tr>
+<tr>
+<td><strong>Suspension</strong></td>
+<td>A blocker defect prevents more than 30% of tests from running (e.g. the database cannot connect).</td>
+</tr>
+<tr>
+<td><strong>Exit</strong></td>
+<td>100% of planned test cases executed; 100% of High-priority tests passed; no open Critical/High defects; statement coverage ≥ 80%; end-to-end scenario passes; test summary report approved.</td>
+</tr>
+</tbody>
+</table>
+<h2>23. Test Execution Report Template</h2>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Test cycle ID</td>
+<td>TC-YYYY-NN</td>
+</tr>
+<tr>
+<td>Build / version</td>
+<td>e.g. v1.0.0 (Git tag)</td>
+</tr>
+<tr>
+<td>Executed by / date</td>
+<td></td>
+</tr>
+<tr>
+<td>Environment</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Test ID</th>
+<th>Requirement</th>
+<th>Description</th>
+<th>Expected</th>
+<th>Actual</th>
+<th>Status (Pass/Fail/Blocked)</th>
+<th>Defect ID</th>
+<th>Remarks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h2>24. Defect Report Template</h2>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Defect ID</td>
+<td>DEF-NNN</td>
+</tr>
+<tr>
+<td>Title</td>
+<td>One-line summary</td>
+</tr>
+<tr>
+<td>Module / Requirement</td>
+<td>e.g. Reservation / FR-RES-06</td>
+</tr>
+<tr>
+<td>Build / Environment</td>
+<td></td>
+</tr>
+<tr>
+<td>Severity</td>
+<td>Critical / High / Medium / Low</td>
+</tr>
+<tr>
+<td>Priority</td>
+<td>P1 / P2 / P3</td>
+</tr>
+<tr>
+<td>Steps to reproduce</td>
+<td>1. … 2. …</td>
+</tr>
+<tr>
+<td>Expected result</td>
+<td></td>
+</tr>
+<tr>
+<td>Actual result</td>
+<td></td>
+</tr>
+<tr>
+<td>Attachments</td>
+<td>Screenshot / log</td>
+</tr>
+<tr>
+<td>Reported by / date</td>
+<td></td>
+</tr>
+<tr>
+<td>Assigned to</td>
+<td></td>
+</tr>
+<tr>
+<td>Status</td>
+<td>New → Assigned → Fixed → Retested → Closed (or Reopened)</td>
+</tr>
+<tr>
+<td>Resolution</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Defects actually recorded during development (all closed):</strong></p>
+<table>
+<thead>
+<tr>
+<th>Defect ID</th>
+<th>Title</th>
+<th>Severity</th>
+<th>Found by</th>
+<th>Resolution</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>DEF-001</td>
+<td>Administrator "Add course" submit in the E2E script clicked the navbar <em>Logout</em> button (ambiguous selector <code>form button[type=submit]</code>)</td>
+<td>Low (test script)</td>
+<td>E2E run</td>
+<td>Selector scoped to <code>main form</code>; re-run 15/15 PASS</td>
+</tr>
+<tr>
+<td>DEF-002</td>
+<td>Admin sidebar background ended at viewport height on long pages</td>
+<td>Low (UI)</td>
+<td>Screenshot review</td>
+<td>Background extended on <code>.admin-shell</code>; verified visually</td>
+</tr>
+<tr>
+<td>DEF-003</td>
+<td>Student list showed an inverted "active reservations" count (counted closed instead of active)</td>
+<td>Medium</td>
+<td>Code review</td>
+<td>Added <code>Student.active_reservation_count</code>; template corrected</td>
+</tr>
+<tr>
+<td>DEF-004</td>
+<td>Cancel form accepted an arbitrary <code>next</code> URL (open-redirect risk)</td>
+<td>High (security)</td>
+<td>Code review</td>
+<td>Replaced with <code>safe_next_url()</code>; covered by BB-EG8</td>
+</tr>
+</tbody>
+</table>
+<h2>25. Test Summary Report</h2>
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Build tested</td>
+<td>v1.0.0</td>
+</tr>
+<tr>
+<td>Test execution date</td>
+<td>03 Nov 2026</td>
+</tr>
+<tr>
+<td>Total automated test cases executed</td>
+<td><strong>156</strong></td>
+</tr>
+<tr>
+<td>Passed / Failed / Skipped</td>
+<td><strong>156 / 0 / 0</strong></td>
+</tr>
+<tr>
+<td>Unit tests</td>
+<td>39 passed</td>
+</tr>
+<tr>
+<td>Integration + system tests</td>
+<td>26 passed (including IT-18 concurrency)</td>
+</tr>
+<tr>
+<td>White-box tests</td>
+<td>29 passed</td>
+</tr>
+<tr>
+<td>Black-box tests</td>
+<td>62 passed</td>
+</tr>
+<tr>
+<td>End-to-end browser checks</td>
+<td>15 / 15 passed</td>
+</tr>
+<tr>
+<td>Back-end statement + branch coverage</td>
+<td><strong>93%</strong> (services: reservation 93%, course 94%, validators 96%, report 100%)</td>
+</tr>
+<tr>
+<td>Open defects</td>
+<td>0 (4 found and closed, see §24)</td>
+</tr>
+<tr>
+<td>Exit criteria met?</td>
+<td><strong>Yes</strong>: the system is recommended for release v1.0.0</td>
+</tr>
+</tbody>
+</table>
+<p>Raw evidence: <code>tests/reports/pytest_output.txt</code>, <code>tests/reports/junit.xml</code>, <code>tests/reports/coverage_html/index.html</code>, <code>screenshots/e2e_results.txt</code>.</p>
+<h2>26. Conclusion</h2>
+<p>The SRS defines 41 uniquely identified functional requirements and 20 non-functional requirements for EduReserve. The design documents translate them into a layered architecture, a 3NF database and a set of consistent UML/DFD/ER models. The testing documents define the strategy, environment, criteria and templates. The summary report records the results actually achieved: all 156 automated tests pass with 93% coverage.</p></body></html>

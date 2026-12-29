@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1180" width="1000" height="1180" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12">
+<defs>
+<marker id="arrow" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#334155"/></marker>
+<marker id="open" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="10" markerHeight="10" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10" fill="none" stroke="#334155" stroke-width="1.4"/></marker>
+<marker id="tri" viewBox="0 0 12 12" refX="12" refY="6" markerWidth="14" markerHeight="14" orient="auto-start-reverse"><path d="M0,0 L12,6 L0,12 z" fill="#ffffff" stroke="#334155" stroke-width="1.2"/></marker>
+<marker id="dfill" viewBox="0 0 16 10" refX="0" refY="5" markerWidth="18" markerHeight="12" orient="auto"><path d="M0,5 L8,0 L16,5 L8,10 z" fill="#334155"/></marker>
+<marker id="dhollow" viewBox="0 0 16 10" refX="0" refY="5" markerWidth="18" markerHeight="12" orient="auto"><path d="M0,5 L8,0 L16,5 L8,10 z" fill="#fff" stroke="#334155"/></marker>
+</defs>
+<rect width="1000" height="1180" fill="#ffffff"/>
+<path d="M470.0,44.0 L470.0,70.0" fill="none" stroke="#334155" stroke-width="1.4" marker-end="url(#arrow)"/>
+<path d="M470.0,116.0 L470.0,145.0" fill="none" stroke="#334155" stroke-width="1.4" marker-end="url(#arrow)"/>
+<path d="M470.0,195.0 L470.0,225.0" fill="none" stroke="#334155" stroke-width="1.4" marker-end="url(#arrow)"/>
+<path d="M470.0,380.0 L470.0,410.0" fill="none" stroke="#334155" stroke-width="1.4" marker-end="url(#arrow)"/>
+<path d="M470.0,790.0 L470.0,815.0" fill="none" stroke="#334155" stroke-width="1.4" marker-end="url(#arrow)"/>
+<path d="M470.0,861.0 L470.0,885.0" fill="none" stroke="#334155" stroke-width="1.4" marker-end="url(#arrow)"/>
+<path d="M470.0,935.0 L470.0,960.0" fill="none" stroke="#334155" stroke-width="1.4" marker-end="url(#arrow)"/>
+<path d="M470.0,1110.0 L470.0,1135.0" fill="none" stroke="#334155" stroke-width="1.4" marker-end="url(#arrow)"/>
+<path d="M470.0,301.0 L470.0,330.0" fill="none" stroke="#334155" stroke-width="1.4" marker-end="url(#arrow)"/>
+<path d="M560.0,263.0 L720.0,263.0" fill="none" stroke="#334155" stroke-width="1.4" marker-end="url(#arrow)"/>
+<path d="M830.0,238.0 L830.0,170.0 L620.0,170.0" fill="none" stroke="#334155" stroke-width="1.4" marker-end="url(#arrow)"/>
+<path d="M470.0,490.0 L470.0,520.0" fill="none" stroke="#334155" stroke-width="1.4" marker-end="url(#arrow)"/>
+<path d="M370.0,450.0 L260.0,450.0" fill="none" stroke="#334155" stroke-width="1.4" marker-end="url(#arrow)"/>
+<path d="M470.0,600.0 L470.0,630.0" fill="none" stroke="#334155" stroke-width="1.4" marker-end="url(#arrow)"/>
+<path d="M370.0,560.0 L260.0,560.0" fill="none" stroke="#334155" stroke-width="1.4" marker-end="url(#arrow)"/>
+<path d="M470.0,710.0 L470.0,740.0" fill="none" stroke="#334155" stroke-width="1.4" marker-end="url(#arrow)"/>
+<path d="M370.0,670.0 L260.0,670.0" fill="none" stroke="#334155" stroke-width="1.4" marker-end="url(#arrow)"/>
+<path d="M570.0,1000.0 L720.0,1000.0" fill="none" stroke="#334155" stroke-width="1.4" marker-end="url(#arrow)"/>
+<path d="M470.0,1040.0 L470.0,1070.0" fill="none" stroke="#334155" stroke-width="1.4" marker-end="url(#arrow)"/>
+<path d="M840.0,1025.0 L840.0,1090.0 L490.0,1090.0" fill="none" stroke="#334155" stroke-width="1.4" marker-end="url(#arrow)"/>
+<path d="M40.0,450.0 L25.0,450.0 L25.0,1090.0 L450.0,1090.0" fill="none" stroke="#334155" stroke-width="1.4" marker-end="url(#arrow)"/>
+<path d="M40.0,560.0 L25.0,560.0 L25.0,1090.0 L450.0,1090.0" fill="none" stroke="#334155" stroke-width="1.4" marker-end="url(#arrow)"/>
+<path d="M40.0,670.0 L25.0,670.0 L25.0,1090.0 L450.0,1090.0" fill="none" stroke="#334155" stroke-width="1.4" marker-end="url(#arrow)"/>
+<circle cx="470.0" cy="32.0" r="12.0" fill="#0f172a"/>
+<rect x="320" y="70" width="300" height="46" rx="18" fill="#e0f2fe" stroke="#0369a1" stroke-width="1.4"/><text x="470.0" text-anchor="middle" fill="#0f172a" font-weight="normal" font-size="12"><tspan x="470.0" y="97.2">Browse / search / filter courses</tspan></text>
+<rect x="320" y="145" width="300" height="50" rx="18" fill="#e0f2fe" stroke="#0369a1" stroke-width="1.4"/><text x="470.0" text-anchor="middle" fill="#0f172a" font-weight="normal" font-size="12"><tspan x="470.0" y="166.7">Open course details and view</tspan><tspan x="470.0" y="181.7">live seat availability</tspan></text>
+<polygon points="470.0,225 560,263.0 470.0,301 380,263.0" fill="#fff7ed" stroke="#c2410c" stroke-width="1.4"/><text x="470.0" text-anchor="middle" fill="#0f172a" font-weight="normal" font-size="12"><tspan x="470.0" y="267.2">Logged in?</tspan></text>
+<rect x="720" y="238" width="220" height="50" rx="18" fill="#e0f2fe" stroke="#0369a1" stroke-width="1.4"/><text x="830.0" text-anchor="middle" fill="#0f172a" font-weight="normal" font-size="12"><tspan x="830.0" y="267.2">Log in or register</tspan></text>
+<rect x="320" y="330" width="300" height="50" rx="18" fill="#e0f2fe" stroke="#0369a1" stroke-width="1.4"/><text x="470.0" text-anchor="middle" fill="#0f172a" font-weight="normal" font-size="12"><tspan x="470.0" y="351.7">Click "Reserve my seat" and</tspan><tspan x="470.0" y="366.7">confirm in dialog</tspan></text>
+<polygon points="470.0,410 570,450.0 470.0,490 370,450.0" fill="#fff7ed" stroke="#c2410c" stroke-width="1.4"/><text x="470.0" text-anchor="middle" fill="#0f172a" font-weight="normal" font-size="12"><tspan x="470.0" y="446.7">Course open &amp;</tspan><tspan x="470.0" y="461.7">not ended?</tspan></text>
+<polygon points="470.0,520 570,560.0 470.0,600 370,560.0" fill="#fff7ed" stroke="#c2410c" stroke-width="1.4"/><text x="470.0" text-anchor="middle" fill="#0f172a" font-weight="normal" font-size="12"><tspan x="470.0" y="556.7">Already holds active</tspan><tspan x="470.0" y="571.7">reservation?</tspan></text>
+<polygon points="470.0,630 570,670.0 470.0,710 370,670.0" fill="#fff7ed" stroke="#c2410c" stroke-width="1.4"/><text x="470.0" text-anchor="middle" fill="#0f172a" font-weight="normal" font-size="12"><tspan x="470.0" y="666.7">Seat available?</tspan><tspan x="470.0" y="681.7">(atomic UPDATE)</tspan></text>
+<rect x="40" y="425" width="220" height="50" rx="18" fill="#fef2f2" stroke="#c81e1e" stroke-width="1.4"/><text x="150.0" text-anchor="middle" fill="#0f172a" font-weight="normal" font-size="12"><tspan x="150.0" y="446.7">Show "reservations not</tspan><tspan x="150.0" y="461.7">open / course ended"</tspan></text>
+<rect x="40" y="535" width="220" height="50" rx="18" fill="#fef2f2" stroke="#c81e1e" stroke-width="1.4"/><text x="150.0" text-anchor="middle" fill="#0f172a" font-weight="normal" font-size="12"><tspan x="150.0" y="556.7">Show "already have an</tspan><tspan x="150.0" y="571.7">active reservation"</tspan></text>
+<rect x="40" y="645" width="220" height="50" rx="18" fill="#fef2f2" stroke="#c81e1e" stroke-width="1.4"/><text x="150.0" text-anchor="middle" fill="#0f172a" font-weight="normal" font-size="12"><tspan x="150.0" y="674.2">Show "course is full"</tspan></text>
+<rect x="320" y="740" width="300" height="50" rx="18" fill="#e0f2fe" stroke="#0369a1" stroke-width="1.4"/><text x="470.0" text-anchor="middle" fill="#0f172a" font-weight="normal" font-size="12"><tspan x="470.0" y="761.7">Decrement seat, create reservation</tspan><tspan x="470.0" y="776.7">(status = Pending, unique ID)</tspan></text>
+<rect x="320" y="815" width="300" height="46" rx="18" fill="#e0f2fe" stroke="#0369a1" stroke-width="1.4"/><text x="470.0" text-anchor="middle" fill="#0f172a" font-weight="normal" font-size="12"><tspan x="470.0" y="842.2">Set course status Full if 0 seats</tspan></text>
+<rect x="320" y="885" width="300" height="50" rx="18" fill="#e0f2fe" stroke="#0369a1" stroke-width="1.4"/><text x="470.0" text-anchor="middle" fill="#0f172a" font-weight="normal" font-size="12"><tspan x="470.0" y="906.7">Display booking confirmation</tspan><tspan x="470.0" y="921.7">with reservation ID</tspan></text>
+<polygon points="470.0,960 570,1000.0 470.0,1040 370,1000.0" fill="#fff7ed" stroke="#c2410c" stroke-width="1.4"/><text x="470.0" text-anchor="middle" fill="#0f172a" font-weight="normal" font-size="12"><tspan x="470.0" y="996.7">Student cancels before</tspan><tspan x="470.0" y="1011.7">start date?</tspan></text>
+<rect x="720" y="975" width="240" height="50" rx="18" fill="#ecfdf3" stroke="#15803d" stroke-width="1.4"/><text x="840.0" text-anchor="middle" fill="#0f172a" font-weight="normal" font-size="12"><tspan x="840.0" y="996.7">Status = Cancelled,</tspan><tspan x="840.0" y="1011.7">seat restored (+1)</tspan></text>
+<polygon points="470.0,1070 490,1090.0 470.0,1110 450,1090.0" fill="#fff7ed" stroke="#c2410c" stroke-width="1.4"/><text x="470.0" text-anchor="middle" fill="#0f172a" font-weight="normal" font-size="12"><tspan x="470.0" y="1094.2"></tspan></text>
+<circle cx="470.0" cy="1149.0" r="14.0" fill="#fff" stroke="#0f172a" stroke-width="1.6"/><circle cx="470.0" cy="1149.0" r="9.0" fill="#0f172a"/>
+<text x="492.0" text-anchor="middle" fill="#1e293b" font-weight="normal" font-size="11" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke"><tspan x="492.0" y="319.4">[yes]</tspan></text>
+<text x="640.0" text-anchor="middle" fill="#1e293b" font-weight="normal" font-size="11" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke"><tspan x="640.0" y="257.9">[no]</tspan></text>
+<text x="492.0" text-anchor="middle" fill="#1e293b" font-weight="normal" font-size="11" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke"><tspan x="492.0" y="508.9">[yes]</tspan></text>
+<text x="315.0" text-anchor="middle" fill="#1e293b" font-weight="normal" font-size="11" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke"><tspan x="315.0" y="444.9">[no]</tspan></text>
+<text x="490.0" text-anchor="middle" fill="#1e293b" font-weight="normal" font-size="11" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke"><tspan x="490.0" y="618.9">[no]</tspan></text>
+<text x="315.0" text-anchor="middle" fill="#1e293b" font-weight="normal" font-size="11" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke"><tspan x="315.0" y="554.9">[yes]</tspan></text>
+<text x="492.0" text-anchor="middle" fill="#1e293b" font-weight="normal" font-size="11" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke"><tspan x="492.0" y="728.9">[yes]</tspan></text>
+<text x="315.0" text-anchor="middle" fill="#1e293b" font-weight="normal" font-size="11" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke"><tspan x="315.0" y="664.9">[no]</tspan></text>
+<text x="645.0" text-anchor="middle" fill="#1e293b" font-weight="normal" font-size="11" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke"><tspan x="645.0" y="994.9">[yes]</tspan></text>
+<text x="490.0" text-anchor="middle" fill="#1e293b" font-weight="normal" font-size="11" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke"><tspan x="490.0" y="1058.8">[no]</tspan></text>
+</svg>

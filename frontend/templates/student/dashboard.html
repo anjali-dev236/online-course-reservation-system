@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+{% from "macros.html" import icon, stat, status_badge, course_card, empty_state %}
+{% block title %}My dashboard{% endblock %}
+{% block content %}
+<div class="container">
+  <div class="welcome mt-3">
+    <div>
+      <h1>Hello, {{ current_student.full_name.split()[0] }} &#128075;</h1>
+      <p>You have {{ stats.active }} active reservation{{ '' if stats.active == 1 else 's' }}{% if stats.pending %}, {{ stats.pending }} awaiting approval{% endif %}.</p>
+    </div>
+    <a class="btn btn-light btn-lg" href="{{ url_for('courses.list_courses') }}">{{ icon('search') }} Find a course</a>
+  </div>
+
+  <div class="grid grid-4 mt-3">
+    {{ stat('Active reservations', stats.active, 'ticket', 'primary', 'Pending + confirmed') }}
+    {{ stat('Confirmed', stats.confirmed, 'check-circle', 'success', 'Approved by admin') }}
+    {{ stat('Awaiting approval', stats.pending, 'clock', 'warning', 'Pending review') }}
+    {{ stat('Total invested', stats.spent|currency, 'wallet', 'info', 'Confirmed courses') }}
+  </div>
+
+  <div class="grid grid-2 mt-3" style="align-items:start">
+    <div class="card">
+      <div class="card-head"><div><h3>My enrolled courses</h3><p>Active reservations</p></div>
+        <a class="btn btn-soft btn-sm" href="{{ url_for('student.my_reservations') }}">Manage</a></div>
+      {% for r in active %}
+        <div class="list-item">
+          <span class="thumb-sm" style="background: {{ r.course.category.name|gradient }}">{{ r.course.course_code.split('-')[0][:4] }}</span>
+          <div class="grow">
+            <a class="title" href="{{ url_for('courses.course_detail', course_id=r.course_id) }}">{{ r.course.title }}</a>
+            <span class="sub">Starts {{ r.course.start_date|date }} &middot; {{ r.course.instructor_name }}</span>
+          </div>
+          {{ status_badge(r.status) }}
+        </div>
+      {% else %}
+        {{ empty_state('No active reservations', 'Browse the catalogue and reserve your first course.', 'book', url_for('courses.list_courses'), 'Browse courses') }}
+      {% endfor %}
+    </div>
+
+    <div class="card">
+      <div class="card-head"><div><h3>Recent activity</h3><p>Your latest reservations</p></div>
+        <a class="btn btn-soft btn-sm" href="{{ url_for('student.my_reservations', tab='all') }}">View history</a></div>
+      {% for r in recent %}
+        <div class="list-item">
+          <div class="stat-icon tone-{{ r.status|badge if r.status|badge != 'muted' else 'primary' }}" style="width:36px;height:36px">{{ icon('ticket', 'icon-sm') }}</div>
+          <div class="grow">
+            <span class="title">{{ r.course.title }}</span>
+            <span class="sub mono">{{ r.reservation_code }}</span> <span class="sub">&middot; {{ r.reserved_at|datetime }}</span>
+          </div>
+          {{ status_badge(r.status) }}
+        </div>
+      {% else %}
+        {{ empty_state('No activity yet', 'Your reservation history will appear here.', 'clock') }}
+      {% endfor %}
+    </div>
+  </div>
+
+  {% if recommended %}
+  <section class="mt-4">
+    <div class="row-between mb-2"><h2 class="mb-0">Recommended for you</h2><a href="{{ url_for('courses.list_courses') }}">See all {{ icon('arrow-right', 'icon-sm') }}</a></div>
+    <div class="course-grid">{% for c in recommended %}{{ course_card(c) }}{% endfor %}</div>
+  </section>
+  {% endif %}
+</div>
+{% endblock %}

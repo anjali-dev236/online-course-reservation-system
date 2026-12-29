@@ -1,0 +1,46 @@
+﻿============================= test session starts =============================
+platform win32 -- Python 3.11.9, pytest-9.2.0, pluggy-1.7.0
+rootdir: C:\Users\Anjali\softwear engineering\online-course-reservation-system
+configfile: pytest.ini
+testpaths: tests
+plugins: cov-7.1.0
+collected 156 items
+
+tests\blackbox\test_blackbox.py ........................................ [ 25%]
+......................                                                   [ 39%]
+tests\integration\test_concurrency.py .                                  [ 40%]
+tests\integration\test_integration.py .................                  [ 51%]
+tests\integration\test_system.py ........                                [ 56%]
+tests\unit\test_unit.py .......................................          [ 81%]
+tests\whitebox\test_whitebox.py .............................            [100%]
+
+- generated xml file: C:\Users\Anjali\softwear engineering\online-course-reservation-system\tests\reports\junit.xml -
+=============================== tests coverage ================================
+_______________ coverage: platform win32, python 3.11.9-final-0 _______________
+
+Name                                          Stmts   Miss Branch BrPart  Cover
+-------------------------------------------------------------------------------
+backend\app\__init__.py                          50      7      2      0    87%
+backend\app\config.py                            39      6      2      1    83%
+backend\app\extensions.py                         2      0      0      0   100%
+backend\app\models.py                           125      6      2      1    94%
+backend\app\routes\__init__.py                    0      0      0      0   100%
+backend\app\routes\admin.py                     132     10     22      2    91%
+backend\app\routes\api.py                        25      2      0      0    92%
+backend\app\routes\auth.py                       61      6     14      3    88%
+backend\app\routes\courses.py                    34      0      2      0   100%
+backend\app\routes\main.py                       10      0      0      0   100%
+backend\app\routes\student.py                    61      3     12      1    95%
+backend\app\security.py                          63      4     20      4    90%
+backend\app\seed.py                              47      1     16      1    97%
+backend\app\services\__init__.py                 17      0      0      0   100%
+backend\app\services\auth_service.py             63      7     22      4    87%
+backend\app\services\course_service.py           78      3     30      3    94%
+backend\app\services\report_service.py           27      0      2      0   100%
+backend\app\services\reservation_service.py      89      4     32      4    93%
+backend\app\services\validators.py              128      4     58      4    96%
+backend\app\template_helpers.py                  27      3      2      1    86%
+-------------------------------------------------------------------------------
+TOTAL                                          1078     66    238     29    93%
+Coverage HTML written to dir tests/reports/coverage_html
+======================= 156 passed in 318.71s (0:05:18) =======================

@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% from "macros.html" import icon, status_badge, empty_state, csrf_field %}
+{% block title %}My reservations{% endblock %}
+{% block content %}
+<div class="container">
+  <div class="page-head page-head-row">
+    <div><h1>My reservations</h1><p>View, track and cancel your course reservations.</p></div>
+    <a class="btn btn-primary" href="{{ url_for('courses.list_courses') }}">{{ icon('plus') }} New reservation</a>
+  </div>
+
+  <div class="tabs mt-3">
+    <a href="{{ url_for('student.my_reservations', tab='active') }}" class="{{ 'active' if tab == 'active' }}">Active <span class="n">{{ stats.active }}</span></a>
+    <a href="{{ url_for('student.my_reservations', tab='history') }}" class="{{ 'active' if tab == 'history' }}">Cancelled / Rejected <span class="n">{{ stats.cancelled }}</span></a>
+    <a href="{{ url_for('student.my_reservations', tab='all') }}" class="{{ 'active' if tab == 'all' }}">Full history <span class="n">{{ stats.total }}</span></a>
+  </div>
+
+  <div class="card">
+    {% if reservations %}
+    <div class="table-wrap">
+      <table class="table">
+        <thead><tr><th>Reservation ID</th><th>Course</th><th>Schedule</th><th>Fee</th><th>Reserved on</th><th>Status</th><th class="text-right">Actions</th></tr></thead>
+        <tbody>
+        {% for r in reservations %}
+          <tr>
+            <td class="mono fw-bold">{{ r.reservation_code }}</td>
+            <td><a class="cell-title" href="{{ url_for('courses.course_detail', course_id=r.course_id) }}">{{ r.course.title }}</a><div class="cell-sub">{{ r.course.course_code }} &middot; {{ r.course.instructor_name }}</div></td>
+            <td>{{ r.course.start_date|date }}<div class="cell-sub">to {{ r.course.end_date|date }}</div></td>
+            <td>{{ r.amount|currency }}</td>
+            <td>{{ r.reserved_at|datetime }}{% if r.cancelled_at %}<div class="cell-sub">Closed {{ r.cancelled_at|date }}</div>{% endif %}</td>
+            <td>{{ status_badge(r.status) }}{% if r.admin_remarks %}<div class="cell-sub" title="Administrator remarks">{{ r.admin_remarks }}</div>{% endif %}</td>
+            <td><div class="actions">
+              <a class="btn btn-secondary btn-sm" href="{{ url_for('student.confirmation', reservation_id=r.reservation_id) }}">{{ icon('eye', 'icon-sm') }} View</a>
+              {% if r.is_active and r.course.start_date > today %}
+              <form method="post" action="{{ url_for('student.cancel', reservation_id=r.reservation_id) }}" class="inline-form"
+                    data-confirm="Cancel reservation {{ r.reservation_code }} for '{{ r.course.title }}'? Your seat will be released to other students. This cannot be undone."
+                    data-confirm-title="Cancel reservation?" data-confirm-ok="Yes, cancel it" data-confirm-tone="danger">
+                {{ csrf_field() }}<input type="hidden" name="next" value="{{ request.full_path }}">
+                <button class="btn btn-danger-soft btn-sm" type="submit">{{ icon('x', 'icon-sm') }} Cancel</button>
+              </form>
+              {% elif r.is_active %}
+              <span class="cell-sub" title="Cancellation closes on the course start date">Course started</span>
+              {% endif %}
+            </div></td>
+          </tr>
+        {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    {% else %}
+      {{ empty_state('Nothing here yet', 'Reservations you make will be listed here.' if tab != 'history' else 'You have no cancelled or rejected reservations.', 'ticket', url_for('courses.list_courses'), 'Browse courses') }}
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,288 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Online Course Reservation System (EduReserve)</title><style>
+@page { size: A4; margin: 18mm 16mm 20mm 16mm; }
+:root { --ink:#101828; --muted:#475467; --line:#d0d5dd; --brand:#2547d0; --soft:#eef2ff; }
+* { box-sizing: border-box; }
+body { font-family: "Segoe UI", "Calibri", Arial, sans-serif; color: var(--ink); font-size: 10.5pt;
+       line-height: 1.55; max-width: 980px; margin: 0 auto; padding: 24px 28px 60px; background: #fff; }
+h1 { font-size: 21pt; color: var(--brand); border-bottom: 3px solid var(--brand); padding-bottom: 6px; margin: 0 0 14px; }
+h2 { font-size: 15pt; color: #1e3a8a; margin: 26px 0 10px; border-bottom: 1px solid var(--line); padding-bottom: 4px; }
+h3 { font-size: 12.5pt; margin: 20px 0 8px; color: #1f2937; }
+h4 { font-size: 11pt; margin: 16px 0 6px; }
+p { margin: 0 0 9px; text-align: justify; }
+a { color: var(--brand); }
+table { border-collapse: collapse; width: 100%; margin: 10px 0 16px; font-size: 9.2pt; page-break-inside: auto; }
+tr { page-break-inside: avoid; }
+th { background: var(--soft); color: #1e3a8a; text-align: left; font-weight: 700; }
+th, td { border: 1px solid var(--line); padding: 5px 7px; vertical-align: top; }
+tbody tr:nth-child(even) td { background: #fafbff; }
+code { font-family: Consolas, "Courier New", monospace; font-size: 9pt; background: #f2f4f7; padding: 1px 4px; border-radius: 3px; }
+pre { background: #0f172a; color: #e2e8f0; padding: 12px 14px; border-radius: 6px; overflow-x: auto; font-size: 8.6pt;
+      line-height: 1.45; page-break-inside: avoid; }
+pre code { background: none; color: inherit; padding: 0; font-size: inherit; }
+blockquote { margin: 10px 0; padding: 8px 14px; border-left: 4px solid var(--brand); background: var(--soft); color: #1f2937; }
+img { max-width: 100%; height: auto; display: block; margin: 10px auto 4px; border: 1px solid #e4e7ec; border-radius: 4px;
+      page-break-inside: avoid; }
+p > img + em, p > em:only-child { display: block; }
+p:has(> img) { text-align: center; page-break-inside: avoid; }
+em { color: var(--muted); }
+hr { border: 0; border-top: 1px solid var(--line); margin: 22px 0; }
+ul, ol { margin: 0 0 10px 20px; padding: 0; }
+li { margin: 2px 0; }
+.doc-break { page-break-before: always; }
+.cover { height: 250mm; display: flex; flex-direction: column; justify-content: center; text-align: center; page-break-after: always; }
+.cover .badge { display: inline-block; margin: 0 auto 18px; background: var(--brand); color: #fff; padding: 6px 16px; border-radius: 99px; font-weight: 700; letter-spacing: .05em; font-size: 10pt; }
+.cover h1 { border: 0; font-size: 30pt; margin-bottom: 6px; }
+.cover .sub { font-size: 14pt; color: var(--muted); margin-bottom: 36px; }
+.cover table { width: 70%; margin: 0 auto; font-size: 11pt; }
+.toc { page-break-after: always; }
+.toc ol { font-size: 12pt; line-height: 2; }
+nav.top { font-size: 9.5pt; margin-bottom: 14px; color: var(--muted); }
+@media print { nav.top { display: none; } body { padding: 0; max-width: none; } }
+</style></head><body><nav class="top"><a href="index.html">&larr; Contents</a></nav><h1>Online Course Reservation System (EduReserve)</h1>
+<h2>Software Engineering Practical File</h2>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Project Title</strong></td>
+<td>Online Course Reservation System</td>
+</tr>
+<tr>
+<td><strong>Product Name</strong></td>
+<td>EduReserve</td>
+</tr>
+<tr>
+<td><strong>Subject</strong></td>
+<td>Software Engineering (Practical)</td>
+</tr>
+<tr>
+<td><strong>Student Name</strong></td>
+<td>______________________________</td>
+</tr>
+<tr>
+<td><strong>Roll / Enrolment No.</strong></td>
+<td>______________________________</td>
+</tr>
+<tr>
+<td><strong>Class / Semester</strong></td>
+<td>______________________________</td>
+</tr>
+<tr>
+<td><strong>Institution</strong></td>
+<td>______________________________</td>
+</tr>
+<tr>
+<td><strong>Submitted To</strong></td>
+<td>______________________________</td>
+</tr>
+<tr>
+<td><strong>Academic Year</strong></td>
+<td>2026 – 2027</td>
+</tr>
+<tr>
+<td><strong>Version</strong></td>
+<td>1.0.0</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>1. About this Practical File</h2>
+<p>This practical file documents the complete software engineering life-cycle of the <strong>Online Course Reservation System</strong>. It is a working web application in which students browse courses, check seat availability in real time, reserve seats and manage their bookings, while administrators manage the course catalogue, students and reservations.</p>
+<p>Each of the eight prescribed exercises is a separate document. All of them describe <strong>the same implemented system</strong>. Requirement IDs, module names, table names, diagram numbers and test-case IDs stay the same in every document, so any item can be traced from the problem statement through the design and the code to the test results.</p>
+<h2>2. Index of Exercises</h2>
+<table>
+<thead>
+<tr>
+<th>No.</th>
+<th>Exercise</th>
+<th>Document</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Development of Problem Statement</td>
+<td><code>Exercise_1_Problem_Statement</code></td>
+</tr>
+<tr>
+<td>2</td>
+<td>Software Requirement Specification (SRS), Design Documents and Testing-Phase Documents</td>
+<td><code>Exercise_2_SRS_Design_and_Testing</code></td>
+</tr>
+<tr>
+<td>3A</td>
+<td>Software Configuration Management</td>
+<td><code>Exercise_3A_Software_Configuration_Management</code></td>
+</tr>
+<tr>
+<td>3B</td>
+<td>Risk Management</td>
+<td><code>Exercise_3B_Risk_Management</code></td>
+</tr>
+<tr>
+<td>4</td>
+<td>Study and Usage of a Design-Phase CASE Tool (Draw.io)</td>
+<td><code>Exercise_4_CASE_Tool_Study_Drawio</code></td>
+</tr>
+<tr>
+<td>5</td>
+<td>Performing the Design using a CASE Tool</td>
+<td><code>Exercise_5_Design_Using_CASE_Tool</code></td>
+</tr>
+<tr>
+<td>6</td>
+<td>Test Cases for Unit Testing and Integration Testing</td>
+<td><code>Exercise_6_Unit_and_Integration_Testing</code></td>
+</tr>
+<tr>
+<td>7</td>
+<td>Test Cases for White-Box and Black-Box Testing Techniques</td>
+<td><code>Exercise_7_White_Box_and_Black_Box_Testing</code></td>
+</tr>
+<tr>
+<td>8</td>
+<td>Final Project Integration and Demonstration</td>
+<td><code>Exercise_8_Integration_and_Demonstration</code></td>
+</tr>
+</tbody>
+</table>
+<h2>3. Technology Stack (as implemented)</h2>
+<table>
+<thead>
+<tr>
+<th>Layer</th>
+<th>Technology</th>
+<th>Version used</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Front end</td>
+<td>HTML5, CSS3 (custom design system), vanilla JavaScript, Jinja2 templates</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Back end</td>
+<td>Python, Flask</td>
+<td>Python 3.11, Flask 3.1</td>
+</tr>
+<tr>
+<td>ORM / DB connectivity</td>
+<td>Flask-SQLAlchemy (SQLAlchemy 2.x), PyMySQL driver</td>
+<td>3.1 / 2.1 / 1.2</td>
+</tr>
+<tr>
+<td>Database</td>
+<td>MySQL Server (InnoDB)</td>
+<td>8.0</td>
+</tr>
+<tr>
+<td>Testing</td>
+<td>Pytest, pytest-cov, Playwright (end-to-end, Microsoft Edge)</td>
+<td>9.x / 7.x / 1.6x</td>
+</tr>
+<tr>
+<td>CASE tool</td>
+<td>Draw.io (diagrams.net)</td>
+<td>Web / Desktop</td>
+</tr>
+<tr>
+<td>IDE / VCS</td>
+<td>Visual Studio Code, Git and GitHub</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<h2>4. Assumptions Made During Development</h2>
+<p>The brief left some points open. The following reasonable academic-project assumptions were made, and they are applied consistently in every document.</p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Assumption</th>
+<th>Where it shows</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>AS-01</td>
+<td>A new reservation is created with status <strong>Pending</strong> and holds a seat immediately. The administrator then <strong>approves</strong> it (Pending → Confirmed) or <strong>rejects</strong> it (seat released). This satisfies both "receive booking confirmation" and "approve or manage reservations".</td>
+<td>Reservation module, state diagram (Fig. 11)</td>
+</tr>
+<tr>
+<td>AS-02</td>
+<td>A student may cancel a Pending or Confirmed reservation <strong>only before the course start date</strong>.</td>
+<td><code>cancel_reservation()</code>, BVA tests BB-BV22–24</td>
+</tr>
+<tr>
+<td>AS-03</td>
+<td>A course has one of three statuses: <strong>Available</strong>, <strong>Full</strong> or <strong>Upcoming</strong>. <em>Full</em> is set automatically when available seats reach 0. <em>Upcoming</em> is set by the administrator and means enrolment is not open yet.</td>
+<td><code>compute_status()</code>, Fig. 12</td>
+</tr>
+<tr>
+<td>AS-04</td>
+<td>A student may hold only <strong>one active</strong> (Pending/Confirmed) reservation per course, but may re-book after cancelling. History is kept, so cancelled rows are never deleted.</td>
+<td><code>active_key</code> UNIQUE column</td>
+</tr>
+<tr>
+<td>AS-05</td>
+<td>Online payment is <strong>out of scope</strong>. The course fee is recorded on the reservation (<code>amount</code>) for reporting only.</td>
+<td>Scope (Ex. 1 §8)</td>
+</tr>
+<tr>
+<td>AS-06</td>
+<td>E-mail delivery of confirmations is out of scope. The confirmation is shown on screen and can be printed.</td>
+<td>Confirmation page</td>
+</tr>
+<tr>
+<td>AS-07</td>
+<td>Duration filter buckets: <em>Short</em> ≤ 4 weeks, <em>Medium</em> 5–8 weeks, <em>Long</em> ≥ 9 weeks.</td>
+<td><code>DURATION_BUCKETS</code></td>
+</tr>
+<tr>
+<td>AS-08</td>
+<td>Fees are shown in Indian Rupees (₹). A fee of 0 is displayed as "Free".</td>
+<td><code>currency</code> filter</td>
+</tr>
+<tr>
+<td>AS-09</td>
+<td>Administrator accounts are created by the system owner (seed/SQL script). There is no public admin registration.</td>
+<td>Security design</td>
+</tr>
+<tr>
+<td>AS-10</td>
+<td>Automated tests run on an isolated in-memory SQLite database so they need no MySQL server. The production schema and the transaction logic are database-agnostic. A concurrency test can also be run against MySQL by setting <code>TEST_MYSQL_URL</code>.</td>
+<td><code>tests/conftest.py</code>, IT-18</td>
+</tr>
+</tbody>
+</table>
+<h2>5. Project Folder Structure</h2>
+<pre><code class="language-text">online-course-reservation-system/
+├── backend/                 Flask application (Python)
+│   ├── app/
+│   │   ├── __init__.py      application factory, error handlers
+│   │   ├── config.py        configuration from environment variables
+│   │   ├── models.py        SQLAlchemy ORM models (5 tables)
+│   │   ├── security.py      sessions, role decorators, CSRF
+│   │   ├── seed.py          demonstration data
+│   │   ├── routes/          blueprints: main, auth, courses, student, admin, api
+│   │   └── services/        business logic: auth, course, reservation, report, validators
+│   └── run.py               entry point (run server / --init-db / --reset-db)
+├── frontend/
+│   ├── templates/           Jinja2 HTML pages (12+ screens)
+│   └── static/              css/style.css, js/app.js
+├── database/                schema.sql, sample_data.sql, useful_queries.sql
+├── tests/                   unit, integration, whitebox, blackbox (156 automated tests)
+├── diagrams/                drawio/ (editable), svg/ and png/ (rendered), src/ (generator)
+├── documentation/           this practical file (Markdown, HTML and PDF)
+├── screenshots/             35 screenshots captured by tools/capture_screenshots.py
+├── tools/                   screenshot/E2E script, documentation builder
+├── README.md
+├── requirements.txt
+└── .env.example
+</code></pre></body></html>

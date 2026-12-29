@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 470" width="1200" height="470" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12">
+<defs>
+<marker id="arrow" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#334155"/></marker>
+<marker id="open" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="10" markerHeight="10" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10" fill="none" stroke="#334155" stroke-width="1.4"/></marker>
+<marker id="tri" viewBox="0 0 12 12" refX="12" refY="6" markerWidth="14" markerHeight="14" orient="auto-start-reverse"><path d="M0,0 L12,6 L0,12 z" fill="#ffffff" stroke="#334155" stroke-width="1.2"/></marker>
+<marker id="dfill" viewBox="0 0 16 10" refX="0" refY="5" markerWidth="18" markerHeight="12" orient="auto"><path d="M0,5 L8,0 L16,5 L8,10 z" fill="#334155"/></marker>
+<marker id="dhollow" viewBox="0 0 16 10" refX="0" refY="5" markerWidth="18" markerHeight="12" orient="auto"><path d="M0,5 L8,0 L16,5 L8,10 z" fill="#fff" stroke="#334155"/></marker>
+</defs>
+<rect width="1200" height="470" fill="#ffffff"/>
+<path d="M110.0,80.0 L1180.0,80.0" fill="none" stroke="#cbd5e1" stroke-width="1.4" stroke-dasharray="7 5"/>
+<path d="M110.0,160.0 L1180.0,160.0" fill="none" stroke="#cbd5e1" stroke-width="1.4" stroke-dasharray="7 5"/>
+<path d="M110.0,240.0 L1180.0,240.0" fill="none" stroke="#cbd5e1" stroke-width="1.4" stroke-dasharray="7 5"/>
+<path d="M110.0,320.0 L1180.0,320.0" fill="none" stroke="#cbd5e1" stroke-width="1.4" stroke-dasharray="7 5"/>
+<path d="M110.0,400.0 L1180.0,400.0" fill="none" stroke="#cbd5e1" stroke-width="1.4" stroke-dasharray="7 5"/>
+<path d="M142.7,90.7 L197.3,309.3" fill="none" stroke="#334155" stroke-width="1.4" marker-end="url(#arrow)"/>
+<path d="M207.2,328.3 L262.8,391.7" fill="none" stroke="#334155" stroke-width="1.4" marker-end="url(#arrow)"/>
+<path d="M281.0,400.0 L329.0,400.0" fill="none" stroke="#334155" stroke-width="1.4" marker-end="url(#arrow)"/>
+<path d="M347.2,391.7 L402.8,328.3" fill="none" stroke="#334155" stroke-width="1.4" marker-end="url(#arrow)"/>
+<path d="M211.0,320.0 L399.0,320.0" fill="none" stroke="#334155" stroke-width="1.4" marker-end="url(#arrow)"/>
+<path d="M416.6,328.8 L463.4,391.2" fill="none" stroke="#334155" stroke-width="1.4" marker-end="url(#arrow)"/>
+<path d="M481.0,400.0 L519.0,400.0" fill="none" stroke="#334155" stroke-width="1.4" marker-end="url(#arrow)"/>
+<path d="M536.6,391.2 L583.4,328.8" fill="none" stroke="#334155" stroke-width="1.4" marker-end="url(#arrow)"/>
+<path d="M421.0,320.0 L579.0,320.0" fill="none" stroke="#334155" stroke-width="1.4" marker-end="url(#arrow)"/>
+<path d="M597.2,311.7 L652.8,248.3" fill="none" stroke="#334155" stroke-width="1.4" marker-end="url(#arrow)"/>
+<path d="M671.0,240.0 L709.0,240.0" fill="none" stroke="#334155" stroke-width="1.4" marker-end="url(#arrow)"/>
+<path d="M724.4,229.9 L785.6,90.1" fill="none" stroke="#334155" stroke-width="1.4" marker-end="url(#arrow)"/>
+<path d="M727.8,247.8 L792.2,312.2" fill="none" stroke="#334155" stroke-width="1.4" marker-end="url(#arrow)"/>
+<path d="M601.0,320.0 L789.0,320.0" fill="none" stroke="#334155" stroke-width="1.4" marker-end="url(#arrow)"/>
+<path d="M798.9,86.5 L891.1,153.5" fill="none" stroke="#334155" stroke-width="1.4" marker-end="url(#arrow)"/>
+<path d="M907.2,151.7 L962.8,88.3" fill="none" stroke="#334155" stroke-width="1.4" marker-end="url(#arrow)"/>
+<path d="M905.4,169.6 L984.6,310.4" fill="none" stroke="#334155" stroke-width="1.4" marker-end="url(#arrow)"/>
+<path d="M811.0,320.0 L979.0,320.0" fill="none" stroke="#334155" stroke-width="1.4" marker-end="url(#arrow)"/>
+<path d="M1001.0,320.0 L1069.0,320.0" fill="none" stroke="#334155" stroke-width="1.4" marker-end="url(#arrow)"/>
+<path d="M151.0,80.0 L779.0,80.0" fill="none" stroke="#334155" stroke-width="1.4" marker-end="url(#arrow)"/>
+<path d="M801.0,80.0 L959.0,80.0" fill="none" stroke="#334155" stroke-width="1.4" marker-end="url(#arrow)"/>
+<text x="10.0" text-anchor="start" fill="#15803d" font-weight="bold" font-size="12"><tspan x="10.0" y="84.2">main</tspan></text>
+<text x="10.0" text-anchor="start" fill="#c81e1e" font-weight="bold" font-size="12"><tspan x="10.0" y="164.2">hotfix/*</tspan></text>
+<text x="10.0" text-anchor="start" fill="#b45309" font-weight="bold" font-size="12"><tspan x="10.0" y="244.2">release/*</tspan></text>
+<text x="10.0" text-anchor="start" fill="#2547d0" font-weight="bold" font-size="12"><tspan x="10.0" y="324.2">develop</tspan></text>
+<text x="10.0" text-anchor="start" fill="#7c3aed" font-weight="bold" font-size="12"><tspan x="10.0" y="404.2">feature/*</tspan></text>
+<circle cx="140.0" cy="80.0" r="11.0" fill="#15803d" stroke="#15803d"/>
+<text x="140.0" text-anchor="middle" fill="#15803d" font-weight="bold" font-size="12"><tspan x="140.0" y="50.2">v0.1</tspan></text>
+<circle cx="200.0" cy="320.0" r="11.0" fill="#2547d0" stroke="#2547d0"/>
+<circle cx="270.0" cy="400.0" r="11.0" fill="#7c3aed" stroke="#7c3aed"/>
+<circle cx="340.0" cy="400.0" r="11.0" fill="#7c3aed" stroke="#7c3aed"/>
+<circle cx="410.0" cy="320.0" r="11.0" fill="#2547d0" stroke="#2547d0"/>
+<circle cx="470.0" cy="400.0" r="11.0" fill="#7c3aed" stroke="#7c3aed"/>
+<circle cx="530.0" cy="400.0" r="11.0" fill="#7c3aed" stroke="#7c3aed"/>
+<circle cx="590.0" cy="320.0" r="11.0" fill="#2547d0" stroke="#2547d0"/>
+<circle cx="660.0" cy="240.0" r="11.0" fill="#b45309" stroke="#b45309"/>
+<circle cx="720.0" cy="240.0" r="11.0" fill="#b45309" stroke="#b45309"/>
+<circle cx="790.0" cy="80.0" r="11.0" fill="#15803d" stroke="#15803d"/>
+<text x="790.0" text-anchor="middle" fill="#15803d" font-weight="bold" font-size="12"><tspan x="790.0" y="50.2">v1.0.0</tspan></text>
+<circle cx="800.0" cy="320.0" r="11.0" fill="#2547d0" stroke="#2547d0"/>
+<circle cx="900.0" cy="160.0" r="11.0" fill="#c81e1e" stroke="#c81e1e"/>
+<circle cx="970.0" cy="80.0" r="11.0" fill="#15803d" stroke="#15803d"/>
+<text x="970.0" text-anchor="middle" fill="#15803d" font-weight="bold" font-size="12"><tspan x="970.0" y="50.2">v1.0.1</tspan></text>
+<circle cx="990.0" cy="320.0" r="11.0" fill="#2547d0" stroke="#2547d0"/>
+<circle cx="1080.0" cy="320.0" r="11.0" fill="#2547d0" stroke="#2547d0"/>
+<text x="330.0" text-anchor="middle" fill="#7c3aed" font-weight="normal" font-size="11"><tspan x="330.0" y="443.9">feature/reservation-module</tspan></text>
+<text x="550.0" text-anchor="middle" fill="#7c3aed" font-weight="normal" font-size="11"><tspan x="550.0" y="443.9">feature/admin-dashboard</tspan></text>
+<text x="710.0" text-anchor="middle" fill="#b45309" font-weight="normal" font-size="11"><tspan x="710.0" y="273.9">release/1.0</tspan></text>
+<text x="935.0" text-anchor="middle" fill="#c81e1e" font-weight="normal" font-size="11"><tspan x="935.0" y="193.8">hotfix/seat-count</tspan></text>
+</svg>

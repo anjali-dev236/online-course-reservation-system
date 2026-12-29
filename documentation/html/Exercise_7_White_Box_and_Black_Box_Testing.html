@@ -1,0 +1,1511 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Exercise 7: Test Cases for White-Box and Black-Box Testing Techniques</title><style>
+@page { size: A4; margin: 18mm 16mm 20mm 16mm; }
+:root { --ink:#101828; --muted:#475467; --line:#d0d5dd; --brand:#2547d0; --soft:#eef2ff; }
+* { box-sizing: border-box; }
+body { font-family: "Segoe UI", "Calibri", Arial, sans-serif; color: var(--ink); font-size: 10.5pt;
+       line-height: 1.55; max-width: 980px; margin: 0 auto; padding: 24px 28px 60px; background: #fff; }
+h1 { font-size: 21pt; color: var(--brand); border-bottom: 3px solid var(--brand); padding-bottom: 6px; margin: 0 0 14px; }
+h2 { font-size: 15pt; color: #1e3a8a; margin: 26px 0 10px; border-bottom: 1px solid var(--line); padding-bottom: 4px; }
+h3 { font-size: 12.5pt; margin: 20px 0 8px; color: #1f2937; }
+h4 { font-size: 11pt; margin: 16px 0 6px; }
+p { margin: 0 0 9px; text-align: justify; }
+a { color: var(--brand); }
+table { border-collapse: collapse; width: 100%; margin: 10px 0 16px; font-size: 9.2pt; page-break-inside: auto; }
+tr { page-break-inside: avoid; }
+th { background: var(--soft); color: #1e3a8a; text-align: left; font-weight: 700; }
+th, td { border: 1px solid var(--line); padding: 5px 7px; vertical-align: top; }
+tbody tr:nth-child(even) td { background: #fafbff; }
+code { font-family: Consolas, "Courier New", monospace; font-size: 9pt; background: #f2f4f7; padding: 1px 4px; border-radius: 3px; }
+pre { background: #0f172a; color: #e2e8f0; padding: 12px 14px; border-radius: 6px; overflow-x: auto; font-size: 8.6pt;
+      line-height: 1.45; page-break-inside: avoid; }
+pre code { background: none; color: inherit; padding: 0; font-size: inherit; }
+blockquote { margin: 10px 0; padding: 8px 14px; border-left: 4px solid var(--brand); background: var(--soft); color: #1f2937; }
+img { max-width: 100%; height: auto; display: block; margin: 10px auto 4px; border: 1px solid #e4e7ec; border-radius: 4px;
+      page-break-inside: avoid; }
+p > img + em, p > em:only-child { display: block; }
+p:has(> img) { text-align: center; page-break-inside: avoid; }
+em { color: var(--muted); }
+hr { border: 0; border-top: 1px solid var(--line); margin: 22px 0; }
+ul, ol { margin: 0 0 10px 20px; padding: 0; }
+li { margin: 2px 0; }
+.doc-break { page-break-before: always; }
+.cover { height: 250mm; display: flex; flex-direction: column; justify-content: center; text-align: center; page-break-after: always; }
+.cover .badge { display: inline-block; margin: 0 auto 18px; background: var(--brand); color: #fff; padding: 6px 16px; border-radius: 99px; font-weight: 700; letter-spacing: .05em; font-size: 10pt; }
+.cover h1 { border: 0; font-size: 30pt; margin-bottom: 6px; }
+.cover .sub { font-size: 14pt; color: var(--muted); margin-bottom: 36px; }
+.cover table { width: 70%; margin: 0 auto; font-size: 11pt; }
+.toc { page-break-after: always; }
+.toc ol { font-size: 12pt; line-height: 2; }
+nav.top { font-size: 9.5pt; margin-bottom: 14px; color: var(--muted); }
+@media print { nav.top { display: none; } body { padding: 0; max-width: none; } }
+</style></head><body><nav class="top"><a href="index.html">&larr; Contents</a></nav><h1>Exercise 7: Test Cases for White-Box and Black-Box Testing Techniques</h1>
+<p><strong>Project:</strong> Online Course Reservation System (EduReserve)</p>
+<p><strong>Aim:</strong> To design and execute test cases for the Online Course Reservation System using white-box techniques (statement, branch, condition, path coverage and loop testing) and black-box techniques (equivalence partitioning, boundary value analysis, decision tables, state-transition testing and error guessing).</p>
+<hr />
+<h2>1. Overview</h2>
+<table>
+<thead>
+<tr>
+<th>Approach</th>
+<th>Basis for test design</th>
+<th>Tester's knowledge</th>
+<th>Implemented in</th>
+<th>Test cases</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>White-box</strong> (structural / glass-box)</td>
+<td>Internal code structure: statements, branches, conditions, paths, loops</td>
+<td>Source code required</td>
+<td><code>tests/whitebox/test_whitebox.py</code></td>
+<td>29</td>
+<td>29 passed</td>
+</tr>
+<tr>
+<td><strong>Black-box</strong> (functional / behavioural)</td>
+<td>Specification (SRS): inputs, outputs, rules, states</td>
+<td>No code knowledge required</td>
+<td><code>tests/blackbox/test_blackbox.py</code></td>
+<td>62</td>
+<td>62 passed</td>
+</tr>
+</tbody>
+</table>
+<p>All test cases below were executed with <code>python -m pytest tests/whitebox tests/blackbox -v</code>. The Actual/Status columns record the observed results.</p>
+<hr />
+<h1>PART A: WHITE-BOX TESTING</h1>
+<h2>2. Statement Coverage</h2>
+<p><strong>Meaning.</strong> Statement coverage requires every executable statement of the unit to be executed at least once.</p>
+<blockquote>
+<p>Statement coverage = (statements executed ÷ total executable statements) × 100%</p>
+</blockquote>
+<p><strong>Code under test:</strong> <code>validate_full_name()</code>, <code>backend/app/services/validators.py</code> lines 54–62.</p>
+<pre><code class="language-python">54  def validate_full_name(name: str) -&gt; list[str]:
+55      name = (name or &quot;&quot;).strip()                                   # S1
+56      if not name:                                                  # S2
+57          return [&quot;Full name is required.&quot;]                         # S3
+58      if len(name) &lt; NAME_MIN or len(name) &gt; NAME_MAX:              # S4
+59          return [f&quot;Full name must be between {NAME_MIN} and {NAME_MAX} characters.&quot;]   # S5
+60      if not NAME_RE.match(name):                                   # S6
+61          return [&quot;Full name may contain only letters, spaces, dots, hyphens and apostrophes.&quot;]  # S7
+62      return []                                                     # S8
+</code></pre>
+<p>Total executable statements = <strong>8</strong> (S1–S8).</p>
+<table>
+<thead>
+<tr>
+<th>Test ID</th>
+<th>Input</th>
+<th>Execution path (statements)</th>
+<th>Expected output</th>
+<th>Actual</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>WB-S1</td>
+<td><code>""</code></td>
+<td>S1 → S2 → S3</td>
+<td><code>["Full name is required."]</code></td>
+<td>Same</td>
+<td>Pass</td>
+</tr>
+<tr>
+<td>WB-S2</td>
+<td><code>"Al"</code></td>
+<td>S1 → S2 → S4 → S5</td>
+<td><code>["Full name must be between 3 and 100 characters."]</code></td>
+<td>Same</td>
+<td>Pass</td>
+</tr>
+<tr>
+<td>WB-S3</td>
+<td><code>"R2D2 Robot"</code></td>
+<td>S1 → S2 → S4 → S6 → S7</td>
+<td><code>["Full name may contain only letters…"]</code></td>
+<td>Same</td>
+<td>Pass</td>
+</tr>
+<tr>
+<td>WB-S4</td>
+<td><code>"Priya Verma"</code></td>
+<td>S1 → S2 → S4 → S6 → S8</td>
+<td><code>[]</code> (valid)</td>
+<td>Same</td>
+<td>Pass</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Coverage calculation:</strong></p>
+<table>
+<thead>
+<tr>
+<th>After test</th>
+<th>Statements covered (cumulative)</th>
+<th>Coverage</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>WB-S1</td>
+<td>S1, S2, S3</td>
+<td>3/8 = 37.5%</td>
+</tr>
+<tr>
+<td>+ WB-S2</td>
+<td>+ S4, S5</td>
+<td>5/8 = 62.5%</td>
+</tr>
+<tr>
+<td>+ WB-S3</td>
+<td>+ S6, S7</td>
+<td>7/8 = 87.5%</td>
+</tr>
+<tr>
+<td>+ WB-S4</td>
+<td>+ S8</td>
+<td><strong>8/8 = 100%</strong></td>
+</tr>
+</tbody>
+</table>
+<p>Because S3, S5, S7 and S8 are four mutually exclusive <code>return</code> statements, <strong>at least 4 test cases</strong> are needed for 100% statement coverage.</p>
+<h2>3. Branch (Decision) Coverage</h2>
+<p><strong>Meaning.</strong> Branch coverage requires every decision to evaluate to both <strong>True</strong> and <strong>False</strong> at least once, so every edge of the control-flow graph is traversed.</p>
+<blockquote>
+<p>Branch coverage = (branch outcomes exercised ÷ total branch outcomes) × 100%</p>
+</blockquote>
+<p><strong>Code under test:</strong> <code>cancel_reservation()</code>, <code>backend/app/services/reservation_service.py</code> lines 122–132.</p>
+<pre><code class="language-python">122 def cancel_reservation(reservation_id, student_id, today=None):
+124     today = today or date.today()
+125     reservation = db.session.get(Reservation, reservation_id)
+126     if reservation is None or reservation.student_id != student_id:      # D1
+127         raise NotFoundError(&quot;Reservation not found.&quot;)
+128     if not reservation.is_active:                                         # D2
+129         raise InvalidStateError(f&quot;A {reservation.status.lower()} reservation cannot be cancelled.&quot;)
+130     if reservation.course.start_date &lt;= today:                           # D3
+131         raise InvalidStateError(&quot;Reservations can only be cancelled before the course start date.&quot;)
+132     return _close_reservation(reservation, ReservationStatus.CANCELLED)
+</code></pre>
+<p>Decisions: D1, D2, D3, which give <strong>6 branch outcomes</strong> (D1-T, D1-F, D2-T, D2-F, D3-T, D3-F).</p>
+<table>
+<thead>
+<tr>
+<th>Test ID</th>
+<th>Input / setup</th>
+<th>D1</th>
+<th>D2</th>
+<th>D3</th>
+<th>Execution path</th>
+<th>Expected</th>
+<th>Actual</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>WB-B1</td>
+<td>reservation_id = 424242 (does not exist)</td>
+<td><strong>T</strong></td>
+<td>–</td>
+<td>–</td>
+<td>125 → 126 → 127</td>
+<td><code>NotFoundError</code></td>
+<td>Raised</td>
+<td>Pass</td>
+</tr>
+<tr>
+<td>WB-B2</td>
+<td>Reservation already Cancelled</td>
+<td>F</td>
+<td><strong>T</strong></td>
+<td>–</td>
+<td>126 → 128 → 129</td>
+<td><code>InvalidStateError</code></td>
+<td>Raised</td>
+<td>Pass</td>
+</tr>
+<tr>
+<td>WB-B3</td>
+<td>Active reservation, course starts <strong>today</strong></td>
+<td>F</td>
+<td>F</td>
+<td><strong>T</strong></td>
+<td>126 → 128 → 130 → 131</td>
+<td><code>InvalidStateError</code> "before the course start date"</td>
+<td>Raised</td>
+<td>Pass</td>
+</tr>
+<tr>
+<td>WB-B4</td>
+<td>Active reservation, course starts tomorrow</td>
+<td>F</td>
+<td>F</td>
+<td><strong>F</strong></td>
+<td>126 → 128 → 130 → 132</td>
+<td>Status = Cancelled</td>
+<td>Cancelled</td>
+<td>Pass</td>
+</tr>
+</tbody>
+</table>
+<p>Branch outcomes covered: D1 {T: B1, F: B2–B4}, D2 {T: B2, F: B3–B4}, D3 {T: B3, F: B4} → <strong>6/6 = 100% branch coverage</strong> (which also implies 100% statement coverage of the function).</p>
+<h2>4. Condition Coverage</h2>
+<p><strong>Meaning.</strong> Condition coverage requires every <strong>atomic Boolean condition</strong> inside a compound decision to take both True and False at least once. A stronger form, <strong>MC/DC</strong> (Modified Condition/Decision Coverage), additionally shows that each condition independently affects the outcome.</p>
+<p><strong>Code under test:</strong> <code>Course.is_reservable</code>, <code>backend/app/models.py</code> lines 184–190.</p>
+<pre><code class="language-python">184 @property
+185 def is_reservable(self) -&gt; bool:
+186     return (
+187         self.status == CourseStatus.AVAILABLE      # condition A
+188         and self.available_seats &gt; 0               # condition B
+189         and not self.has_ended                     # condition C
+190     )
+</code></pre>
+<p>Decision = <strong>A ∧ B ∧ C</strong> (Python short-circuits: B is evaluated only if A is True, and C only if A and B are True).</p>
+<table>
+<thead>
+<tr>
+<th>Test ID</th>
+<th>status</th>
+<th>available_seats</th>
+<th>end_date</th>
+<th>A</th>
+<th>B</th>
+<th>C</th>
+<th>Decision</th>
+<th>Expected</th>
+<th>Actual</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>WB-C1</td>
+<td>Available</td>
+<td>5</td>
+<td>today + 30</td>
+<td>T</td>
+<td>T</td>
+<td>T</td>
+<td><strong>T</strong></td>
+<td>True</td>
+<td>True</td>
+<td>Pass</td>
+</tr>
+<tr>
+<td>WB-C2</td>
+<td>Upcoming</td>
+<td>5</td>
+<td>today + 30</td>
+<td><strong>F</strong></td>
+<td>(not eval.)</td>
+<td>(not eval.)</td>
+<td>F</td>
+<td>False</td>
+<td>False</td>
+<td>Pass</td>
+</tr>
+<tr>
+<td>WB-C3</td>
+<td>Available</td>
+<td>0</td>
+<td>today + 30</td>
+<td>T</td>
+<td><strong>F</strong></td>
+<td>(not eval.)</td>
+<td>F</td>
+<td>False</td>
+<td>False</td>
+<td>Pass</td>
+</tr>
+<tr>
+<td>WB-C4</td>
+<td>Available</td>
+<td>5</td>
+<td>today − 1</td>
+<td>T</td>
+<td>T</td>
+<td><strong>F</strong></td>
+<td>F</td>
+<td>False</td>
+<td>False</td>
+<td>Pass</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Coverage:</strong> A takes T (C1, C3, C4) and F (C2); B takes T (C1, C4) and F (C3); C takes T (C1) and F (C4) → <strong>6/6 condition outcomes = 100% condition coverage</strong>. The decision itself is True (C1) and False (C2–C4), so decision coverage is also 100%.</p>
+<p><strong>MC/DC:</strong> each pair differs in exactly one condition and flips the outcome: (C1, C2) for A, (C1, C3) for B, (C1, C4) for C. <strong>MC/DC is achieved with n + 1 = 4 tests.</strong></p>
+<p>Compound conditions also appear in D1 of <code>cancel_reservation</code> (<code>reservation is None or student_id ≠ owner</code>). Its second condition is exercised by unit test UT-32 (another student's reservation → <code>NotFoundError</code>).</p>
+<h2>5. Path Coverage (Basis Path Testing)</h2>
+<p><strong>Meaning.</strong> Path coverage executes every independent path through the unit. With <strong>McCabe's cyclomatic complexity</strong> V(G), the number of linearly independent paths is calculated, and one test is designed for each.</p>
+<p><strong>Code under test:</strong> <code>reserve_course()</code>, <code>reservation_service.py</code> lines 47–95 (shown in Exercise 2 §11.2). Decision points:</p>
+<table>
+<thead>
+<tr>
+<th>Node</th>
+<th>Line</th>
+<th>Decision</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2</td>
+<td>56</td>
+<td><code>course is None</code></td>
+</tr>
+<tr>
+<td>3</td>
+<td>58</td>
+<td><code>course.status == UPCOMING</code></td>
+</tr>
+<tr>
+<td>4</td>
+<td>60</td>
+<td><code>course.end_date &lt; today</code></td>
+</tr>
+<tr>
+<td>5</td>
+<td>62</td>
+<td><code>has_active_reservation(...)</code></td>
+</tr>
+<tr>
+<td>7</td>
+<td>72</td>
+<td><code>result.rowcount == 0</code></td>
+</tr>
+<tr>
+<td>9</td>
+<td>85–87</td>
+<td><code>flush()</code> raises <code>IntegrityError</code></td>
+</tr>
+</tbody>
+</table>
+<p><img alt="Figure 13: Control Flow Graph of reserve_course" src="../../diagrams/svg/13_cfg_reserve_course.svg" /></p>
+<p><em>Figure 13: Control flow graph of <code>reserve_course()</code>. Blue nodes are statements/decisions on the main path, red nodes are exception exits, and E is the exit node.</em></p>
+<p><strong>Cyclomatic complexity:</strong></p>
+<ul>
+<li>V(G) = P + 1 = 6 decision nodes + 1 = <strong>7</strong></li>
+<li>V(G) = E − N + 2 = 22 edges − 17 nodes + 2 = <strong>7</strong></li>
+<li>V(G) = number of regions = <strong>7</strong></li>
+</ul>
+<p><strong>Independent paths and test cases:</strong></p>
+<table>
+<thead>
+<tr>
+<th>Test ID</th>
+<th>Path</th>
+<th>Input / setup</th>
+<th>Expected</th>
+<th>Actual</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>WB-P1</td>
+<td>1 → 2(T) → 2′ → E</td>
+<td>course_id 777 (missing)</td>
+<td><code>NotFoundError</code></td>
+<td>Raised</td>
+<td>Pass</td>
+</tr>
+<tr>
+<td>WB-P2</td>
+<td>1 → 2(F) → 3(T) → 3′ → E</td>
+<td>Upcoming course</td>
+<td><code>CourseNotReservableError</code> "not opened"</td>
+<td>Raised</td>
+<td>Pass</td>
+</tr>
+<tr>
+<td>WB-P3</td>
+<td>1 → 2(F) → 3(F) → 4(T) → 4′ → E</td>
+<td>Course ended 32 days ago</td>
+<td><code>CourseNotReservableError</code> "already ended"</td>
+<td>Raised</td>
+<td>Pass</td>
+</tr>
+<tr>
+<td>WB-P4</td>
+<td>… 4(F) → 5(T) → 5′ → E</td>
+<td>Student already holds an active reservation</td>
+<td><code>DuplicateReservationError</code></td>
+<td>Raised</td>
+<td>Pass</td>
+</tr>
+<tr>
+<td>WB-P5</td>
+<td>… 5(F) → 6 → 7(T) → 7′ → E</td>
+<td>0 available seats</td>
+<td><code>CourseFullError</code></td>
+<td>Raised</td>
+<td>Pass</td>
+</tr>
+<tr>
+<td>WB-P6</td>
+<td>… 7(F) → 8 → 9(T) → 9′ → E</td>
+<td>Duplicate check bypassed (monkeypatched to simulate a race); UNIQUE <code>active_key</code> violated</td>
+<td><code>DuplicateReservationError</code>; seat decrement rolled back (still 4)</td>
+<td>Raised; seats = 4</td>
+<td>Pass</td>
+</tr>
+<tr>
+<td>WB-P7</td>
+<td>… 7(F) → 8 → 9(F) → 10 → E</td>
+<td>Open course with 5 seats</td>
+<td>Reservation Pending</td>
+<td>Pending</td>
+<td>Pass</td>
+</tr>
+</tbody>
+</table>
+<p>All <strong>7/7 basis paths</strong> are executed, so path coverage of the independent paths is 100%. Path WB-P6 is especially important: it proves that the <strong>database constraint</strong> still protects data integrity if the application-level check is ever bypassed by concurrency.</p>
+<h2>6. Loop Testing</h2>
+<p><strong>Meaning.</strong> Loop testing checks the validity of loop constructs. For a <strong>simple loop</strong> with a maximum of <em>n</em> iterations, the classic test set is: skip the loop (0), 1 pass, 2 passes, <em>m</em> passes (m &lt; n), n − 1, n, and n + 1 passes.</p>
+<h3>6.1 Simple loop: character scan in <code>validate_password()</code> (validators.py lines 25–42)</h3>
+<pre><code class="language-python">34  if not any(c.isupper() for c in password):   # loop over every character
+36  if not any(c.islower() for c in password):
+38  if not any(c.isdigit() for c in password):
+40  if not any(c in SPECIAL_CHARS for c in password):
+</code></pre>
+<p>The number of loop iterations equals the password length. The specification bound is n = 64 (<code>PASSWORD_MAX</code>). Inputs repeat the pattern <code>Aa1@</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Test ID</th>
+<th>Loop iterations</th>
+<th>Input (length)</th>
+<th>Expected (length error?)</th>
+<th>Actual</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>WB-L1</td>
+<td>0 (skip loop)</td>
+<td><code>""</code> (0)</td>
+<td>Yes: "at least 8"</td>
+<td>Yes</td>
+<td>Pass</td>
+</tr>
+<tr>
+<td>WB-L2</td>
+<td>1</td>
+<td><code>A</code> (1)</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>Pass</td>
+</tr>
+<tr>
+<td>WB-L3</td>
+<td>2</td>
+<td><code>Aa</code> (2)</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>Pass</td>
+</tr>
+<tr>
+<td>WB-L4</td>
+<td>m = 12 (typical)</td>
+<td><code>Aa1@Aa1@Aa1@</code> (12)</td>
+<td>No</td>
+<td>No</td>
+<td>Pass</td>
+</tr>
+<tr>
+<td>WB-L5</td>
+<td>n − 1 = 63</td>
+<td>63 chars</td>
+<td>No</td>
+<td>No</td>
+<td>Pass</td>
+</tr>
+<tr>
+<td>WB-L6</td>
+<td>n = 64</td>
+<td>64 chars</td>
+<td>No</td>
+<td>No</td>
+<td>Pass</td>
+</tr>
+<tr>
+<td>WB-L7</td>
+<td>n + 1 = 65</td>
+<td>65 chars</td>
+<td>Yes: "must not exceed 64"</td>
+<td>Yes</td>
+<td>Pass</td>
+</tr>
+</tbody>
+</table>
+<h3>6.2 Simple loop over data: <code>category_report()</code> (report_service.py line 38)</h3>
+<pre><code class="language-python">for category in Category.query.order_by(Category.name).all():   # loop over categories
+    courses = category.courses
+    max_seats = sum(c.max_seats for c in courses)                # nested loop over courses
+    booked = sum(c.booked_seats for c in courses)
+    rows.append({... &quot;utilisation&quot;: round(booked * 100 / max_seats) if max_seats else 0})
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>Test ID</th>
+<th>Iterations</th>
+<th>Setup</th>
+<th>Expected</th>
+<th>Actual</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>WB-L8</td>
+<td>0</td>
+<td>No categories</td>
+<td><code>[]</code></td>
+<td><code>[]</code></td>
+<td>Pass</td>
+</tr>
+<tr>
+<td>WB-L9</td>
+<td>1</td>
+<td>1 category with one course 10 seats / 4 free</td>
+<td><code>[{Programming, 1 course, 10, booked 6, 60%}]</code></td>
+<td>Same</td>
+<td>Pass</td>
+</tr>
+<tr>
+<td>WB-L10</td>
+<td>many (3; inner loop 0 and 1)</td>
+<td>3 categories; Programming 10/5 free, Design 20/20 free, Data Science empty</td>
+<td>Programming 50%; Data Science 0 courses (inner loop skipped, no division by zero); Design booked 0</td>
+<td>Same</td>
+<td>Pass</td>
+</tr>
+</tbody>
+</table>
+<h3>6.3 Measured coverage</h3>
+<p>Coverage was measured with <code>pytest-cov</code> (statement + branch) over the full suite:</p>
+<table>
+<thead>
+<tr>
+<th>Module</th>
+<th>Statements</th>
+<th>Branches</th>
+<th>Coverage</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>services/reservation_service.py</code></td>
+<td>89</td>
+<td>32</td>
+<td>93%</td>
+</tr>
+<tr>
+<td><code>services/course_service.py</code></td>
+<td>78</td>
+<td>30</td>
+<td>94%</td>
+</tr>
+<tr>
+<td><code>services/validators.py</code></td>
+<td>128</td>
+<td>58</td>
+<td>96%</td>
+</tr>
+<tr>
+<td><code>services/report_service.py</code></td>
+<td>27</td>
+<td>2</td>
+<td>100%</td>
+</tr>
+<tr>
+<td><strong>Whole back end</strong></td>
+<td>1078</td>
+<td>238</td>
+<td><strong>93%</strong></td>
+</tr>
+</tbody>
+</table>
+<p>The HTML report (<code>tests/reports/coverage_html/index.html</code>) highlights every executed and missed line.</p>
+<hr />
+<h1>PART B: BLACK-BOX TESTING</h1>
+<h2>7. Equivalence Partitioning (EP)</h2>
+<p><strong>Concept.</strong> The input domain is divided into <strong>equivalence classes</strong> whose members the system should treat the same way. One representative value per class is enough, which reduces the number of tests while still covering every behaviour.</p>
+<p><strong>Features tested:</strong> student registration (e-mail and mobile fields) and course capacity (<code>max_seats</code>).</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Valid classes</th>
+<th>Invalid classes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>E-mail</td>
+<td>V1: <code>local@domain.tld</code></td>
+<td>I1: missing <code>@</code>; I2: missing top-level domain; I3: empty</td>
+</tr>
+<tr>
+<td>Mobile (optional)</td>
+<td>V2: 10 digits starting 6–9; V3: blank</td>
+<td>I4: fewer than 10 digits; I5: non-numeric; I6: leading digit 0–5</td>
+</tr>
+<tr>
+<td>max_seats</td>
+<td>V4: integer 1–500</td>
+<td>I7: &lt; 1; I8: &gt; 500; I9: non-numeric</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Test ID</th>
+<th>Class</th>
+<th>Input</th>
+<th>Expected output</th>
+<th>Actual</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>BB-EP1</td>
+<td>V1</td>
+<td><code>student@example.com</code></td>
+<td>Valid</td>
+<td>Valid</td>
+<td>Pass</td>
+</tr>
+<tr>
+<td>BB-EP2</td>
+<td>I1</td>
+<td><code>student.example.com</code></td>
+<td>"Please enter a valid email address."</td>
+<td>Rejected</td>
+<td>Pass</td>
+</tr>
+<tr>
+<td>BB-EP3</td>
+<td>I2</td>
+<td><code>student@example</code></td>
+<td>Rejected</td>
+<td>Rejected</td>
+<td>Pass</td>
+</tr>
+<tr>
+<td>BB-EP4</td>
+<td>I3</td>
+<td><code>""</code></td>
+<td>"Email address is required."</td>
+<td>Rejected</td>
+<td>Pass</td>
+</tr>
+<tr>
+<td>BB-EP5</td>
+<td>V2</td>
+<td><code>9876543210</code></td>
+<td>Valid</td>
+<td>Valid</td>
+<td>Pass</td>
+</tr>
+<tr>
+<td>BB-EP6</td>
+<td>V3</td>
+<td><code>""</code></td>
+<td>Valid (optional)</td>
+<td>Valid</td>
+<td>Pass</td>
+</tr>
+<tr>
+<td>BB-EP7</td>
+<td>I4</td>
+<td><code>98765</code></td>
+<td>"must be a valid 10-digit mobile number"</td>
+<td>Rejected</td>
+<td>Pass</td>
+</tr>
+<tr>
+<td>BB-EP8</td>
+<td>I5</td>
+<td><code>98765abcde</code></td>
+<td>Rejected</td>
+<td>Rejected</td>
+<td>Pass</td>
+</tr>
+<tr>
+<td>BB-EP9</td>
+<td>I6</td>
+<td><code>1234567890</code></td>
+<td>Rejected</td>
+<td>Rejected</td>
+<td>Pass</td>
+</tr>
+<tr>
+<td>BB-EP10</td>
+<td>V4</td>
+<td><code>40</code></td>
+<td>Valid</td>
+<td>Valid</td>
+<td>Pass</td>
+</tr>
+<tr>
+<td>BB-EP11</td>
+<td>I7</td>
+<td><code>-5</code></td>
+<td>"Maximum seats must be between 1 and 500"</td>
+<td>Rejected</td>
+<td>Pass</td>
+</tr>
+<tr>
+<td>BB-EP12</td>
+<td>I8</td>
+<td><code>900</code></td>
+<td>Rejected</td>
+<td>Rejected</td>
+<td>Pass</td>
+</tr>
+<tr>
+<td>BB-EP13</td>
+<td>I9</td>
+<td><code>abc</code></td>
+<td>Rejected</td>
+<td>Rejected</td>
+<td>Pass</td>
+</tr>
+</tbody>
+</table>
+<h2>8. Boundary Value Analysis (BVA)</h2>
+<p><strong>Concept.</strong> Defects cluster at the <strong>edges</strong> of input ranges. For a range [min, max], test min − 1, min, min + 1, max − 1, max and max + 1.</p>
+<p><strong>Features tested:</strong> password length (registration/login), full-name length, seat capacity, available seats at reservation time, and the cancellation deadline.</p>
+<table>
+<thead>
+<tr>
+<th>Test ID</th>
+<th>Feature (range)</th>
+<th>Input</th>
+<th>Expected</th>
+<th>Actual</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>BB-BV1</td>
+<td>Password length [8, 64]</td>
+<td>7 chars</td>
+<td>Invalid</td>
+<td>Invalid</td>
+<td>Pass</td>
+</tr>
+<tr>
+<td>BB-BV2</td>
+<td></td>
+<td>8</td>
+<td>Valid</td>
+<td>Valid</td>
+<td>Pass</td>
+</tr>
+<tr>
+<td>BB-BV3</td>
+<td></td>
+<td>9</td>
+<td>Valid</td>
+<td>Valid</td>
+<td>Pass</td>
+</tr>
+<tr>
+<td>BB-BV4</td>
+<td></td>
+<td>63</td>
+<td>Valid</td>
+<td>Valid</td>
+<td>Pass</td>
+</tr>
+<tr>
+<td>BB-BV5</td>
+<td></td>
+<td>64</td>
+<td>Valid</td>
+<td>Valid</td>
+<td>Pass</td>
+</tr>
+<tr>
+<td>BB-BV6</td>
+<td></td>
+<td>65</td>
+<td>Invalid</td>
+<td>Invalid</td>
+<td>Pass</td>
+</tr>
+<tr>
+<td>BB-BV7</td>
+<td>Full name length [3, 100]</td>
+<td>2</td>
+<td>Invalid</td>
+<td>Invalid</td>
+<td>Pass</td>
+</tr>
+<tr>
+<td>BB-BV8</td>
+<td></td>
+<td>3</td>
+<td>Valid</td>
+<td>Valid</td>
+<td>Pass</td>
+</tr>
+<tr>
+<td>BB-BV9</td>
+<td></td>
+<td>4</td>
+<td>Valid</td>
+<td>Valid</td>
+<td>Pass</td>
+</tr>
+<tr>
+<td>BB-BV10</td>
+<td></td>
+<td>99</td>
+<td>Valid</td>
+<td>Valid</td>
+<td>Pass</td>
+</tr>
+<tr>
+<td>BB-BV11</td>
+<td></td>
+<td>100</td>
+<td>Valid</td>
+<td>Valid</td>
+<td>Pass</td>
+</tr>
+<tr>
+<td>BB-BV12</td>
+<td></td>
+<td>101</td>
+<td>Invalid</td>
+<td>Invalid</td>
+<td>Pass</td>
+</tr>
+<tr>
+<td>BB-BV13</td>
+<td>Seat capacity [1, 500]</td>
+<td>0</td>
+<td>Invalid</td>
+<td>Invalid</td>
+<td>Pass</td>
+</tr>
+<tr>
+<td>BB-BV14</td>
+<td></td>
+<td>1</td>
+<td>Valid</td>
+<td>Valid</td>
+<td>Pass</td>
+</tr>
+<tr>
+<td>BB-BV15</td>
+<td></td>
+<td>2</td>
+<td>Valid</td>
+<td>Valid</td>
+<td>Pass</td>
+</tr>
+<tr>
+<td>BB-BV16</td>
+<td></td>
+<td>499</td>
+<td>Valid</td>
+<td>Valid</td>
+<td>Pass</td>
+</tr>
+<tr>
+<td>BB-BV17</td>
+<td></td>
+<td>500</td>
+<td>Valid</td>
+<td>Valid</td>
+<td>Pass</td>
+</tr>
+<tr>
+<td>BB-BV18</td>
+<td></td>
+<td>501</td>
+<td>Invalid</td>
+<td>Invalid</td>
+<td>Pass</td>
+</tr>
+<tr>
+<td>BB-BV19</td>
+<td>Available seats at reservation (≥ 1 required)</td>
+<td>0</td>
+<td>Rejected (full); seats stay 0</td>
+<td>Rejected; 0</td>
+<td>Pass</td>
+</tr>
+<tr>
+<td>BB-BV20</td>
+<td></td>
+<td>1 (last seat)</td>
+<td>Reserved; seats → 0</td>
+<td>Reserved; 0</td>
+<td>Pass</td>
+</tr>
+<tr>
+<td>BB-BV21</td>
+<td></td>
+<td>2</td>
+<td>Reserved; seats → 1</td>
+<td>Reserved; 1</td>
+<td>Pass</td>
+</tr>
+<tr>
+<td>BB-BV22</td>
+<td>Cancellation deadline (today &lt; start_date)</td>
+<td>start = yesterday</td>
+<td>Cancel rejected</td>
+<td>Rejected</td>
+<td>Pass</td>
+</tr>
+<tr>
+<td>BB-BV23</td>
+<td></td>
+<td>start = today</td>
+<td>Cancel rejected</td>
+<td>Rejected</td>
+<td>Pass</td>
+</tr>
+<tr>
+<td>BB-BV24</td>
+<td></td>
+<td>start = tomorrow</td>
+<td>Cancel allowed</td>
+<td>Cancelled</td>
+<td>Pass</td>
+</tr>
+</tbody>
+</table>
+<h2>9. Decision Table Testing</h2>
+<p><strong>Concept.</strong> Complex business rules that combine several conditions are written as a <strong>decision table</strong>: conditions × rules → actions. Each column (rule) becomes one test case.</p>
+<p><strong>Feature tested:</strong> <em>Reserve course</em> (POST <code>/courses/&lt;id&gt;/reserve</code>, tested through HTTP).</p>
+<table>
+<thead>
+<tr>
+<th>Conditions / Actions</th>
+<th>R1</th>
+<th>R2</th>
+<th>R3</th>
+<th>R4</th>
+<th>R5</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>C1: Student logged in?</td>
+<td>Y</td>
+<td>N</td>
+<td>Y</td>
+<td>Y</td>
+<td>Y</td>
+</tr>
+<tr>
+<td>C2: Course open (not Upcoming)?</td>
+<td>Y</td>
+<td>–</td>
+<td>N</td>
+<td>Y</td>
+<td>Y</td>
+</tr>
+<tr>
+<td>C3: No active reservation for this course?</td>
+<td>Y</td>
+<td>–</td>
+<td>–</td>
+<td>N</td>
+<td>Y</td>
+</tr>
+<tr>
+<td>C4: Seat available?</td>
+<td>Y</td>
+<td>–</td>
+<td>–</td>
+<td>–</td>
+<td>N</td>
+</tr>
+<tr>
+<td><strong>A1:</strong> Create reservation, seat −1, show confirmation</td>
+<td><strong>X</strong></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><strong>A2:</strong> Redirect to login</td>
+<td></td>
+<td><strong>X</strong></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><strong>A3:</strong> Error "have not opened yet"</td>
+<td></td>
+<td></td>
+<td><strong>X</strong></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><strong>A4:</strong> Error "already have an active reservation"</td>
+<td></td>
+<td></td>
+<td></td>
+<td><strong>X</strong></td>
+<td></td>
+</tr>
+<tr>
+<td><strong>A5:</strong> Error "this course is full"</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td><strong>X</strong></td>
+</tr>
+</tbody>
+</table>
+<p>("–" = don't care: the rule is decided before this condition is evaluated.)</p>
+<table>
+<thead>
+<tr>
+<th>Test ID</th>
+<th>Rule</th>
+<th>Setup</th>
+<th>Expected</th>
+<th>Actual</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>BB-DT1</td>
+<td>R1</td>
+<td>Logged in, Available, no reservation, 5 seats</td>
+<td>"Seat reserved!" confirmation</td>
+<td>Shown</td>
+<td>Pass</td>
+</tr>
+<tr>
+<td>BB-DT2</td>
+<td>R2</td>
+<td>Not logged in</td>
+<td>HTTP 302 → <code>/login</code></td>
+<td>302 → /login</td>
+<td>Pass</td>
+</tr>
+<tr>
+<td>BB-DT3</td>
+<td>R3</td>
+<td>Logged in, course Upcoming</td>
+<td>"have not opened yet"</td>
+<td>Shown</td>
+<td>Pass</td>
+</tr>
+<tr>
+<td>BB-DT4</td>
+<td>R4</td>
+<td>Logged in, already reserved</td>
+<td>"already have an active reservation"</td>
+<td>Shown</td>
+<td>Pass</td>
+</tr>
+<tr>
+<td>BB-DT5</td>
+<td>R5</td>
+<td>Logged in, 0 seats</td>
+<td>"this course is full"</td>
+<td>Shown</td>
+<td>Pass</td>
+</tr>
+</tbody>
+</table>
+<h2>10. State Transition Testing</h2>
+<p><strong>Concept.</strong> When behaviour depends on the current <strong>state</strong> and an <strong>event</strong>, tests are derived from the state diagram. They cover every valid transition and the important <strong>invalid</strong> ones (an event in a state that does not allow it).</p>
+<p><strong>Feature tested:</strong> reservation life-cycle (Figure 11) and course status (Figure 12).</p>
+<p><img alt="Figure 11: Reservation state machine" src="../../diagrams/svg/11_state_reservation.svg" /></p>
+<p><strong>State transition table (reservation):</strong></p>
+<table>
+<thead>
+<tr>
+<th>Current state ↓ / Event →</th>
+<th>approve (admin)</th>
+<th>cancel (student, before start)</th>
+<th>reject (admin)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><em>(none)</em> — reserve</td>
+<td>→ <strong>Pending</strong></td>
+<td>–</td>
+<td>–</td>
+</tr>
+<tr>
+<td><strong>Pending</strong></td>
+<td>→ Confirmed</td>
+<td>→ Cancelled (seat +1)</td>
+<td>→ Rejected (seat +1)</td>
+</tr>
+<tr>
+<td><strong>Confirmed</strong></td>
+<td>✗ invalid</td>
+<td>→ Cancelled (seat +1)</td>
+<td>→ Rejected (seat +1)</td>
+</tr>
+<tr>
+<td><strong>Cancelled</strong> (final)</td>
+<td>✗ invalid</td>
+<td>✗ invalid</td>
+<td>✗ invalid</td>
+</tr>
+<tr>
+<td><strong>Rejected</strong> (final)</td>
+<td>✗ invalid</td>
+<td>✗ invalid</td>
+<td>✗ invalid</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Test ID</th>
+<th>Start state</th>
+<th>Event</th>
+<th>Expected next state / result</th>
+<th>Actual</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>BB-ST1</td>
+<td>(none)</td>
+<td>reserve_course</td>
+<td>Pending</td>
+<td>Pending</td>
+<td>Pass</td>
+</tr>
+<tr>
+<td>BB-ST2</td>
+<td>Pending</td>
+<td>approve</td>
+<td>Confirmed</td>
+<td>Confirmed</td>
+<td>Pass</td>
+</tr>
+<tr>
+<td>BB-ST3</td>
+<td>Pending</td>
+<td>cancel</td>
+<td>Cancelled</td>
+<td>Cancelled</td>
+<td>Pass</td>
+</tr>
+<tr>
+<td>BB-ST4</td>
+<td>Confirmed</td>
+<td>cancel</td>
+<td>Cancelled</td>
+<td>Cancelled</td>
+<td>Pass</td>
+</tr>
+<tr>
+<td>BB-ST5</td>
+<td>Pending</td>
+<td>reject</td>
+<td>Rejected</td>
+<td>Rejected</td>
+<td>Pass</td>
+</tr>
+<tr>
+<td>BB-ST6</td>
+<td>Confirmed</td>
+<td>reject</td>
+<td>Rejected</td>
+<td>Rejected</td>
+<td>Pass</td>
+</tr>
+<tr>
+<td>BB-ST7</td>
+<td>Confirmed</td>
+<td>approve</td>
+<td><code>InvalidStateError</code> (stays Confirmed)</td>
+<td>Raised</td>
+<td>Pass</td>
+</tr>
+<tr>
+<td>BB-ST8</td>
+<td>Cancelled</td>
+<td>approve / reject / cancel</td>
+<td><code>InvalidStateError</code> for all three</td>
+<td>Raised ×3</td>
+<td>Pass</td>
+</tr>
+<tr>
+<td>BB-ST9</td>
+<td>Rejected</td>
+<td>cancel</td>
+<td><code>InvalidStateError</code></td>
+<td>Raised</td>
+<td>Pass</td>
+</tr>
+<tr>
+<td>BB-ST10</td>
+<td>Course: Available (1 seat)</td>
+<td>reserve → cancel → reserve</td>
+<td>Full → Available → Full</td>
+<td>As expected</td>
+<td>Pass</td>
+</tr>
+</tbody>
+</table>
+<p>Coverage: all 7 valid transitions and 5 invalid (state, event) pairs are exercised.</p>
+<h2>11. Error Guessing</h2>
+<p><strong>Concept.</strong> Experienced testers <strong>guess</strong> inputs that commonly cause failures (empty values, special characters, injection strings, unauthorised access, wrong HTTP methods, invalid IDs) and test them explicitly.</p>
+<table>
+<thead>
+<tr>
+<th>Test ID</th>
+<th>Feature</th>
+<th>Guessed error</th>
+<th>Input / action</th>
+<th>Expected</th>
+<th>Actual</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>BB-EG1</td>
+<td>Course search</td>
+<td>SQL injection</td>
+<td><code>q = ' OR '1'='1' --</code></td>
+<td>Treated as plain text: 0 results, no error, table intact</td>
+<td>0 results; table intact</td>
+<td>Pass</td>
+</tr>
+<tr>
+<td>BB-EG2</td>
+<td>Registration</td>
+<td>Script tag in name</td>
+<td><code>&lt;script&gt;alert(1)&lt;/script&gt;</code></td>
+<td>Name rejected</td>
+<td>Rejected</td>
+<td>Pass</td>
+</tr>
+<tr>
+<td>BB-EG3</td>
+<td>Course search</td>
+<td>Reflected XSS</td>
+<td><code>q = &lt;script&gt;alert(1)&lt;/script&gt;</code></td>
+<td>Output HTML-escaped (<code>&amp;lt;script&amp;gt;</code>)</td>
+<td>Escaped</td>
+<td>Pass</td>
+</tr>
+<tr>
+<td>BB-EG4</td>
+<td>Registration</td>
+<td>Whitespace-only fields</td>
+<td>name/e-mail/password = spaces</td>
+<td>HTTP 422, no account</td>
+<td>422</td>
+<td>Pass</td>
+</tr>
+<tr>
+<td>BB-EG5</td>
+<td>Reservation</td>
+<td>Non-existent course ID</td>
+<td>POST <code>/courses/999999/reserve</code></td>
+<td>"Course not found"</td>
+<td>Shown</td>
+<td>Pass</td>
+</tr>
+<tr>
+<td>BB-EG6</td>
+<td>Course form</td>
+<td>Negative fee</td>
+<td>fee = −100</td>
+<td>Fee error</td>
+<td>Rejected</td>
+<td>Pass</td>
+</tr>
+<tr>
+<td>BB-EG7</td>
+<td>Confirmation page</td>
+<td>Viewing another student's booking (IDOR)</td>
+<td>Student B opens A's confirmation URL</td>
+<td>HTTP 404</td>
+<td>404</td>
+<td>Pass</td>
+</tr>
+<tr>
+<td>BB-EG8</td>
+<td>Login</td>
+<td>Open redirect</td>
+<td><code>/login?next=https://evil.example.com</code></td>
+<td>Redirect to <code>/dashboard</code> only</td>
+<td>/dashboard</td>
+<td>Pass</td>
+</tr>
+<tr>
+<td>BB-EG9</td>
+<td>Reservation</td>
+<td>Reserve with GET (e.g. via link/prefetch)</td>
+<td>GET <code>/courses/&lt;id&gt;/reserve</code></td>
+<td>HTTP 405; no reservation</td>
+<td>405; 0 rows</td>
+<td>Pass</td>
+</tr>
+<tr>
+<td>BB-EG10</td>
+<td>Course form</td>
+<td>End date before start date</td>
+<td>end = start − 1</td>
+<td>"End date…" error</td>
+<td>Rejected</td>
+<td>Pass</td>
+</tr>
+</tbody>
+</table>
+<h2>12. White-Box vs Black-Box: Comparison</h2>
+<table>
+<thead>
+<tr>
+<th>Aspect</th>
+<th>White-box testing</th>
+<th>Black-box testing</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Basis</td>
+<td>Code structure</td>
+<td>Requirements / specification</td>
+</tr>
+<tr>
+<td>Knowledge of code</td>
+<td>Required</td>
+<td>Not required</td>
+</tr>
+<tr>
+<td>Performed by</td>
+<td>Developers</td>
+<td>Testers, users</td>
+</tr>
+<tr>
+<td>Techniques used here</td>
+<td>Statement, branch, condition (MC/DC), basis path, loop</td>
+<td>EP, BVA, decision table, state transition, error guessing</td>
+</tr>
+<tr>
+<td>Finds</td>
+<td>Unreachable code, missing branches, wrong logic, unhandled paths</td>
+<td>Missing or incorrect functions, interface errors, rule violations, usability and security issues</td>
+</tr>
+<tr>
+<td>Limitation</td>
+<td>Cannot detect missing requirements</td>
+<td>Cannot guarantee all code paths are executed</td>
+</tr>
+<tr>
+<td>In EduReserve</td>
+<td>29 tests; 93% overall back-end coverage</td>
+<td>62 tests covering registration, login, reservation, seats and cancellation</td>
+</tr>
+</tbody>
+</table>
+<p>Using both approaches together (grey-box) gives confidence that the system does what the SRS requires <em>and</em> that every important line and path of the critical code has been executed.</p>
+<h2>13. Execution Summary</h2>
+<p>Actual console output (saved in <code>tests/reports/ex7_whitebox_blackbox_run.txt</code>):</p>
+<pre><code class="language-text">&gt; python -m pytest tests/whitebox tests/blackbox -q --cov=backend/app/services --cov-branch --cov-report=term-missing
+collected 91 items
+
+tests\whitebox\test_whitebox.py .............................            [ 31%]
+tests\blackbox\test_blackbox.py ........................................ [ 75%]
+......................                                                   [100%]
+======================= 91 passed in 123.36s (0:02:03) ========================
+</code></pre>
+<p>In this run (white-box and black-box tests only), the coverage report lists <strong>no missed lines</strong> inside <code>reserve_course</code> (lines 47–95), <code>cancel_reservation</code> (122–132), <code>validate_full_name</code> (54–62) or <code>category_report</code> (38–50). This confirms the 100% statement and branch coverage claimed above for these functions.</p>
+<table>
+<thead>
+<tr>
+<th>Technique</th>
+<th>Tests</th>
+<th>Passed</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Statement coverage</td>
+<td>4</td>
+<td>4</td>
+</tr>
+<tr>
+<td>Branch coverage</td>
+<td>4</td>
+<td>4</td>
+</tr>
+<tr>
+<td>Condition coverage</td>
+<td>4</td>
+<td>4</td>
+</tr>
+<tr>
+<td>Path coverage</td>
+<td>7</td>
+<td>7</td>
+</tr>
+<tr>
+<td>Loop testing</td>
+<td>10</td>
+<td>10</td>
+</tr>
+<tr>
+<td>Equivalence partitioning</td>
+<td>13</td>
+<td>13</td>
+</tr>
+<tr>
+<td>Boundary value analysis</td>
+<td>24</td>
+<td>24</td>
+</tr>
+<tr>
+<td>Decision table</td>
+<td>5</td>
+<td>5</td>
+</tr>
+<tr>
+<td>State transition</td>
+<td>10</td>
+<td>10</td>
+</tr>
+<tr>
+<td>Error guessing</td>
+<td>10</td>
+<td>10</td>
+</tr>
+<tr>
+<td><strong>Total</strong></td>
+<td><strong>91</strong></td>
+<td><strong>91</strong></td>
+</tr>
+</tbody>
+</table>
+<h2>14. Conclusion</h2>
+<p>All ten techniques were applied to real features and real code of the Online Course Reservation System. White-box testing achieved 100% statement, branch, condition (including MC/DC) and basis-path coverage for the selected critical functions, and the loop tests confirmed correct behaviour at 0, 1, typical and boundary iteration counts. Black-box testing verified registration, login, reservation, seat capacity and cancellation against the SRS, including boundaries, rule combinations, state transitions and likely attacks. All 91 test cases passed.</p></body></html>

@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% from "macros.html" import icon, csrf_field %}
+{% block title %}Administrator login{% endblock %}
+{% block footer %}{% endblock %}
+{% block content %}
+<div class="auth">
+  <aside class="auth-aside admin">
+    <h2>{{ app_name }} Administration</h2>
+    <p>Restricted area for authorised staff only.</p>
+    <ul>
+      <li>{{ icon('shield') }} Manage the course catalogue and seat capacity</li>
+      <li>{{ icon('shield') }} Approve, reject and monitor reservations</li>
+      <li>{{ icon('shield') }} View student records and generate reports</li>
+    </ul>
+  </aside>
+  <div class="auth-main">
+    <div class="auth-card">
+      <div class="stat-icon tone-primary mb-2">{{ icon('shield') }}</div>
+      <h1>Administrator login</h1>
+      <p class="sub">Sign in with your administrator username.</p>
+      <form method="post" novalidate data-validate-form>
+        {{ csrf_field() }}
+        <input type="hidden" name="next" value="{{ request.args.get('next', '') }}">
+        <div class="form-group">
+          <label for="username">Username</label>
+          <div class="input-icon">{{ icon('user') }}<input class="input" id="username" name="username" value="{{ username }}" autocomplete="username" data-validate="required" required autofocus></div>
+          <div class="field-error"></div>
+        </div>
+        <div class="form-group">
+          <label for="password">Password</label>
+          <div class="input-icon">{{ icon('lock') }}<input class="input" type="password" id="password" name="password" autocomplete="current-password" data-validate="required" required>
+            <button type="button" class="pw-toggle" aria-label="Show password">{{ icon('eye') }}</button></div>
+          <div class="field-error"></div>
+        </div>
+        <button class="btn btn-primary btn-lg btn-block" type="submit">Sign in to dashboard</button>
+      </form>
+      <div class="demo-box">{% if show_admin_demo %}<strong>Demo administrator:</strong> <code>admin</code> / <code>Admin@123</code><br>{% endif %}Student? <a href="{{ url_for('auth.login') }}">Go to student login</a></div>
+    </div>
+  </div>
+</div>
+{% endblock %}

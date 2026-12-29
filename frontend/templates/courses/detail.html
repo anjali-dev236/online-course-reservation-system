@@ -1,0 +1,103 @@
+{% extends "base.html" %}
+{% from "macros.html" import icon, status_badge, seat_meter, course_card, csrf_field %}
+{% block title %}{{ course.title }}{% endblock %}
+{% block content %}
+<section class="detail-hero" style="background: {{ course.category.name|gradient }}">
+  <div class="container">
+    <div class="split">
+      <div>
+        <div class="crumbs"><a href="{{ url_for('courses.list_courses') }}">Courses</a> / <a href="{{ url_for('courses.list_courses', category=course.category_id) }}">{{ course.category.name }}</a> / {{ course.course_code }}</div>
+        <div class="row mb-1"><span class="badge no-dot" style="background:rgba(255,255,255,.2); color:#fff">{{ course.course_code }}</span>{{ status_badge(course.status) }}</div>
+        <h1>{{ course.title }}</h1>
+        <p class="lead">Instructor-led {{ course.level|lower }} course in {{ course.category.name }}, taught by {{ course.instructor_name }}.</p>
+        <div class="course-meta">
+          <span>{{ icon('user') }} {{ course.instructor_name }}</span>
+          <span>{{ icon('layers') }} {{ course.level }}</span>
+          <span>{{ icon('clock') }} {{ course.duration_weeks }} weeks</span>
+          <span>{{ icon('calendar') }} {{ course.start_date|date }} &ndash; {{ course.end_date|date }}</span>
+        </div>
+      </div>
+      <div></div>
+    </div>
+  </div>
+</section>
+
+<div class="container">
+  <div class="split mt-3">
+    <div class="stack">
+      <div class="card"><div class="card-body">
+        <h2>About this course</h2>
+        <p style="white-space: pre-line">{{ course.description }}</p>
+      </div></div>
+
+      <div class="card"><div class="card-body">
+        <h2>Course details</h2>
+        <ul class="facts">
+          <li><span>{{ icon('tag', 'icon-sm') }} Course ID</span><strong class="mono">{{ course.course_code }}</strong></li>
+          <li><span>{{ icon('book', 'icon-sm') }} Category</span><strong>{{ course.category.name }}</strong></li>
+          <li><span>{{ icon('user', 'icon-sm') }} Instructor</span><strong>{{ course.instructor_name }}</strong></li>
+          <li><span>{{ icon('layers', 'icon-sm') }} Level</span><strong>{{ course.level }}</strong></li>
+          <li><span>{{ icon('clock', 'icon-sm') }} Duration</span><strong>{{ course.duration_weeks }} weeks</strong></li>
+          <li><span>{{ icon('calendar', 'icon-sm') }} Start date</span><strong>{{ course.start_date|date('%A, %d %B %Y') }}</strong></li>
+          <li><span>{{ icon('calendar', 'icon-sm') }} End date</span><strong>{{ course.end_date|date('%A, %d %B %Y') }}</strong></li>
+          <li><span>{{ icon('users', 'icon-sm') }} Seat capacity</span><strong>{{ course.max_seats }} students</strong></li>
+          <li><span>{{ icon('wallet', 'icon-sm') }} Course fee</span><strong>{{ course.fee|currency }}</strong></li>
+        </ul>
+      </div></div>
+
+      <div class="card"><div class="card-body">
+        <h2>Reservation policy</h2>
+        <ul class="facts">
+          <li><span>{{ icon('check', 'icon-sm') }} One active reservation per student per course</span></li>
+          <li><span>{{ icon('check', 'icon-sm') }} Reservations are Pending until approved by the administrator</span></li>
+          <li><span>{{ icon('check', 'icon-sm') }} Free cancellation any time before the course start date</span></li>
+          <li><span>{{ icon('check', 'icon-sm') }} Cancelled seats are released immediately to other students</span></li>
+        </ul>
+      </div></div>
+    </div>
+
+    <aside class="card booking" data-availability-url="{{ url_for('api.availability', course_id=course.course_id) }}">
+      <div class="card-body">
+        <div class="row-between"><span class="price">{{ course.fee|currency }}</span>{{ status_badge(course.status) }}</div>
+        <div class="mt-2">{{ seat_meter(course) }}</div>
+        <div class="row-between mt-1"><span class="live" data-checked>Live availability</span>
+          <button type="button" class="btn btn-ghost btn-sm" data-check-seats>{{ icon('refresh', 'icon-sm') }} Check seats</button></div>
+        <hr>
+        {% if existing %}
+          <div class="notice notice-success mb-2">{{ icon('check-circle') }}<div>You have a <strong>{{ existing.status|lower }}</strong> reservation for this course.<br><span class="mono text-sm">{{ existing.reservation_code }}</span></div></div>
+          <a class="btn btn-secondary btn-block" href="{{ url_for('student.confirmation', reservation_id=existing.reservation_id) }}">View booking confirmation</a>
+        {% elif course.status == 'Upcoming' %}
+          <div class="notice notice-info mb-2">{{ icon('info') }}<div>Reservations for this course open soon.</div></div>
+          <button class="btn btn-primary btn-block btn-lg" disabled>Reservations not open</button>
+        {% elif course.has_ended %}
+          <div class="notice notice-warning mb-2">{{ icon('alert') }}<div>This course has already ended.</div></div>
+          <button class="btn btn-primary btn-block btn-lg" disabled>Course ended</button>
+        {% elif course.available_seats == 0 %}
+          <div class="notice notice-danger mb-2">{{ icon('x-circle') }}<div>All seats are taken. Check back later in case a seat is released.</div></div>
+          <button class="btn btn-primary btn-block btn-lg" disabled>Course full</button>
+        {% elif current_student %}
+          <form method="post" action="{{ url_for('courses.reserve', course_id=course.course_id) }}"
+                data-confirm="Reserve one seat in '{{ course.title }}' for {{ course.fee|currency }}? Your reservation will be pending until approved by the administrator."
+                data-confirm-title="Confirm reservation" data-confirm-ok="Yes, reserve my seat">
+            {{ csrf_field() }}
+            <button class="btn btn-primary btn-block btn-lg" type="submit" data-reserve-btn>{{ icon('ticket') }} Reserve my seat</button>
+          </form>
+        {% elif current_admin %}
+          <div class="notice notice-info">{{ icon('info') }}<div>Administrators cannot reserve courses. <a href="{{ url_for('admin.course_edit', course_id=course.course_id) }}">Edit this course</a></div></div>
+        {% else %}
+          <a class="btn btn-primary btn-block btn-lg" href="{{ url_for('auth.login', next=request.path) }}">Log in to reserve</a>
+          <p class="hint mt-1 text-right">New here? <a href="{{ url_for('auth.register') }}">Create an account</a></p>
+        {% endif %}
+      </div>
+      <div class="card-foot text-sm text-muted">{{ icon('shield', 'icon-sm') }} Transaction-safe booking: the last seat can never be double-booked.</div>
+    </aside>
+  </div>
+
+  {% if related %}
+  <section class="mt-4">
+    <h2>More in {{ course.category.name }}</h2>
+    <div class="course-grid mt-2">{% for c in related %}{{ course_card(c) }}{% endfor %}</div>
+  </section>
+  {% endif %}
+</div>
+{% endblock %}

@@ -1,0 +1,411 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Exercise 5: Performing the Design using a CASE Tool (Draw.io)</title><style>
+@page { size: A4; margin: 18mm 16mm 20mm 16mm; }
+:root { --ink:#101828; --muted:#475467; --line:#d0d5dd; --brand:#2547d0; --soft:#eef2ff; }
+* { box-sizing: border-box; }
+body { font-family: "Segoe UI", "Calibri", Arial, sans-serif; color: var(--ink); font-size: 10.5pt;
+       line-height: 1.55; max-width: 980px; margin: 0 auto; padding: 24px 28px 60px; background: #fff; }
+h1 { font-size: 21pt; color: var(--brand); border-bottom: 3px solid var(--brand); padding-bottom: 6px; margin: 0 0 14px; }
+h2 { font-size: 15pt; color: #1e3a8a; margin: 26px 0 10px; border-bottom: 1px solid var(--line); padding-bottom: 4px; }
+h3 { font-size: 12.5pt; margin: 20px 0 8px; color: #1f2937; }
+h4 { font-size: 11pt; margin: 16px 0 6px; }
+p { margin: 0 0 9px; text-align: justify; }
+a { color: var(--brand); }
+table { border-collapse: collapse; width: 100%; margin: 10px 0 16px; font-size: 9.2pt; page-break-inside: auto; }
+tr { page-break-inside: avoid; }
+th { background: var(--soft); color: #1e3a8a; text-align: left; font-weight: 700; }
+th, td { border: 1px solid var(--line); padding: 5px 7px; vertical-align: top; }
+tbody tr:nth-child(even) td { background: #fafbff; }
+code { font-family: Consolas, "Courier New", monospace; font-size: 9pt; background: #f2f4f7; padding: 1px 4px; border-radius: 3px; }
+pre { background: #0f172a; color: #e2e8f0; padding: 12px 14px; border-radius: 6px; overflow-x: auto; font-size: 8.6pt;
+      line-height: 1.45; page-break-inside: avoid; }
+pre code { background: none; color: inherit; padding: 0; font-size: inherit; }
+blockquote { margin: 10px 0; padding: 8px 14px; border-left: 4px solid var(--brand); background: var(--soft); color: #1f2937; }
+img { max-width: 100%; height: auto; display: block; margin: 10px auto 4px; border: 1px solid #e4e7ec; border-radius: 4px;
+      page-break-inside: avoid; }
+p > img + em, p > em:only-child { display: block; }
+p:has(> img) { text-align: center; page-break-inside: avoid; }
+em { color: var(--muted); }
+hr { border: 0; border-top: 1px solid var(--line); margin: 22px 0; }
+ul, ol { margin: 0 0 10px 20px; padding: 0; }
+li { margin: 2px 0; }
+.doc-break { page-break-before: always; }
+.cover { height: 250mm; display: flex; flex-direction: column; justify-content: center; text-align: center; page-break-after: always; }
+.cover .badge { display: inline-block; margin: 0 auto 18px; background: var(--brand); color: #fff; padding: 6px 16px; border-radius: 99px; font-weight: 700; letter-spacing: .05em; font-size: 10pt; }
+.cover h1 { border: 0; font-size: 30pt; margin-bottom: 6px; }
+.cover .sub { font-size: 14pt; color: var(--muted); margin-bottom: 36px; }
+.cover table { width: 70%; margin: 0 auto; font-size: 11pt; }
+.toc { page-break-after: always; }
+.toc ol { font-size: 12pt; line-height: 2; }
+nav.top { font-size: 9.5pt; margin-bottom: 14px; color: var(--muted); }
+@media print { nav.top { display: none; } body { padding: 0; max-width: none; } }
+</style></head><body><nav class="top"><a href="index.html">&larr; Contents</a></nav><h1>Exercise 5: Performing the Design using a CASE Tool (Draw.io)</h1>
+<p><strong>Project:</strong> Online Course Reservation System (EduReserve)</p>
+<p><strong>Aim:</strong> To design the Online Course Reservation System using the Draw.io CASE tool by preparing the architecture diagram, DFDs (Levels 0, 1, 2), UML use case, class, sequence and activity diagrams, the ER diagram and the database design diagram.</p>
+<hr />
+<h2>1. Design Artefacts Produced</h2>
+<p>Every diagram is provided as an <strong>editable Draw.io file</strong> in <code>diagrams/drawio/</code> (open with app.diagrams.net → <em>File → Open from → Device</em>, or the Draw.io desktop app / VS Code extension). SVG and PNG exports are in <code>diagrams/svg/</code> and <code>diagrams/png/</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Fig.</th>
+<th>Diagram</th>
+<th>Editable Draw.io file</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>System architecture diagram</td>
+<td><code>diagrams/drawio/01_system_architecture.drawio</code></td>
+</tr>
+<tr>
+<td>2</td>
+<td>Context-level DFD (Level 0)</td>
+<td><code>diagrams/drawio/02_dfd_level0_context.drawio</code></td>
+</tr>
+<tr>
+<td>3</td>
+<td>Level 1 DFD</td>
+<td><code>diagrams/drawio/03_dfd_level1.drawio</code></td>
+</tr>
+<tr>
+<td>4</td>
+<td>Level 2 DFD (process 3.0 Reserve Seat)</td>
+<td><code>diagrams/drawio/04_dfd_level2_reserve.drawio</code></td>
+</tr>
+<tr>
+<td>5</td>
+<td>UML use case diagram</td>
+<td><code>diagrams/drawio/05_use_case_diagram.drawio</code></td>
+</tr>
+<tr>
+<td>6</td>
+<td>UML class diagram</td>
+<td><code>diagrams/drawio/06_class_diagram.drawio</code></td>
+</tr>
+<tr>
+<td>7</td>
+<td>UML sequence diagram (reserve a seat)</td>
+<td><code>diagrams/drawio/07_sequence_reserve.drawio</code></td>
+</tr>
+<tr>
+<td>8</td>
+<td>UML activity diagram (reserve and cancel)</td>
+<td><code>diagrams/drawio/08_activity_reserve.drawio</code></td>
+</tr>
+<tr>
+<td>9</td>
+<td>ER diagram (Chen notation)</td>
+<td><code>diagrams/drawio/09_er_diagram.drawio</code></td>
+</tr>
+<tr>
+<td>10</td>
+<td>Database design (physical schema) diagram</td>
+<td><code>diagrams/drawio/10_database_schema.drawio</code></td>
+</tr>
+<tr>
+<td>11–12</td>
+<td>State machine diagrams (reservation, course)</td>
+<td><code>11_state_reservation.drawio</code>, <code>12_state_course.drawio</code></td>
+</tr>
+<tr>
+<td>13</td>
+<td>Control flow graph of <code>reserve_course()</code> (used in Exercise 7)</td>
+<td><code>13_cfg_reserve_course.drawio</code></td>
+</tr>
+<tr>
+<td>14</td>
+<td>Git branching strategy (used in Exercise 3A)</td>
+<td><code>14_git_branching.drawio</code></td>
+</tr>
+<tr>
+<td>15</td>
+<td>Module decomposition</td>
+<td><code>15_module_decomposition.drawio</code></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Consistency rules applied across all diagrams.</strong> The same names are used everywhere. The actors are <em>Student</em>, <em>Administrator</em> and <em>Visitor</em>. The data stores D1–D5 correspond to the tables <code>students</code>, <code>courses</code>, <code>reservations</code>, <code>admins</code> and <code>categories</code>, which correspond to the classes <code>Student</code>, <code>Course</code>, <code>Reservation</code>, <code>Admin</code> and <code>Category</code>. DFD process numbers match the module numbers (1.0 authentication … 7.0 reports), and the reservation statuses are always <em>Pending, Confirmed, Cancelled, Rejected</em>.</p>
+<p><img alt="Class diagram open in the Draw.io editor" src="../../screenshots/drawio/drawio_editor_06_class_diagram.png" /></p>
+<p><em>Figure 5.0: The class diagram opened for editing in the Draw.io editor, showing that the delivered files are genuine, editable Draw.io diagrams.</em></p>
+<hr />
+<h2>2. System Architecture Diagram</h2>
+<p><img alt="Figure 1: System Architecture" src="../../diagrams/svg/01_system_architecture.svg" /></p>
+<p><em>Figure 1: System architecture of the Online Course Reservation System.</em></p>
+<p><strong>Explanation.</strong> The system follows a <strong>layered three-tier architecture</strong>:</p>
+<ul>
+<li><strong>Client tier:</strong> the browser renders HTML5/CSS3 pages generated from Jinja2 templates. <code>app.js</code> adds client-side validation, confirmation dialogs and live seat checks via <code>fetch()</code> to the JSON API.</li>
+<li><strong>Web/controller tier:</strong> six Flask <strong>blueprints</strong> receive HTTP requests: <code>main</code> (landing), <code>auth</code> (login/register), <code>courses</code> (browse/reserve), <code>student</code> (dashboard/cancel), <code>admin</code> (CRUD/approve) and <code>api</code> (JSON). The <code>security.py</code> layer applies session loading, role decorators and CSRF checks to every request.</li>
+<li><strong>Business-logic tier:</strong> services contain all rules (validation, duplicate and capacity checks, status derivation, reports). Routes never access the database directly.</li>
+<li><strong>Data-access tier:</strong> SQLAlchemy ORM models are mapped to MySQL through the PyMySQL driver with a connection pool.</li>
+<li><strong>Database:</strong> MySQL 8 InnoDB provides transactions, constraints and row-level locks. Secrets come from <code>.env</code> through <code>config.py</code>.</li>
+</ul>
+<p>This separation makes each layer testable on its own (unit tests target services; integration tests go through routes).</p>
+<h2>3. Context-Level DFD (Level 0)</h2>
+<p><img alt="Figure 2: Level 0 DFD" src="../../diagrams/svg/02_dfd_level0_context.svg" /></p>
+<p><em>Figure 2: Context-level data flow diagram.</em></p>
+<p><strong>Explanation.</strong> The whole system is one process, <strong>0.0 Online Course Reservation System</strong>, with two external entities.</p>
+<table>
+<thead>
+<tr>
+<th>Flow</th>
+<th>From → To</th>
+<th>Data</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>F1</td>
+<td>Student → System</td>
+<td>Registration details, login credentials, search/filter criteria, reservation and cancellation requests</td>
+</tr>
+<tr>
+<td>F2</td>
+<td>System → Student</td>
+<td>Course list and details, seat availability, booking confirmation (reservation ID), reservation history</td>
+</tr>
+<tr>
+<td>F3</td>
+<td>Administrator → System</td>
+<td>Admin credentials, course data (add/edit/delete), approve/reject decisions</td>
+</tr>
+<tr>
+<td>F4</td>
+<td>System → Administrator</td>
+<td>Dashboard statistics, student list, reservation list, seat monitor, reports (CSV)</td>
+</tr>
+</tbody>
+</table>
+<h2>4. Level 1 DFD</h2>
+<p><img alt="Figure 3: Level 1 DFD" src="../../diagrams/svg/03_dfd_level1.svg" /></p>
+<p><em>Figure 3: Level 1 data flow diagram.</em></p>
+<p><strong>Explanation.</strong> Process 0.0 is decomposed into seven processes and five data stores.</p>
+<table>
+<thead>
+<tr>
+<th>Process</th>
+<th>Description</th>
+<th>Reads</th>
+<th>Writes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1.0 Register &amp; Authenticate</td>
+<td>Creates student accounts; verifies student and admin credentials</td>
+<td>D1 Students, D4 Admins</td>
+<td>D1 Students</td>
+</tr>
+<tr>
+<td>2.0 Browse &amp; Search Courses</td>
+<td>Lists, searches and filters courses; shows details and seats</td>
+<td>D2 Courses, D5 Categories</td>
+<td>—</td>
+</tr>
+<tr>
+<td>3.0 Reserve Seat</td>
+<td>Validates and records a reservation; decrements the seat</td>
+<td>D2, D3</td>
+<td>D2 (seat −1), D3 (new Pending)</td>
+</tr>
+<tr>
+<td>4.0 Cancel Reservation</td>
+<td>Cancels the student's reservation; restores the seat</td>
+<td>D3</td>
+<td>D3 (Cancelled), D2 (seat +1)</td>
+</tr>
+<tr>
+<td>5.0 Manage Courses</td>
+<td>Admin adds, edits and deletes courses</td>
+<td>D5</td>
+<td>D2</td>
+</tr>
+<tr>
+<td>6.0 Manage Reservations</td>
+<td>Admin approves or rejects</td>
+<td>D3</td>
+<td>D3 (status), D2 (seat +1 on reject)</td>
+</tr>
+<tr>
+<td>7.0 Generate Reports</td>
+<td>Aggregates statistics</td>
+<td>D1, D2, D3</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Balancing:</strong> the inputs and outputs of the Level 1 diagram as a whole match the four flows of the context diagram (Student and Administrator flows only); no new external entity appears.</p>
+<h2>5. Level 2 DFD: Process 3.0 "Reserve Seat"</h2>
+<p><img alt="Figure 4: Level 2 DFD" src="../../diagrams/svg/04_dfd_level2_reserve.svg" /></p>
+<p><em>Figure 4: Level 2 DFD decomposing process 3.0.</em></p>
+<p><strong>Explanation.</strong> Process 3.0 is the most critical, so it is decomposed further. The sub-processes map line by line onto <code>reservation_service.reserve_course()</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Sub-process</th>
+<th>Function</th>
+<th>Code</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>3.1 Verify Session &amp; Course Status</td>
+<td>Logged in? Course exists, not Upcoming, not ended? Errors go back to the student</td>
+<td><code>@student_required</code>, <code>if course is None</code>, <code>status == UPCOMING</code>, <code>end_date &lt; today</code></td>
+</tr>
+<tr>
+<td>3.2 Check Duplicate Reservation</td>
+<td>Looks up <code>active_key = 'sid:cid'</code> in D3</td>
+<td><code>has_active_reservation()</code></td>
+</tr>
+<tr>
+<td>3.3 Lock &amp; Decrement Seat</td>
+<td>Atomic <code>UPDATE … WHERE available_seats &gt; 0</code> on D2 (row lock)</td>
+<td><code>db.session.execute(update(Course)…)</code></td>
+</tr>
+<tr>
+<td>3.4 Create Reservation Record</td>
+<td>Inserts the Pending reservation with a unique code into D3</td>
+<td><code>Reservation(...)</code>, <code>flush()</code></td>
+</tr>
+<tr>
+<td>3.5 Update Course Status</td>
+<td>Sets Full/Available in D2 and commits</td>
+<td><code>refresh_status(course)</code>, <code>commit()</code></td>
+</tr>
+<tr>
+<td>3.6 Generate Confirmation</td>
+<td>Returns the reservation ID and booking details to the student</td>
+<td><code>student.confirmation</code> view</td>
+</tr>
+</tbody>
+</table>
+<h2>6. UML Use Case Diagram</h2>
+<p><img alt="Figure 5: Use Case Diagram" src="../../diagrams/svg/05_use_case_diagram.svg" /></p>
+<p><em>Figure 5: UML use case diagram.</em></p>
+<p><strong>Explanation.</strong></p>
+<ul>
+<li><strong>Actors:</strong> <em>Visitor</em> (unauthenticated), <em>Student</em> (inherits all Visitor use cases, shown by the generalisation arrow) and <em>Administrator</em>.</li>
+<li><strong>Visitor use cases:</strong> Register Account, Browse Courses, View Course Details.</li>
+<li><strong>Student use cases:</strong> Reserve Course, Cancel Reservation, View My Reservations &amp; History, Manage Profile, Login, Logout.</li>
+<li><strong>Administrator use cases:</strong> View Admin Dashboard, Monitor Seat Availability, Manage Courses (Add/Edit/Delete), View Registered Students, Manage Reservations (Approve/Reject), Generate Reports &amp; Statistics, Login, Logout.</li>
+<li><strong>«include»:</strong> <em>Reserve Course</em> always includes <em>Check Seat Availability</em> and <em>Receive Booking Confirmation</em>; <em>View Course Details</em> includes <em>Check Seat Availability</em>.</li>
+<li><strong>«extend»:</strong> <em>Search &amp; Filter Courses</em> optionally extends <em>Browse Courses</em>; <em>Cancel Reservation</em> extends <em>View My Reservations</em>; <em>Monitor Seat Availability</em> extends the <em>Admin Dashboard</em>.</li>
+<li>The note states that protected use cases include <em>Login</em>. Detailed descriptions (UC-01…UC-10) are in the SRS (Exercise 2 §6).</li>
+</ul>
+<h2>7. UML Class Diagram</h2>
+<p><img alt="Figure 6: Class Diagram" src="../../diagrams/svg/06_class_diagram.svg" /></p>
+<p><em>Figure 6: UML class diagram.</em></p>
+<p><strong>Explanation.</strong></p>
+<ul>
+<li><strong>Entity classes</strong> (<code>models.py</code>): <code>Category</code>, <code>Course</code>, <code>Reservation</code>, <code>Student</code> and <code>Admin</code>, with private attributes (−) and public operations (+). Derived operations such as <code>Course.booked_seats()</code>, <code>occupancy_percent()</code>, <code>has_ended()</code> and <code>is_reservable()</code> encapsulate the business meaning of the raw columns.</li>
+<li><strong>Abstract class</strong> <code>PasswordMixin</code> («abstract», italic name) holds <code>password_hash</code>, <code>set_password()</code> and <code>check_password()</code>. <strong>Generalisation</strong> arrows from <code>Student</code> and <code>Admin</code> show that both inherit secure password handling (code reuse, a single point for the hashing policy).</li>
+<li><strong>Associations and multiplicities:</strong></li>
+<li><code>Category</code> ◇—— <code>Course</code>: <strong>aggregation</strong>, 1 to 0..*. A category groups courses, and courses can exist independently of how they are categorised. The database uses ON DELETE RESTRICT.</li>
+<li><code>Course</code> ◆—— <code>Reservation</code>: <strong>composition</strong>, 1 to 0..*. A reservation cannot exist without its course. The database uses ON DELETE CASCADE.</li>
+<li><code>Student</code> —— <code>Reservation</code>: association "makes", 1 to 0..*.</li>
+<li><strong>Enumerations</strong> <code>CourseLevel</code>, <code>CourseStatus</code> and <code>ReservationStatus</code> give the allowed values of the typed attributes (mapped to MySQL ENUM columns).</li>
+<li><strong>Service classes</strong> («service»): <code>AuthService</code>, <code>CourseService</code>, <code>ReservationService</code> and <code>ReportService</code> hold the operations of the business layer and have <strong>«uses»</strong> dependencies on the entities they manipulate.</li>
+</ul>
+<h2>8. UML Sequence Diagram: Reserve a Course Seat</h2>
+<p><img alt="Figure 7: Sequence Diagram" src="../../diagrams/svg/07_sequence_reserve.svg" /></p>
+<p><em>Figure 7: UML sequence diagram for "Reserve a course seat".</em></p>
+<p><strong>Explanation.</strong> The six lifelines are <em>Student</em>, <em>Browser UI</em>, the Flask route <code>courses.reserve()</code>, <code>ReservationService</code>, <code>CourseService</code> and the <em>MySQL Database</em>.</p>
+<ol>
+<li>Messages 1–3: the student clicks <em>Reserve my seat</em>; the browser shows the confirmation dialog; the student confirms.</li>
+<li>Message 4: the browser POSTs the form with the CSRF token. Message 5 is a self-call where the route runs <code>csrf_protect()</code> and <code>@student_required</code>.</li>
+<li>Message 6: the route calls <code>reserve_course(student_id, course_id)</code>.</li>
+<li>Messages 7–10: the service reads the course and checks for an active reservation with the same <code>active_key</code>.</li>
+<li>The <strong>alt</strong> combined fragment shows the two outcomes of the atomic update:
+   - <strong>[available_seats &gt; 0]:</strong> the UPDATE affects 1 row (the row is locked), the reservation is inserted, <code>CourseService.refresh_status()</code> sets Available/Full, the transaction commits, and the route redirects the browser to the confirmation page showing the RSV-ID (messages 11–19).
+   - <strong>[else]:</strong> the UPDATE affects 0 rows, the service raises <code>CourseFullError</code> and rolls back, and the route flashes "Course is full" (messages 20–22).</li>
+</ol>
+<p>Dashed arrows with open heads are return messages, and solid arrows with filled heads are synchronous calls.</p>
+<h2>9. UML Activity Diagram: Reservation and Cancellation</h2>
+<p><img alt="Figure 8: Activity Diagram" src="../../diagrams/svg/08_activity_reserve.svg" /></p>
+<p><em>Figure 8: UML activity diagram.</em></p>
+<p><strong>Explanation.</strong> The flow starts at the initial node. The student browses courses and opens the details with live seat availability. A <strong>decision</strong> checks login (loop back through <em>Log in or register</em>). After the student confirms the reservation, three guarded decisions apply the business rules in order: <em>Course open &amp; not ended?</em>, <em>Already holds an active reservation?</em> and <em>Seat available? (atomic UPDATE)</em>. Each failing guard leads to an error action (red) that flows to the final <strong>merge</strong>. On success the system decrements the seat, creates a Pending reservation with a unique ID, updates the course status and displays the confirmation. A last decision models the optional cancellation before the start date, which restores the seat (green action). All paths merge before the final node.</p>
+<h2>10. ER Diagram</h2>
+<p><img alt="Figure 9: ER Diagram" src="../../diagrams/svg/09_er_diagram.svg" /></p>
+<p><em>Figure 9: Entity Relationship diagram (Chen notation).</em></p>
+<p><strong>Explanation.</strong></p>
+<ul>
+<li><strong>Entities (rectangles):</strong> CATEGORY, COURSE, RESERVATION, STUDENT, ADMIN.</li>
+<li><strong>Attributes (ellipses):</strong> all columns of each entity are shown. <strong>Primary keys are underlined</strong> (<code>category_id</code>, <code>course_id</code>, <code>reservation_id</code>, <code>student_id</code>, <code>admin_id</code>).</li>
+<li><strong>Relationships (diamonds) and cardinalities:</strong></li>
+<li>CATEGORY <strong>BELONGS TO</strong> COURSE: <strong>1 : N</strong> (a category has many courses; each course belongs to exactly one category).</li>
+<li>COURSE <strong>HAS</strong> RESERVATION: <strong>1 : N</strong>.</li>
+<li>STUDENT <strong>MAKES</strong> RESERVATION: <strong>1 : N</strong>.</li>
+<li>ADMIN <strong>MANAGES</strong> COURSE: <strong>M : N</strong>, a logical relationship (any administrator may manage any course). It is not stored as a table because no attribute of the relationship is needed.</li>
+<li>RESERVATION resolves the conceptual <strong>M : N</strong> relationship between STUDENT and COURSE ("a student reserves many courses; a course is reserved by many students") into two 1 : N relationships. It carries its own attributes (status, timestamps, amount).</li>
+</ul>
+<h2>11. Database Design Diagram</h2>
+<p><img alt="Figure 10: Database Schema" src="../../diagrams/svg/10_database_schema.svg" /></p>
+<p><em>Figure 10: Physical database design (MySQL schema).</em></p>
+<p><strong>Explanation.</strong> The ER model is mapped to five MySQL tables. PK columns are marked <strong>PK</strong> (underlined), foreign keys <strong>FK</strong> and unique columns <strong>UQ</strong>, and each column shows its MySQL data type. Arrows run from each foreign-key column to the referenced primary key with cardinalities <strong>N → 1</strong>:</p>
+<ul>
+<li><code>courses.category_id</code> → <code>categories.category_id</code> (ON DELETE RESTRICT: a category in use cannot be deleted);</li>
+<li><code>reservations.course_id</code> → <code>courses.course_id</code> and <code>reservations.student_id</code> → <code>students.student_id</code> (ON DELETE CASCADE).</li>
+</ul>
+<p>The note lists the integrity rules that implement the business requirements directly in the database: the CHECK constraint on seats, the UNIQUE <code>active_key</code> for duplicate prevention, and the indexes for fast search. The DDL is in <code>database/schema.sql</code>.</p>
+<h2>12. Supporting Design Diagrams</h2>
+<p><img alt="Figure 11: Reservation State Machine" src="../../diagrams/svg/11_state_reservation.svg" /></p>
+<p><em>Figure 11: Reservation state machine. Transitions are labelled <code>event [guard] / action</code>; Cancelled and Rejected are final states.</em></p>
+<p><img alt="Figure 12: Course State Machine" src="../../diagrams/svg/12_state_course.svg" /></p>
+<p><em>Figure 12: Course status state machine. Full and Available alternate automatically with seat count; Upcoming is controlled by the administrator.</em></p>
+<p><img alt="Figure 15: Module Decomposition" src="../../diagrams/svg/15_module_decomposition.svg" /></p>
+<p><em>Figure 15: Module decomposition. The five modules map onto the source files.</em></p>
+<h2>13. Design Verification (Diagram ↔ Code Traceability)</h2>
+<table>
+<thead>
+<tr>
+<th>Design element</th>
+<th>Implemented in</th>
+<th>Verified by</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Architecture layers (Fig. 1)</td>
+<td><code>routes/</code>, <code>services/</code>, <code>models.py</code></td>
+<td>All integration tests pass through these layers</td>
+</tr>
+<tr>
+<td>DFD process 3.0 / Level 2 (Fig. 4)</td>
+<td><code>reservation_service.reserve_course()</code></td>
+<td>UT-24..29, WB-P1..P7</td>
+</tr>
+<tr>
+<td>DFD process 4.0</td>
+<td><code>reservation_service.cancel_reservation()</code></td>
+<td>UT-30..33, WB-B1..B4</td>
+</tr>
+<tr>
+<td>Use case UC-05 Reserve (Fig. 5)</td>
+<td><code>courses.reserve</code> route</td>
+<td>IT-08..10, BB-DT1..5, E2E</td>
+</tr>
+<tr>
+<td>Class <code>Course.is_reservable()</code> (Fig. 6)</td>
+<td><code>models.py</code></td>
+<td>WB-C1..C4</td>
+</tr>
+<tr>
+<td>Sequence alt fragment (Fig. 7)</td>
+<td>Atomic UPDATE + rowcount check</td>
+<td>IT-18 (10 concurrent threads)</td>
+</tr>
+<tr>
+<td>ER / schema constraints (Fig. 9–10)</td>
+<td><code>schema.sql</code>, <code>models.py</code> <code>__table_args__</code></td>
+<td>UT-27, WB-P6, IT-14</td>
+</tr>
+<tr>
+<td>State machine (Fig. 11)</td>
+<td>status checks in services</td>
+<td>BB-ST1..ST10</td>
+</tr>
+</tbody>
+</table>
+<h2>14. Conclusion</h2>
+<p>Using Draw.io, the complete design of the Online Course Reservation System was produced. It comprises the architecture, the three DFD levels, the use case, class, sequence, activity and state diagrams, the ER diagram and the physical database design, all in standard notation, consistently named and supplied as editable <code>.drawio</code> files. The traceability table shows that every diagram maps to implemented code and to passing tests.</p></body></html>

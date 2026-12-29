@@ -1,0 +1,417 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Exercise 1: Development of Problem Statement</title><style>
+@page { size: A4; margin: 18mm 16mm 20mm 16mm; }
+:root { --ink:#101828; --muted:#475467; --line:#d0d5dd; --brand:#2547d0; --soft:#eef2ff; }
+* { box-sizing: border-box; }
+body { font-family: "Segoe UI", "Calibri", Arial, sans-serif; color: var(--ink); font-size: 10.5pt;
+       line-height: 1.55; max-width: 980px; margin: 0 auto; padding: 24px 28px 60px; background: #fff; }
+h1 { font-size: 21pt; color: var(--brand); border-bottom: 3px solid var(--brand); padding-bottom: 6px; margin: 0 0 14px; }
+h2 { font-size: 15pt; color: #1e3a8a; margin: 26px 0 10px; border-bottom: 1px solid var(--line); padding-bottom: 4px; }
+h3 { font-size: 12.5pt; margin: 20px 0 8px; color: #1f2937; }
+h4 { font-size: 11pt; margin: 16px 0 6px; }
+p { margin: 0 0 9px; text-align: justify; }
+a { color: var(--brand); }
+table { border-collapse: collapse; width: 100%; margin: 10px 0 16px; font-size: 9.2pt; page-break-inside: auto; }
+tr { page-break-inside: avoid; }
+th { background: var(--soft); color: #1e3a8a; text-align: left; font-weight: 700; }
+th, td { border: 1px solid var(--line); padding: 5px 7px; vertical-align: top; }
+tbody tr:nth-child(even) td { background: #fafbff; }
+code { font-family: Consolas, "Courier New", monospace; font-size: 9pt; background: #f2f4f7; padding: 1px 4px; border-radius: 3px; }
+pre { background: #0f172a; color: #e2e8f0; padding: 12px 14px; border-radius: 6px; overflow-x: auto; font-size: 8.6pt;
+      line-height: 1.45; page-break-inside: avoid; }
+pre code { background: none; color: inherit; padding: 0; font-size: inherit; }
+blockquote { margin: 10px 0; padding: 8px 14px; border-left: 4px solid var(--brand); background: var(--soft); color: #1f2937; }
+img { max-width: 100%; height: auto; display: block; margin: 10px auto 4px; border: 1px solid #e4e7ec; border-radius: 4px;
+      page-break-inside: avoid; }
+p > img + em, p > em:only-child { display: block; }
+p:has(> img) { text-align: center; page-break-inside: avoid; }
+em { color: var(--muted); }
+hr { border: 0; border-top: 1px solid var(--line); margin: 22px 0; }
+ul, ol { margin: 0 0 10px 20px; padding: 0; }
+li { margin: 2px 0; }
+.doc-break { page-break-before: always; }
+.cover { height: 250mm; display: flex; flex-direction: column; justify-content: center; text-align: center; page-break-after: always; }
+.cover .badge { display: inline-block; margin: 0 auto 18px; background: var(--brand); color: #fff; padding: 6px 16px; border-radius: 99px; font-weight: 700; letter-spacing: .05em; font-size: 10pt; }
+.cover h1 { border: 0; font-size: 30pt; margin-bottom: 6px; }
+.cover .sub { font-size: 14pt; color: var(--muted); margin-bottom: 36px; }
+.cover table { width: 70%; margin: 0 auto; font-size: 11pt; }
+.toc { page-break-after: always; }
+.toc ol { font-size: 12pt; line-height: 2; }
+nav.top { font-size: 9.5pt; margin-bottom: 14px; color: var(--muted); }
+@media print { nav.top { display: none; } body { padding: 0; max-width: none; } }
+</style></head><body><nav class="top"><a href="index.html">&larr; Contents</a></nav><h1>Exercise 1: Development of Problem Statement</h1>
+<p><strong>Project:</strong> Online Course Reservation System (EduReserve)</p>
+<p><strong>Aim:</strong> To develop a complete and formal problem statement for the Online Course Reservation System, identifying the problem, the existing and proposed systems, objectives, scope, stakeholders, requirements and feasibility.</p>
+<hr />
+<h2>1. Project Title</h2>
+<p><strong>Online Course Reservation System (EduReserve)</strong>: a web-based platform for discovering, reserving and managing seats in instructor-led courses.</p>
+<h2>2. Introduction</h2>
+<p>Training institutes, colleges and professional academies run many short-term and certificate courses every term, such as Python programming, data science, cloud computing, cyber security and design. Each course is taught by an instructor and has a <strong>limited number of seats</strong>. Students need to find a suitable course, know whether seats are still available and secure a place before the course fills. Administrators need to publish courses, control capacity, approve enrolments and monitor demand.</p>
+<p>The <strong>Online Course Reservation System</strong> automates this whole process. Students register, browse and search the catalogue, see live seat availability, reserve a seat in one click, receive a unique reservation ID and cancel if their plans change. Administrators use a dashboard to manage courses, students and reservations and to generate reports. The system is built as a three-tier web application: an HTML/CSS/JavaScript front end, a Python Flask back end and a MySQL database.</p>
+<h2>3. Background of the Project</h2>
+<p>Most small and medium institutes still handle course enrolment through a mix of notice boards, spreadsheets, phone calls, messaging groups and paper forms at the front desk. A typical enrolment cycle looks like this:</p>
+<ol>
+<li>The institute publishes a list of upcoming courses on a notice board, a PDF or a social media post.</li>
+<li>Interested students call or visit the office to ask about dates, fees and remaining seats.</li>
+<li>An office assistant writes the student's name in a register or adds a row to a shared spreadsheet.</li>
+<li>When the course appears to be full, later enquiries are turned away. Cancellations are often not recorded, so seats stay "occupied" by students who are not coming.</li>
+<li>At the end of the cycle, staff count rows manually to prepare enrolment reports.</li>
+</ol>
+<p>This process is slow, error-prone and not transparent. As the number of courses and students grows, the institute cannot reliably answer the simplest question: <strong>"How many seats are left in this course right now?"</strong></p>
+<h2>4. Existing System</h2>
+<p>The existing system is a <strong>manual / semi-automated enrolment process</strong> with these characteristics:</p>
+<table>
+<thead>
+<tr>
+<th>Aspect</th>
+<th>Existing practice</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Course information</td>
+<td>Printed notices, PDF brochures or social media posts that are not updated in real time</td>
+</tr>
+<tr>
+<td>Seat availability</td>
+<td>Known only to office staff and tracked in a register or spreadsheet</td>
+</tr>
+<tr>
+<td>Registration</td>
+<td>In person, by phone or through a generic online form without validation</td>
+</tr>
+<tr>
+<td>Confirmation</td>
+<td>Verbal confirmation or a hand-written receipt; no unique reservation number</td>
+</tr>
+<tr>
+<td>Cancellation</td>
+<td>Informal; often not recorded</td>
+</tr>
+<tr>
+<td>Record keeping</td>
+<td>Separate spreadsheets per course, maintained by different staff members</td>
+</tr>
+<tr>
+<td>Reporting</td>
+<td>Manual counting at the end of each term</td>
+</tr>
+</tbody>
+</table>
+<h2>5. Limitations of the Existing System</h2>
+<ol>
+<li><strong>No real-time seat information.</strong> Students cannot know whether a seat is available without contacting the office.</li>
+<li><strong>Overbooking and double booking.</strong> Two staff members updating the same spreadsheet can both give away the last seat. Nothing prevents the same student being entered twice.</li>
+<li><strong>Lost or untracked cancellations.</strong> Released seats are not returned to the pool, so courses look full when they are not.</li>
+<li><strong>Limited accessibility.</strong> Enrolment is possible only during office hours.</li>
+<li><strong>No unique booking identity.</strong> Without a reservation ID, disputes ("I had booked this seat!") cannot be resolved.</li>
+<li><strong>Data redundancy and inconsistency.</strong> The same student's details are typed again for every course, with spelling variations.</li>
+<li><strong>Poor security and privacy.</strong> Spreadsheets with personal data are shared freely, and no authentication or access control exists.</li>
+<li><strong>Time-consuming reporting.</strong> Management cannot see demand per category, seat utilisation or pending approvals without manual work.</li>
+<li><strong>No audit trail.</strong> Nobody can tell who changed a booking or when.</li>
+</ol>
+<h2>6. Proposed System</h2>
+<p>The proposed <strong>Online Course Reservation System (EduReserve)</strong> is a secure, database-driven web application that replaces the manual process with automated, rule-enforced workflows.</p>
+<p><strong>Key features of the proposed system:</strong></p>
+<ul>
+<li><strong>Self-service student portal.</strong> Students register, log in, browse, search and filter courses, view full course details and see <strong>live seat availability</strong>.</li>
+<li><strong>One-click reservation with business rules enforced by the system:</strong></li>
+<li>a reservation is accepted only if a seat is free (<em>no overbooking</em>);</li>
+<li>one active reservation per student per course (<em>no duplicates</em>);</li>
+<li>seat count updated automatically on every reservation, cancellation or rejection;</li>
+<li><strong>transaction-safe booking</strong> so that two students can never both obtain the final seat.</li>
+<li><strong>Unique reservation ID</strong> (for example <code>RSV-20261103-7F3A9C</code>) and a printable <strong>booking confirmation</strong>.</li>
+<li><strong>Cancellation</strong> before the course start date, which restores the seat instantly.</li>
+<li><strong>Administrator dashboard</strong> with statistics, course CRUD (add/edit/delete), student management, reservation approval or rejection, seat monitoring and downloadable reports.</li>
+<li><strong>Security:</strong> salted password hashing, session-based authentication, role-based access control, CSRF protection and input validation on both client and server.</li>
+<li><strong>Single central MySQL database</strong> in Third Normal Form, which removes redundancy and keeps the data consistent.</li>
+</ul>
+<h2>7. Objectives</h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Objective</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>OBJ-1</td>
+<td>Provide students with a 24×7 online catalogue of courses showing up-to-date seat availability.</td>
+</tr>
+<tr>
+<td>OBJ-2</td>
+<td>Allow students to reserve, view and cancel course seats without visiting the institute.</td>
+</tr>
+<tr>
+<td>OBJ-3</td>
+<td>Guarantee data integrity: no overbooking, no duplicate reservations and correct seat counts at all times, including under concurrent use.</td>
+</tr>
+<tr>
+<td>OBJ-4</td>
+<td>Give every booking a unique, traceable reservation ID with timestamps and status history.</td>
+</tr>
+<tr>
+<td>OBJ-5</td>
+<td>Give administrators a central dashboard to manage courses, students and reservations and to generate reports.</td>
+</tr>
+<tr>
+<td>OBJ-6</td>
+<td>Protect user accounts and personal data with secure authentication and authorisation.</td>
+</tr>
+<tr>
+<td>OBJ-7</td>
+<td>Deliver a modern, responsive and easy-to-use interface that works on desktops, tablets and mobile phones.</td>
+</tr>
+<tr>
+<td>OBJ-8</td>
+<td>Follow a disciplined software engineering process covering requirements, design, configuration management, risk management and testing.</td>
+</tr>
+</tbody>
+</table>
+<h2>8. Scope of the Project</h2>
+<p><strong>In scope</strong></p>
+<ul>
+<li>Student registration, login/logout, profile management and password change.</li>
+<li>Course catalogue with search (name, code, instructor, category) and filters (category, level, duration, availability), plus sorting and pagination.</li>
+<li>Course details: course ID, name, description, instructor, category, duration, fee, level, capacity, available seats, start and end dates, and status.</li>
+<li>Reservation: reserve, prevent duplicates, prevent overbooking, automatic seat update, unique reservation ID, timestamps and status, booking confirmation, cancellation with seat restoration, and reservation history.</li>
+<li>Administration: admin login, dashboard statistics, course add/edit/delete, student list and activation/deactivation, reservation approve/reject, seat monitoring, reports and CSV export.</li>
+<li>A JSON API for live seat availability and course search, used by the front end.</li>
+</ul>
+<p><strong>Out of scope (future enhancements)</strong></p>
+<ul>
+<li>Online payment gateway and refunds.</li>
+<li>E-mail / SMS notifications.</li>
+<li>Waiting lists, course reviews and ratings.</li>
+<li>Multiple institutes (multi-tenancy) and instructor log-ins.</li>
+<li>Native mobile applications.</li>
+</ul>
+<h2>9. Stakeholders</h2>
+<table>
+<thead>
+<tr>
+<th>Stakeholder</th>
+<th>Role / Interest</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Students</strong> (primary users)</td>
+<td>Discover courses, reserve and cancel seats, track bookings.</td>
+</tr>
+<tr>
+<td><strong>Administrators</strong> (primary users)</td>
+<td>Maintain the catalogue, approve or reject reservations, monitor seats, prepare reports.</td>
+</tr>
+<tr>
+<td><strong>Visitors</strong> (secondary users)</td>
+<td>Browse the public catalogue before registering.</td>
+</tr>
+<tr>
+<td><strong>Instructors</strong></td>
+<td>Benefit from accurate class sizes. They are represented in the course data but do not log in.</td>
+</tr>
+<tr>
+<td><strong>Institute management</strong></td>
+<td>Uses reports on demand, utilisation and revenue for planning.</td>
+</tr>
+<tr>
+<td><strong>Development team</strong></td>
+<td>Builds, tests and maintains the system: analyst, designer, developer, tester.</td>
+</tr>
+<tr>
+<td><strong>Academic evaluator</strong></td>
+<td>Assesses the project against the Software Engineering syllabus.</td>
+</tr>
+</tbody>
+</table>
+<h2>10. Functional Requirements (summary)</h2>
+<p>The detailed, uniquely numbered requirements appear in the SRS (Exercise 2). In summary, the system shall:</p>
+<ol>
+<li><strong>FR-1 Student management:</strong> register a student with validated details; authenticate students; allow logout and profile/password updates.</li>
+<li><strong>FR-2 Course browsing:</strong> list all courses; search by name, code, instructor or category; filter by category, level, duration and availability; show full course details and live seat counts.</li>
+<li><strong>FR-3 Reservation:</strong> reserve a seat in an available course; block duplicate active reservations; block reservations when no seat is left or when the course is Upcoming or has ended; decrement seats atomically; generate a unique reservation ID; show a booking confirmation.</li>
+<li><strong>FR-4 Cancellation:</strong> let a student cancel an active reservation before the course start date and restore the seat.</li>
+<li><strong>FR-5 Reservation history:</strong> show each student their active and past reservations with status and timestamps.</li>
+<li><strong>FR-6 Administration:</strong> admin login; dashboard; add, edit and delete courses; view students; approve or reject reservations; monitor seat availability; generate reports.</li>
+</ol>
+<h2>11. Non-Functional Requirements (summary)</h2>
+<table>
+<thead>
+<tr>
+<th>Category</th>
+<th>Requirement</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Performance</td>
+<td>Pages load in under 2 seconds on a typical broadband connection with 100 concurrent users; seat checks via the API respond in under 500 ms.</td>
+</tr>
+<tr>
+<td>Reliability / Integrity</td>
+<td>The available seat count is never negative and never exceeds capacity; no duplicate active reservations, even under concurrent requests.</td>
+</tr>
+<tr>
+<td>Security</td>
+<td>Passwords are stored only as salted PBKDF2-SHA256 hashes; role-based access; CSRF tokens on all state-changing forms; secrets kept in environment variables; protection against SQL injection and XSS.</td>
+</tr>
+<tr>
+<td>Usability</td>
+<td>Responsive UI from 360 px to desktop width; clear success and error notifications; confirmation dialogs for irreversible actions.</td>
+</tr>
+<tr>
+<td>Maintainability</td>
+<td>Layered architecture (routes → services → models), PEP 8 style, documented code, automated test suite.</td>
+</tr>
+<tr>
+<td>Portability</td>
+<td>Runs on Windows, Linux or macOS with Python 3.10+ and MySQL 8.</td>
+</tr>
+<tr>
+<td>Availability</td>
+<td>Designed for 99% availability during the enrolment period.</td>
+</tr>
+</tbody>
+</table>
+<h2>12. Hardware Requirements</h2>
+<table>
+<thead>
+<tr>
+<th>Component</th>
+<th>Minimum (development / demo)</th>
+<th>Recommended (deployment)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Processor</td>
+<td>Intel Core i3 / AMD Ryzen 3, 2 GHz</td>
+<td>Quad-core 2.5 GHz or higher</td>
+</tr>
+<tr>
+<td>RAM</td>
+<td>4 GB</td>
+<td>8 GB or more</td>
+</tr>
+<tr>
+<td>Storage</td>
+<td>2 GB free disk space</td>
+<td>20 GB SSD</td>
+</tr>
+<tr>
+<td>Network</td>
+<td>Localhost (no internet needed for the demo)</td>
+<td>Broadband / LAN</td>
+</tr>
+<tr>
+<td>Client device</td>
+<td>Any PC, laptop, tablet or smartphone with a modern browser</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<h2>13. Software Requirements</h2>
+<table>
+<thead>
+<tr>
+<th>Software</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Windows 10/11 (or Linux/macOS)</td>
+<td>Operating system</td>
+</tr>
+<tr>
+<td>Python 3.10 or later (3.11 used)</td>
+<td>Back-end language runtime</td>
+</tr>
+<tr>
+<td>Flask 3, Flask-SQLAlchemy 3, PyMySQL, python-dotenv, cryptography</td>
+<td>Web framework, ORM, MySQL driver, configuration</td>
+</tr>
+<tr>
+<td>MySQL Server 8.0 and MySQL Workbench</td>
+<td>Relational database and administration tool</td>
+</tr>
+<tr>
+<td>Google Chrome / Microsoft Edge / Firefox</td>
+<td>Client browser</td>
+</tr>
+<tr>
+<td>Visual Studio Code</td>
+<td>IDE</td>
+</tr>
+<tr>
+<td>Git and GitHub</td>
+<td>Version control</td>
+</tr>
+<tr>
+<td>Draw.io (diagrams.net)</td>
+<td>CASE tool for UML, DFD and ER diagrams</td>
+</tr>
+<tr>
+<td>Pytest, pytest-cov, Playwright</td>
+<td>Automated testing and coverage</td>
+</tr>
+</tbody>
+</table>
+<h2>14. Feasibility Study</h2>
+<h3>14.1 Technical Feasibility</h3>
+<ul>
+<li>The technologies (Python, Flask, MySQL, HTML/CSS/JS) are mature, well documented, open-source and widely taught.</li>
+<li>Flask-SQLAlchemy provides safe parameterised queries and transaction control. MySQL InnoDB provides row-level locking, which is required for race-free seat reservation.</li>
+<li>The development team has the required skills, and the system runs on an ordinary laptop.</li>
+<li>A working prototype was built and <strong>156 automated tests pass</strong> (Exercise 8), which demonstrates technical feasibility in practice.</li>
+</ul>
+<p><strong>Conclusion: technically feasible.</strong></p>
+<h3>14.2 Economic Feasibility</h3>
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Cost</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Software licences (Python, Flask, MySQL Community, VS Code, Draw.io, Git)</td>
+<td>₹0 (all free / open-source)</td>
+</tr>
+<tr>
+<td>Hardware</td>
+<td>Existing laptop / lab PC (₹0 additional)</td>
+</tr>
+<tr>
+<td>Development effort</td>
+<td>Student project (~8–10 weeks)</td>
+</tr>
+<tr>
+<td>Optional hosting (cloud VM or shared hosting)</td>
+<td>≈ ₹500–1,000 per month</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Benefits:</strong> less front-office workload, no revenue lost through untracked cancellations, better seat utilisation, 24×7 enrolment and faster reporting. Benefits outweigh the very low costs.</p>
+<p><strong>Conclusion: economically feasible.</strong></p>
+<h3>14.3 Operational Feasibility</h3>
+<ul>
+<li>Students are familiar with online shopping and booking websites, and the interface follows the same patterns (catalogue → details → reserve → confirmation).</li>
+<li>Administrators need minimal training: the dashboard uses familiar tables, buttons and forms, and every irreversible action asks for confirmation.</li>
+<li>The system fits the institute's existing workflow and simply digitises it.</li>
+</ul>
+<p><strong>Conclusion: operationally feasible.</strong></p>
+<h2>15. Expected Outcomes</h2>
+<ol>
+<li>A fully functional, responsive web application for online course reservation.</li>
+<li>Real-time, accurate seat availability, with overbooking and duplicate reservations eliminated.</li>
+<li>A unique reservation ID and a printable confirmation for every booking.</li>
+<li>A central, normalised MySQL database replacing scattered spreadsheets.</li>
+<li>An administrator dashboard with live statistics and downloadable reports.</li>
+<li>Secure handling of user credentials and personal data.</li>
+<li>A complete set of software engineering artefacts covering problem statement, SRS, design diagrams, SCM plan, risk register, test plans and test reports, all traceable to the implemented system.</li>
+</ol>
+<h2>16. Conclusion</h2>
+<p>The problem statement shows that manual course enrolment cannot reliably manage limited seats, prevent double bookings or provide transparency. The proposed Online Course Reservation System addresses each of these limitations with an automated, secure and transaction-safe web application. The feasibility study confirms that the project is technically, economically and operationally viable. The following exercises specify, design, manage and test the system in detail.</p></body></html>

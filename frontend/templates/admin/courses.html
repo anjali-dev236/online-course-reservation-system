@@ -1,0 +1,51 @@
+{% extends "admin/layout.html" %}
+{% from "macros.html" import icon, status_badge, csrf_field, seat_meter, empty_state %}
+{% block title %}Course management{% endblock %}
+{% block admin_content %}
+<div class="page-head-row mb-3">
+  <div><h1 class="mb-0">Course management</h1><p class="text-muted mb-0">Add, edit and remove courses, and monitor seat capacity.</p></div>
+  <a class="btn btn-primary" href="{{ url_for('admin.course_new') }}">{{ icon('plus') }} Add new course</a>
+</div>
+
+<div class="card">
+  <form class="card-head" method="get" data-autosubmit>
+    <div class="input-icon" style="flex:1; max-width:420px">{{ icon('search') }}<input class="input" name="q" value="{{ q }}" placeholder="Search by name, code, instructor or category"></div>
+    <div class="row">
+      <select class="input" name="status" style="width:auto" aria-label="Filter by status">
+        <option value="">All statuses</option>
+        {% for s in statuses %}<option {{ 'selected' if status == s }}>{{ s }}</option>{% endfor %}
+      </select>
+      <button class="btn btn-secondary" type="submit">Filter</button>
+    </div>
+  </form>
+  {% if courses %}
+  <div class="table-wrap"><table class="table">
+    <thead><tr><th>Course</th><th>Category / Level</th><th>Schedule</th><th>Fee</th><th style="min-width:170px">Seats</th><th>Status</th><th class="text-right">Actions</th></tr></thead>
+    <tbody>
+    {% for c in courses %}
+      <tr>
+        <td><a class="cell-title" href="{{ url_for('courses.course_detail', course_id=c.course_id) }}">{{ c.title }}</a><div class="cell-sub"><span class="mono">{{ c.course_code }}</span> &middot; {{ c.instructor_name }}</div></td>
+        <td>{{ c.category.name }}<div class="cell-sub">{{ c.level }} &middot; {{ c.duration_weeks }} wks</div></td>
+        <td>{{ c.start_date|date }}<div class="cell-sub">to {{ c.end_date|date }}</div></td>
+        <td>{{ c.fee|currency }}</td>
+        <td><div class="meter-label"><span><strong>{{ c.available_seats }}</strong> free</span><span>{{ c.booked_seats }}/{{ c.max_seats }}</span></div>{{ seat_meter(c, show_label=False) }}</td>
+        <td>{{ status_badge(c.status) }}</td>
+        <td><div class="actions">
+          <a class="btn btn-secondary btn-sm" href="{{ url_for('admin.reservations', course=c.course_id) }}" title="Reservations">{{ icon('ticket', 'icon-sm') }}</a>
+          <a class="btn btn-soft btn-sm" href="{{ url_for('admin.course_edit', course_id=c.course_id) }}">{{ icon('edit', 'icon-sm') }} Edit</a>
+          <form method="post" action="{{ url_for('admin.course_delete', course_id=c.course_id) }}" class="inline-form"
+                data-confirm="Permanently delete '{{ c.title }}' ({{ c.course_code }})? Courses with active reservations cannot be deleted."
+                data-confirm-title="Delete course?" data-confirm-ok="Delete course" data-confirm-tone="danger">
+            {{ csrf_field() }}<button class="btn btn-danger-soft btn-sm" type="submit" title="Delete">{{ icon('trash', 'icon-sm') }}</button>
+          </form>
+        </div></td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table></div>
+  {% else %}
+    {{ empty_state('No courses found', 'Adjust the search or add a new course.', 'book', url_for('admin.course_new'), 'Add course') }}
+  {% endif %}
+  <div class="card-foot text-sm text-muted">{{ courses|length }} course{{ '' if courses|length == 1 else 's' }} shown</div>
+</div>
+{% endblock %}

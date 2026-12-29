@@ -1,0 +1,36 @@
+﻿============================= test session starts =============================
+platform win32 -- Python 3.11.9, pytest-9.2.0, pluggy-1.7.0
+rootdir: C:\Users\Anjali\softwear engineering\online-course-reservation-system
+configfile: pytest.ini
+plugins: cov-7.1.0
+collected 91 items
+
+tests\whitebox\test_whitebox.py .............................            [ 31%]
+tests\blackbox\test_blackbox.py ........................................ [ 75%]
+.\venv\Scripts\python.exe : C:\Users\Anjali\softwear 
+engineering\online-course-reservation-system\venv\Lib\site-packages\coverage\inorout.py:558: CoverageWarning: Module 
+backend/app/models.py was never imported. (module-not-imported); see 
+https://coverage.readthedocs.io/en/7.17.0/messages.html#warning-module-not-imported
+At line:1 char:366
++ ... xt -Tail 8; .\venv\Scripts\python.exe -m pytest tests/whitebox tests/ ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (C:\Users\Anjali...le-not-imported:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+  self.warn(f"Module {pkg} was never imported.", slug="module-not-imported")
+......................                                                   [100%]
+
+=============================== tests coverage ================================
+_______________ coverage: platform win32, python 3.11.9-final-0 _______________
+
+Name                                          Stmts   Miss Branch BrPart  Cover   Missing
+-----------------------------------------------------------------------------------------
+backend\app\services\__init__.py                 17      0      0      0   100%
+backend\app\services\auth_service.py             63     38     22      5    35%   22, 26-38, 45, 49, 51, 58-66, 70-76, 80-88
+backend\app\services\course_service.py           78     42     30      4    43%   33, 67, 69-70, 72, 77, 84-88, 92-104, 108-123, 128-134
+backend\app\services\report_service.py           27     11      2      0    62%   12-20, 56-57, 61, 66-70
+backend\app\services\reservation_service.py      89     10     32      4    85%   113, 139, 144, 153, 160-165
+backend\app\services\validators.py              128     16     58     14    84%   29, 80, 86, 89-90, 111, 116, 121, 126, 131, 136, 150, 157, 164, 166, 173
+-----------------------------------------------------------------------------------------
+TOTAL                                           402    117    144     27    68%
+======================= 91 passed in 123.36s (0:02:03) ========================

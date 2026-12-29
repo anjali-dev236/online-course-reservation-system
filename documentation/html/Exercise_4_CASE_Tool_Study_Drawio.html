@@ -1,0 +1,389 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Exercise 4: Study and Usage of a Design-Phase CASE Tool: Draw.io (diagrams.net)</title><style>
+@page { size: A4; margin: 18mm 16mm 20mm 16mm; }
+:root { --ink:#101828; --muted:#475467; --line:#d0d5dd; --brand:#2547d0; --soft:#eef2ff; }
+* { box-sizing: border-box; }
+body { font-family: "Segoe UI", "Calibri", Arial, sans-serif; color: var(--ink); font-size: 10.5pt;
+       line-height: 1.55; max-width: 980px; margin: 0 auto; padding: 24px 28px 60px; background: #fff; }
+h1 { font-size: 21pt; color: var(--brand); border-bottom: 3px solid var(--brand); padding-bottom: 6px; margin: 0 0 14px; }
+h2 { font-size: 15pt; color: #1e3a8a; margin: 26px 0 10px; border-bottom: 1px solid var(--line); padding-bottom: 4px; }
+h3 { font-size: 12.5pt; margin: 20px 0 8px; color: #1f2937; }
+h4 { font-size: 11pt; margin: 16px 0 6px; }
+p { margin: 0 0 9px; text-align: justify; }
+a { color: var(--brand); }
+table { border-collapse: collapse; width: 100%; margin: 10px 0 16px; font-size: 9.2pt; page-break-inside: auto; }
+tr { page-break-inside: avoid; }
+th { background: var(--soft); color: #1e3a8a; text-align: left; font-weight: 700; }
+th, td { border: 1px solid var(--line); padding: 5px 7px; vertical-align: top; }
+tbody tr:nth-child(even) td { background: #fafbff; }
+code { font-family: Consolas, "Courier New", monospace; font-size: 9pt; background: #f2f4f7; padding: 1px 4px; border-radius: 3px; }
+pre { background: #0f172a; color: #e2e8f0; padding: 12px 14px; border-radius: 6px; overflow-x: auto; font-size: 8.6pt;
+      line-height: 1.45; page-break-inside: avoid; }
+pre code { background: none; color: inherit; padding: 0; font-size: inherit; }
+blockquote { margin: 10px 0; padding: 8px 14px; border-left: 4px solid var(--brand); background: var(--soft); color: #1f2937; }
+img { max-width: 100%; height: auto; display: block; margin: 10px auto 4px; border: 1px solid #e4e7ec; border-radius: 4px;
+      page-break-inside: avoid; }
+p > img + em, p > em:only-child { display: block; }
+p:has(> img) { text-align: center; page-break-inside: avoid; }
+em { color: var(--muted); }
+hr { border: 0; border-top: 1px solid var(--line); margin: 22px 0; }
+ul, ol { margin: 0 0 10px 20px; padding: 0; }
+li { margin: 2px 0; }
+.doc-break { page-break-before: always; }
+.cover { height: 250mm; display: flex; flex-direction: column; justify-content: center; text-align: center; page-break-after: always; }
+.cover .badge { display: inline-block; margin: 0 auto 18px; background: var(--brand); color: #fff; padding: 6px 16px; border-radius: 99px; font-weight: 700; letter-spacing: .05em; font-size: 10pt; }
+.cover h1 { border: 0; font-size: 30pt; margin-bottom: 6px; }
+.cover .sub { font-size: 14pt; color: var(--muted); margin-bottom: 36px; }
+.cover table { width: 70%; margin: 0 auto; font-size: 11pt; }
+.toc { page-break-after: always; }
+.toc ol { font-size: 12pt; line-height: 2; }
+nav.top { font-size: 9.5pt; margin-bottom: 14px; color: var(--muted); }
+@media print { nav.top { display: none; } body { padding: 0; max-width: none; } }
+</style></head><body><nav class="top"><a href="index.html">&larr; Contents</a></nav><h1>Exercise 4: Study and Usage of a Design-Phase CASE Tool: Draw.io (diagrams.net)</h1>
+<p><strong>Project:</strong> Online Course Reservation System (EduReserve)</p>
+<p><strong>Aim:</strong> To study the concept and classification of CASE tools and to learn the features and usage of <strong>Draw.io (diagrams.net)</strong> as a design-phase CASE tool for creating UML diagrams, ER diagrams, DFDs, flowcharts and system architecture diagrams.</p>
+<hr />
+<h2>1. Introduction to CASE Tools</h2>
+<p>Software engineering produces many models before code is written: requirement models, data-flow models, object models, database models and architecture models. Drawing and maintaining these models by hand is slow, inconsistent and hard to change. <strong>Computer-Aided Software Engineering (CASE)</strong> tools provide automated support for these activities, so engineers can create, check, store, share and revise models quickly and consistently.</p>
+<h2>2. Meaning of CASE Tools</h2>
+<p><strong>CASE</strong> stands for <strong>Computer-Aided Software Engineering</strong>. A CASE tool is a software application that supports one or more software-development activities (planning, analysis, design, coding, testing, documentation, configuration management or maintenance) by automating them or by giving them a structured, graphical environment.</p>
+<blockquote>
+<p><em>A CASE tool is a software package that helps software engineers analyse, design, implement, test and maintain software by automating tasks and enforcing standard notations and methods.</em></p>
+</blockquote>
+<p><strong>Components of a CASE environment:</strong></p>
+<table>
+<thead>
+<tr>
+<th>Component</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Central repository / data dictionary</td>
+<td>Stores the models, their elements and relationships</td>
+</tr>
+<tr>
+<td>Diagramming tools</td>
+<td>Create DFDs, UML, ER and other diagrams using standard notation</td>
+</tr>
+<tr>
+<td>Report generators</td>
+<td>Produce documentation from the models</td>
+</tr>
+<tr>
+<td>Analysis and consistency checkers</td>
+<td>Detect errors and inconsistencies in the models</td>
+</tr>
+<tr>
+<td>Code generators / reverse engineering</td>
+<td>Convert models to code or code back to models</td>
+</tr>
+<tr>
+<td>Configuration / project management</td>
+<td>Track versions, changes, schedules and resources</td>
+</tr>
+</tbody>
+</table>
+<h2>3. Classification of CASE Tools</h2>
+<h3>3.1 By life-cycle phase supported</h3>
+<table>
+<thead>
+<tr>
+<th>Class</th>
+<th>Phases</th>
+<th>Purpose</th>
+<th>Examples</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Upper CASE</strong> (front-end)</td>
+<td>Planning, requirements analysis, design</td>
+<td>Models, diagrams, specifications</td>
+<td>Draw.io, StarUML, Visual Paradigm, Lucidchart, Enterprise Architect</td>
+</tr>
+<tr>
+<td><strong>Lower CASE</strong> (back-end)</td>
+<td>Implementation, testing, maintenance</td>
+<td>Code generation, debugging, testing, version control</td>
+<td>VS Code, PyCharm, Pytest, Selenium/Playwright, Git</td>
+</tr>
+<tr>
+<td><strong>Integrated CASE (I-CASE)</strong></td>
+<td>Whole life-cycle</td>
+<td>Upper + lower CASE with a shared repository</td>
+<td>IBM Rational suite, Visual Paradigm Enterprise</td>
+</tr>
+</tbody>
+</table>
+<h3>3.2 By function</h3>
+<table>
+<thead>
+<tr>
+<th>Category</th>
+<th>Examples</th>
+<th>Use in EduReserve</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Diagramming / modelling tools</td>
+<td>Draw.io, StarUML</td>
+<td>All UML, DFD and ER diagrams (Exercise 5)</td>
+</tr>
+<tr>
+<td>Database design tools</td>
+<td>MySQL Workbench, dbdiagram.io</td>
+<td>Physical schema checks, SQL execution</td>
+</tr>
+<tr>
+<td>Documentation tools</td>
+<td>Markdown, MS Word</td>
+<td>Practical file</td>
+</tr>
+<tr>
+<td>Project management tools</td>
+<td>MS Project, GanttProject, Jira</td>
+<td>Phase planning, risk tracking</td>
+</tr>
+<tr>
+<td>Configuration management tools</td>
+<td>Git, GitHub</td>
+<td>Version control (Exercise 3A)</td>
+</tr>
+<tr>
+<td>Testing tools</td>
+<td>Pytest, coverage.py, Playwright</td>
+<td>Unit, integration and E2E tests (Exercises 6–8)</td>
+</tr>
+<tr>
+<td>Programming / IDE tools</td>
+<td>VS Code</td>
+<td>Implementation</td>
+</tr>
+<tr>
+<td>Prototyping / UI tools</td>
+<td>Figma, Draw.io wireframes</td>
+<td>Screen layouts</td>
+</tr>
+</tbody>
+</table>
+<h3>3.3 By scope of integration</h3>
+<ul>
+<li><strong>Tools:</strong> support a single task (e.g. a diagram editor).</li>
+<li><strong>Workbenches:</strong> integrate several tools for one phase (e.g. an analysis-and-design workbench).</li>
+<li><strong>Environments:</strong> support the whole process with a shared repository (I-CASE).</li>
+</ul>
+<h2>4. Introduction to Draw.io (diagrams.net)</h2>
+<p><strong>Draw.io</strong>, now branded <strong>diagrams.net</strong>, is a free, open-source, browser-based and desktop diagramming application developed by JGraph Ltd. It is built on the <em>mxGraph</em> JavaScript library. Diagrams are saved as XML (<code>.drawio</code> files) that can be stored locally, in Git or in cloud storage (Google Drive, OneDrive, GitHub, GitLab, Dropbox).</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Detail</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Developer</td>
+<td>JGraph Ltd.</td>
+</tr>
+<tr>
+<td>Licence</td>
+<td>Apache 2.0 (open source); free to use</td>
+</tr>
+<tr>
+<td>Platforms</td>
+<td>Web (app.diagrams.net), Windows, macOS, Linux desktop apps, VS Code extension, Confluence/Jira plug-ins</td>
+</tr>
+<tr>
+<td>File format</td>
+<td><code>.drawio</code> / <code>.xml</code> (mxGraph XML, optionally compressed); export to PNG, JPEG, SVG, PDF, HTML, VSDX</td>
+</tr>
+<tr>
+<td>Category</td>
+<td>Upper-CASE diagramming / modelling tool</td>
+</tr>
+</tbody>
+</table>
+<h2>5. Features of Draw.io</h2>
+<ol>
+<li><strong>Large shape libraries:</strong> UML (class, use case, sequence, activity, state, component, deployment), Entity Relation, Flowchart, BPMN, network, AWS/Azure/GCP architecture, mock-ups and more.</li>
+<li><strong>Drag-and-drop editing</strong> with snapping, grid, guides, alignment, distribution and automatic layouts (tree, organic, horizontal flow).</li>
+<li><strong>Smart connectors</strong> that stay attached when shapes move; straight, orthogonal, curved and entity-relation edge styles; UML arrowheads (inheritance, composition, aggregation, dependency).</li>
+<li><strong>Text and HTML labels</strong>, rich formatting and per-shape styles (fill, stroke, font, shadow, opacity).</li>
+<li><strong>Layers, multiple pages</strong> (tabs) per file, grouping, containers and swimlanes.</li>
+<li><strong>Import / export:</strong> PNG, SVG, PDF, VSDX, HTML, XML; import from Visio, Gliffy and Lucidchart; <strong>Arrange → Insert → Advanced → SQL / CSV / PlantUML / Mermaid</strong> to generate diagrams from text.</li>
+<li><strong>Storage integration</strong> with Google Drive, OneDrive, GitHub and local device. Works <strong>offline</strong> in the desktop app.</li>
+<li><strong>Collaboration:</strong> real-time co-editing (cloud storage), comments, revision history.</li>
+<li><strong>Privacy:</strong> diagrams are processed in the browser; no account is required.</li>
+<li><strong>Editable XML source</strong> that can be generated or version-controlled (used in this project, see §9.6).</li>
+</ol>
+<h2>6. Advantages</h2>
+<table>
+<thead>
+<tr>
+<th>Advantage</th>
+<th>Explanation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Free and open source</td>
+<td>No licence cost, which suits academic projects (economic feasibility)</td>
+</tr>
+<tr>
+<td>No installation needed</td>
+<td>Runs in any browser; desktop app available for offline exam halls</td>
+</tr>
+<tr>
+<td>Standard notation</td>
+<td>Built-in UML 2.x, Chen/Crow's-foot ER, Yourdon/Gane-Sarson DFD shapes</td>
+</tr>
+<tr>
+<td>Easy to learn</td>
+<td>Familiar drag-and-drop interface</td>
+</tr>
+<tr>
+<td>High-quality export</td>
+<td>Vector SVG/PDF for documentation without loss of quality</td>
+</tr>
+<tr>
+<td>Version-control friendly</td>
+<td>Text-based XML can be committed to Git and compared</td>
+</tr>
+<tr>
+<td>Cross-platform</td>
+<td>Windows, Linux, macOS, web</td>
+</tr>
+<tr>
+<td>Integration</td>
+<td>VS Code extension lets diagrams live next to source code</td>
+</tr>
+</tbody>
+</table>
+<h2>7. Limitations</h2>
+<table>
+<thead>
+<tr>
+<th>Limitation</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Pure diagramming tool, no semantic model</td>
+<td>It does not check UML rules (for example, it allows an arrow between two use cases without a stereotype)</td>
+</tr>
+<tr>
+<td>No code generation or round-trip engineering</td>
+<td>Classes must be implemented manually; changes in code are not reflected automatically</td>
+</tr>
+<tr>
+<td>No simulation or validation</td>
+<td>Sequence or activity diagrams cannot be executed</td>
+</tr>
+<tr>
+<td>Manual consistency</td>
+<td>The same entity drawn in several diagrams must be kept consistent by the designer</td>
+</tr>
+<tr>
+<td>Large diagrams</td>
+<td>Performance and readability drop with hundreds of shapes</td>
+</tr>
+<tr>
+<td>Real-time collaboration</td>
+<td>Requires cloud storage; offline desktop files are single-user</td>
+</tr>
+</tbody>
+</table>
+<h2>8. Applications in Software Engineering</h2>
+<ul>
+<li><strong>Requirements analysis:</strong> context diagrams, DFDs, use case diagrams.</li>
+<li><strong>System design:</strong> architecture, component and deployment diagrams.</li>
+<li><strong>Object-oriented design:</strong> class, sequence, activity and state machine diagrams.</li>
+<li><strong>Database design:</strong> ER diagrams and physical schema diagrams.</li>
+<li><strong>Process modelling:</strong> flowcharts, BPMN, swimlane diagrams.</li>
+<li><strong>Project management:</strong> Gantt-like timelines, Git branching diagrams, organisational charts.</li>
+<li><strong>UI design:</strong> wireframes and mock-ups.</li>
+<li><strong>Testing:</strong> control-flow graphs for white-box testing, state-transition diagrams for black-box testing.</li>
+<li><strong>Documentation:</strong> embedding exported diagrams into SRS/SDD documents.</li>
+</ul>
+<h2>9. How Draw.io Supports the Design Phase</h2>
+<p>The design phase turns the SRS into a blueprint. Draw.io supports this as follows:</p>
+<ol>
+<li><strong>Visual modelling:</strong> abstract requirements become concrete diagrams that stakeholders can review.</li>
+<li><strong>Multiple views:</strong> the functional view (use case, DFD), structural view (class, ER, schema), behavioural view (sequence, activity, state) and architectural view, all kept as pages of a single tool.</li>
+<li><strong>Communication:</strong> exported figures go straight into the SRS and SDD.</li>
+<li><strong>Iteration:</strong> changing a diagram is quick, which encourages refinement during design reviews.</li>
+<li><strong>Traceability:</strong> diagram element names match the requirement IDs, table names and class names used in the code.</li>
+<li><strong>Version control:</strong> <code>.drawio</code> files are configuration items (CI-DGM-01..15) managed in Git.</li>
+</ol>
+<h3>9.1 How Draw.io is used for UML diagrams</h3>
+<p><em>Shape library → <strong>UML</strong> (and <strong>UML 2.5</strong>).</em></p>
+<ul>
+<li><strong>Use case diagram:</strong> <em>Actor</em> shapes for Student/Administrator/Visitor, <em>Ellipse</em> (use case) shapes, a <em>Container</em> rectangle as the system boundary, dashed open-arrow connectors labelled <code>«include»</code> / <code>«extend»</code>, and a hollow-triangle connector for actor generalisation.</li>
+<li><strong>Class diagram:</strong> the <em>Class</em> shape (three compartments: name, attributes, operations), <em>Interface</em> and <em>Enumeration</em>. Connectors use <em>Association</em>, <em>Aggregation</em> (hollow diamond), <em>Composition</em> (filled diamond), <em>Generalisation</em> (hollow triangle) and <em>Dependency</em> (dashed arrow), with multiplicities (<code>1</code>, <code>0..*</code>) as edge labels.</li>
+<li><strong>Sequence diagram:</strong> the <em>Lifeline</em> shape (participant box + dashed line), <em>Activation</em> bars, solid arrows for synchronous messages, dashed arrows for returns, and the <em>Frame</em> shape labelled <code>alt</code> / <code>loop</code> for combined fragments.</li>
+<li><strong>Activity diagram:</strong> <em>Initial</em> (filled circle), <em>Action</em> (rounded rectangle), <em>Decision/Merge</em> (diamond), <em>Fork/Join</em> (bar) and <em>Final</em> (bullseye) nodes, with guards <code>[yes]</code> / <code>[no]</code> on edges.</li>
+<li><strong>State machine diagram:</strong> <em>State</em> shapes (rounded rectangle), initial and final pseudo-states, transitions labelled <code>event [guard] / action</code>.</li>
+</ul>
+<h3>9.2 How Draw.io is used for ER diagrams</h3>
+<p><em>Shape library → <strong>Entity Relation</strong>.</em></p>
+<ul>
+<li><strong>Chen notation:</strong> <em>Entity</em> (rectangle), <em>Weak entity</em> (double rectangle), <em>Relationship</em> (diamond), <em>Attribute</em> (ellipse; key attributes underlined using <em>Format → Text → Underline</em>), with cardinalities <code>1</code>, <code>N</code>, <code>M</code> as edge labels.</li>
+<li><strong>Crow's-foot / physical design:</strong> the <em>Table</em> shape (header + rows), <em>ER</em> edge styles with <em>ERmandOne</em>, <em>ERmany</em> and <em>ERzeroToMany</em> arrowheads.</li>
+<li><strong>Generate from SQL:</strong> <em>Arrange → Insert → Advanced → SQL</em> pastes <code>CREATE TABLE</code> statements (e.g. from <code>database/schema.sql</code>) and generates table shapes automatically.</li>
+</ul>
+<h3>9.3 How Draw.io is used for DFDs</h3>
+<p><em>Shape libraries → <strong>General / Flowchart</strong>, or search "data flow".</em></p>
+<ul>
+<li><strong>Yourdon–DeMarco notation:</strong> <em>Process</em> = circle, <em>External entity</em> = rectangle, <em>Data store</em> = open-ended rectangle (two parallel lines), <em>Data flow</em> = labelled arrow.</li>
+<li><strong>Gane–Sarson notation:</strong> rounded rectangle for process, open-ended rectangle with an ID compartment for the store (used in this project: <code>D1 | Students</code>).</li>
+<li>Levelling: one <strong>page per level</strong> (Level 0 context, Level 1, Level 2) in the same file, with consistent process numbering (0.0 → 1.0…7.0 → 3.1…3.6).</li>
+</ul>
+<h3>9.4 How Draw.io is used for flowcharts</h3>
+<p><em>Shape library → <strong>Flowchart</strong>:</em> Terminator (start/end), Process (rectangle), Decision (diamond), Input/Output (parallelogram), Predefined process, Document and Connector. <em>Arrange → Layout → Vertical Flow</em> arranges them automatically. A <strong>control flow graph</strong> (CFG) for white-box testing is drawn the same way using circles for nodes (Figure 13).</p>
+<h3>9.5 How Draw.io is used for system architecture diagrams</h3>
+<p><em>Shape libraries → <strong>General, Networking, Cloud (AWS / Azure / GCP)</strong>:</em> containers (rounded rectangles) for tiers, a <em>Cylinder</em> for the database, <em>Note</em> shapes for configuration, and connectors labelled with protocols (HTTP, JSON, TCP 3306). Group related components with <em>Arrange → Group</em> and use <em>Layers</em> to show or hide details.</p>
+<h3>9.6 Draw.io in this project</h3>
+<p>All 15 project diagrams are stored as editable files in <code>diagrams/drawio/</code>. To keep diagrams <strong>consistent with the code</strong>, they are described once in a small Python script (<code>diagrams/src/</code>). The script writes standard Draw.io XML and also exports SVG/PNG for the documents, the same way Draw.io's own <em>Arrange → Insert → Advanced</em> feature builds diagrams from text. Every file was opened and checked in the real Draw.io editor (screenshots below), where it can be edited freely.</p>
+<p><img alt="Use case diagram open in Draw.io" src="../../screenshots/drawio/drawio_editor_05_use_case_diagram.png" /></p>
+<p><em>Figure 4.1: <code>05_use_case_diagram.drawio</code> opened in the Draw.io editor (app.diagrams.net). Note the UML shape library on the left and the page tab name at the bottom.</em></p>
+<p><img alt="ER diagram open in Draw.io" src="../../screenshots/drawio/drawio_editor_09_er_diagram.png" /></p>
+<p><em>Figure 4.2: <code>09_er_diagram.drawio</code> opened in Draw.io. Every entity, attribute and relationship is an editable shape.</em></p>
+<h2>10. Steps to Create Diagrams in Draw.io</h2>
+<p><strong>General procedure</strong></p>
+<ol>
+<li>Open <strong>https://app.diagrams.net</strong> (or the desktop app) → choose where to save (<em>Device</em>, Google Drive, GitHub…).</li>
+<li><em>Create New Diagram</em> → choose a <strong>blank diagram</strong> or a template (e.g. <em>UML</em>, <em>Entity Relation</em>) → name it, for example <code>05_use_case_diagram.drawio</code> → <strong>Create</strong>.</li>
+<li>In the left panel click <strong>+ More Shapes</strong> and enable the libraries you need: <em>UML</em>, <em>Entity Relation</em>, <em>Flowchart</em>, <em>Networking</em>.</li>
+<li><strong>Drag shapes</strong> onto the canvas. Double-click a shape to type its label.</li>
+<li><strong>Connect shapes:</strong> hover over a shape, drag from a blue connection arrow to the target shape. Select the connector and set the arrow style in <em>Format → Style</em> (line, arrowheads, dashed).</li>
+<li><strong>Label connectors:</strong> double-click a connector to add text (e.g. <code>«include»</code>, <code>1</code>, <code>N</code>, <code>reservation request</code>).</li>
+<li><strong>Format:</strong> use the right-hand <em>Format</em> panel for fill colour, line colour, font, underline (key attributes), and alignment. Use <em>Arrange → Align / Distribute</em> for neat spacing.</li>
+<li><strong>Organise:</strong> add one <strong>page</strong> per diagram level (right-click the page tab → <em>Insert page</em>) and use <em>Layers</em> for optional detail.</li>
+<li><strong>Save</strong> (Ctrl + S) as <code>.drawio</code> and commit it to Git.</li>
+<li><strong>Export</strong> for documents: <em>File → Export as → PNG / SVG / PDF</em>. Choose <em>Border width 10</em>, <em>Transparent background</em> off, and <em>Include a copy of my diagram</em> if the PNG should remain editable.</li>
+</ol>
+<p><strong>Example: creating the use case diagram for EduReserve</strong></p>
+<ol>
+<li>Insert a large rounded rectangle titled <em>Online Course Reservation System</em> (system boundary).</li>
+<li>Drag three <em>Actor</em> shapes outside the boundary: <em>Visitor</em>, <em>Student</em> (left) and <em>Administrator</em> (right).</li>
+<li>Drag <em>Use case</em> ellipses inside the boundary: Register Account, Browse Courses, Reserve Course, Cancel Reservation, Manage Courses, and so on.</li>
+<li>Connect actors to use cases with plain <em>Association</em> lines.</li>
+<li>Connect <em>Reserve Course</em> → <em>Check Seat Availability</em> with a dashed open arrow labelled <code>«include»</code>, and <em>Search &amp; Filter</em> → <em>Browse Courses</em> with <code>«extend»</code>.</li>
+<li>Connect <em>Student</em> → <em>Visitor</em> with a <em>Generalisation</em> arrow (hollow triangle).</li>
+<li>Align, save and export as SVG.</li>
+</ol>
+<h2>11. Importance of UML and System Design</h2>
+<ul>
+<li><strong>Common language:</strong> UML is an ISO-standard (ISO/IEC 19501) notation understood by analysts, developers, testers and clients.</li>
+<li><strong>Abstraction:</strong> diagrams hide implementation detail and expose structure and behaviour, which helps the team reason about complex rules such as seat locking.</li>
+<li><strong>Early defect detection:</strong> design reviews of diagrams find missing requirements (e.g. "what happens to the seat when an admin rejects a confirmed booking?") before coding, when fixes are cheap.</li>
+<li><strong>Blueprint for implementation:</strong> the class diagram maps directly onto <code>models.py</code>, the ER diagram onto <code>schema.sql</code>, the sequence diagram onto <code>reserve_course()</code>, and the state machine onto the status checks.</li>
+<li><strong>Basis for testing:</strong> use cases → system test scenarios; state diagrams → state-transition tests; CFGs → path coverage (Exercise 7).</li>
+<li><strong>Documentation and maintenance:</strong> new developers understand the system quickly from its diagrams.</li>
+</ul>
+<h2>12. Conclusion</h2>
+<p>CASE tools improve the productivity, quality and consistency of software engineering work. Draw.io is a free, cross-platform upper-CASE diagramming tool with rich standard shape libraries, an open XML format and excellent export options, which makes it well suited to the design phase of an academic project. Its main limitation is the lack of semantic checking and code generation, so designers must keep diagrams consistent with each other and with the code. This project does that by generating the diagrams from a single description and checking them against the implementation. Exercise 5 applies Draw.io to produce the complete design of the Online Course Reservation System.</p></body></html>

@@ -1,0 +1,31 @@
+{% extends "admin/layout.html" %}
+{% from "macros.html" import icon, status_badge %}
+{% block title %}{{ student.full_name }}{% endblock %}
+{% block admin_content %}
+<a href="{{ url_for('admin.students') }}" class="text-sm">{{ icon('arrow-left', 'icon-sm') }} Back to students</a>
+<div class="split mt-2">
+  <div class="card">
+    <div class="card-head"><div><h3>Reservation history</h3><p>{{ reservations|length }} reservation(s)</p></div></div>
+    <div class="table-wrap"><table class="table">
+      <thead><tr><th>Reservation ID</th><th>Course</th><th>Reserved</th><th>Amount</th><th>Status</th></tr></thead>
+      <tbody>
+      {% for r in reservations %}
+        <tr><td class="mono fw-bold">{{ r.reservation_code }}</td><td class="cell-title">{{ r.course.title }}<div class="cell-sub">{{ r.course.course_code }}</div></td>
+          <td>{{ r.reserved_at|datetime }}</td><td>{{ r.amount|currency }}</td><td>{{ status_badge(r.status) }}</td></tr>
+      {% else %}<tr><td colspan="5" class="text-muted">No reservations.</td></tr>{% endfor %}
+      </tbody>
+    </table></div>
+  </div>
+  <aside class="card"><div class="card-body" style="text-align:center">
+    <div class="avatar avatar-lg" style="margin:0 auto 12px">{{ student.initials }}</div>
+    <h3 class="mb-0">{{ student.full_name }}</h3><p class="text-muted text-sm">{{ student.email }}</p>
+    <ul class="facts" style="text-align:left">
+      <li><span>Student ID</span><strong>#{{ student.student_id }}</strong></li>
+      <li><span>Phone</span><strong>{{ student.phone or '—' }}</strong></li>
+      <li><span>Registered</span><strong>{{ student.created_at|date }}</strong></li>
+      <li><span>Last login</span><strong>{{ student.last_login|datetime if student.last_login else 'Never' }}</strong></li>
+      <li><span>Account</span><strong>{{ 'Active' if student.is_active else 'Deactivated' }}</strong></li>
+    </ul>
+  </div></aside>
+</div>
+{% endblock %}

@@ -1,0 +1,40 @@
+{% extends "admin/layout.html" %}
+{% from "macros.html" import icon, csrf_field, empty_state %}
+{% block title %}Student management{% endblock %}
+{% block admin_content %}
+<div class="page-head-row mb-3">
+  <div><h1 class="mb-0">Student management</h1><p class="text-muted mb-0">All registered students and their reservation activity.</p></div>
+</div>
+<div class="card">
+  <form class="card-head" method="get">
+    <div class="input-icon" style="flex:1; max-width:420px">{{ icon('search') }}<input class="input" name="q" value="{{ q }}" placeholder="Search by name or email"></div>
+    <button class="btn btn-secondary" type="submit">Search</button>
+  </form>
+  {% if students %}
+  <div class="table-wrap"><table class="table">
+    <thead><tr><th>Student</th><th>Phone</th><th>Registered</th><th>Last login</th><th>Reservations</th><th>Account</th><th class="text-right">Actions</th></tr></thead>
+    <tbody>
+    {% for s in students %}
+      <tr>
+        <td><div class="row"><span class="avatar">{{ s.initials }}</span><div><div class="cell-title">{{ s.full_name }}</div><div class="cell-sub">{{ s.email }}</div></div></div></td>
+        <td>{{ s.phone or '—' }}</td>
+        <td>{{ s.created_at|date }}</td>
+        <td>{{ s.last_login|datetime if s.last_login else 'Never' }}</td>
+        <td><strong>{{ s.active_reservation_count }}</strong> active <span class="cell-sub">/ {{ s.reservations.count() }} total</span></td>
+        <td>{% if s.is_active %}<span class="badge badge-success">Active</span>{% else %}<span class="badge badge-muted">Deactivated</span>{% endif %}</td>
+        <td><div class="actions">
+          <a class="btn btn-soft btn-sm" href="{{ url_for('admin.student_detail', student_id=s.student_id) }}">{{ icon('eye', 'icon-sm') }} View</a>
+          <form method="post" action="{{ url_for('admin.student_toggle', student_id=s.student_id) }}" class="inline-form"
+                data-confirm="{{ 'Deactivate' if s.is_active else 'Re-activate' }} the account of {{ s.full_name }}?{{ ' They will no longer be able to log in.' if s.is_active }}"
+                data-confirm-title="{{ 'Deactivate account?' if s.is_active else 'Activate account?' }}" data-confirm-tone="{{ 'danger' if s.is_active }}">
+            {{ csrf_field() }}<button class="btn {{ 'btn-danger-soft' if s.is_active else 'btn-secondary' }} btn-sm" type="submit">{{ 'Deactivate' if s.is_active else 'Activate' }}</button>
+          </form>
+        </div></td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table></div>
+  {% else %}{{ empty_state('No students found', 'No registered student matches your search.', 'users') }}{% endif %}
+  <div class="card-foot text-sm text-muted">{{ students|length }} student{{ '' if students|length == 1 else 's' }}</div>
+</div>
+{% endblock %}

@@ -1,0 +1,885 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Exercise 3A: Software Configuration Management (SCM) Plan</title><style>
+@page { size: A4; margin: 18mm 16mm 20mm 16mm; }
+:root { --ink:#101828; --muted:#475467; --line:#d0d5dd; --brand:#2547d0; --soft:#eef2ff; }
+* { box-sizing: border-box; }
+body { font-family: "Segoe UI", "Calibri", Arial, sans-serif; color: var(--ink); font-size: 10.5pt;
+       line-height: 1.55; max-width: 980px; margin: 0 auto; padding: 24px 28px 60px; background: #fff; }
+h1 { font-size: 21pt; color: var(--brand); border-bottom: 3px solid var(--brand); padding-bottom: 6px; margin: 0 0 14px; }
+h2 { font-size: 15pt; color: #1e3a8a; margin: 26px 0 10px; border-bottom: 1px solid var(--line); padding-bottom: 4px; }
+h3 { font-size: 12.5pt; margin: 20px 0 8px; color: #1f2937; }
+h4 { font-size: 11pt; margin: 16px 0 6px; }
+p { margin: 0 0 9px; text-align: justify; }
+a { color: var(--brand); }
+table { border-collapse: collapse; width: 100%; margin: 10px 0 16px; font-size: 9.2pt; page-break-inside: auto; }
+tr { page-break-inside: avoid; }
+th { background: var(--soft); color: #1e3a8a; text-align: left; font-weight: 700; }
+th, td { border: 1px solid var(--line); padding: 5px 7px; vertical-align: top; }
+tbody tr:nth-child(even) td { background: #fafbff; }
+code { font-family: Consolas, "Courier New", monospace; font-size: 9pt; background: #f2f4f7; padding: 1px 4px; border-radius: 3px; }
+pre { background: #0f172a; color: #e2e8f0; padding: 12px 14px; border-radius: 6px; overflow-x: auto; font-size: 8.6pt;
+      line-height: 1.45; page-break-inside: avoid; }
+pre code { background: none; color: inherit; padding: 0; font-size: inherit; }
+blockquote { margin: 10px 0; padding: 8px 14px; border-left: 4px solid var(--brand); background: var(--soft); color: #1f2937; }
+img { max-width: 100%; height: auto; display: block; margin: 10px auto 4px; border: 1px solid #e4e7ec; border-radius: 4px;
+      page-break-inside: avoid; }
+p > img + em, p > em:only-child { display: block; }
+p:has(> img) { text-align: center; page-break-inside: avoid; }
+em { color: var(--muted); }
+hr { border: 0; border-top: 1px solid var(--line); margin: 22px 0; }
+ul, ol { margin: 0 0 10px 20px; padding: 0; }
+li { margin: 2px 0; }
+.doc-break { page-break-before: always; }
+.cover { height: 250mm; display: flex; flex-direction: column; justify-content: center; text-align: center; page-break-after: always; }
+.cover .badge { display: inline-block; margin: 0 auto 18px; background: var(--brand); color: #fff; padding: 6px 16px; border-radius: 99px; font-weight: 700; letter-spacing: .05em; font-size: 10pt; }
+.cover h1 { border: 0; font-size: 30pt; margin-bottom: 6px; }
+.cover .sub { font-size: 14pt; color: var(--muted); margin-bottom: 36px; }
+.cover table { width: 70%; margin: 0 auto; font-size: 11pt; }
+.toc { page-break-after: always; }
+.toc ol { font-size: 12pt; line-height: 2; }
+nav.top { font-size: 9.5pt; margin-bottom: 14px; color: var(--muted); }
+@media print { nav.top { display: none; } body { padding: 0; max-width: none; } }
+</style></head><body><nav class="top"><a href="index.html">&larr; Contents</a></nav><h1>Exercise 3A: Software Configuration Management (SCM) Plan</h1>
+<p><strong>Project:</strong> Online Course Reservation System (EduReserve)</p>
+<p><strong>Aim:</strong> To prepare the Software Configuration Management plan for the Online Course Reservation System, covering identification, version control, change control, status accounting, audits, backup, release management and the Git/GitHub workflow.</p>
+<hr />
+<h2>1. Introduction</h2>
+<p>Software Configuration Management (SCM) is the discipline of <strong>identifying, organising and controlling changes</strong> to the artefacts produced during the software life-cycle (source code, database scripts, documents, diagrams, tests and configuration) so that the product's integrity and traceability are maintained at every point in time.</p>
+<p>EduReserve is made up of several interdependent artefacts: Python back end, HTML/CSS/JS front end, MySQL scripts, Draw.io diagrams, test suites and eight practical documents. A change in one artefact, for example adding a column to <code>reservations</code>, requires matching changes in the ORM model, the SQL script, the ER diagram, the data dictionary and the tests. SCM keeps all of these synchronised.</p>
+<h2>2. Purpose of SCM</h2>
+<ul>
+<li>To know <strong>exactly which version</strong> of each artefact makes up any release (e.g. v1.0.0 demonstrated in the viva).</li>
+<li>To control changes so that <strong>only reviewed and tested changes</strong> enter the main code line.</li>
+<li>To allow <strong>reproduction</strong> of any earlier version (rollback after a faulty change).</li>
+<li>To keep a complete <strong>history</strong> (who changed what, when and why).</li>
+<li>To support <strong>parallel development</strong> of features without breaking the working system.</li>
+</ul>
+<h2>3. SCM Objectives</h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Objective</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>SCM-O1</td>
+<td>Uniquely identify every configuration item (CI) and its version.</td>
+</tr>
+<tr>
+<td>SCM-O2</td>
+<td>Keep all CIs under Git version control in one repository.</td>
+</tr>
+<tr>
+<td>SCM-O3</td>
+<td>Process every change through a defined change-request and review procedure.</td>
+</tr>
+<tr>
+<td>SCM-O4</td>
+<td>Record and report the status of every CI and change request.</td>
+</tr>
+<tr>
+<td>SCM-O5</td>
+<td>Verify through audits that releases contain the correct and complete CIs.</td>
+</tr>
+<tr>
+<td>SCM-O6</td>
+<td>Protect project assets with backups and a recovery procedure.</td>
+</tr>
+<tr>
+<td>SCM-O7</td>
+<td>Produce repeatable, tagged releases.</td>
+</tr>
+</tbody>
+</table>
+<h2>4. SCM Roles</h2>
+<table>
+<thead>
+<tr>
+<th>Role</th>
+<th>Responsibility</th>
+<th>Assigned to</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Configuration Manager</td>
+<td>Maintains the repository, branches, tags and CI register; runs audits</td>
+<td>Student developer</td>
+</tr>
+<tr>
+<td>Change Control Board (CCB)</td>
+<td>Approves or rejects change requests</td>
+<td>Student + project guide</td>
+</tr>
+<tr>
+<td>Developer</td>
+<td>Implements approved changes on feature branches</td>
+<td>Student developer</td>
+</tr>
+<tr>
+<td>Tester</td>
+<td>Runs the test suite; verifies fixes</td>
+<td>Student developer (tester role)</td>
+</tr>
+<tr>
+<td>Reviewer</td>
+<td>Reviews pull requests</td>
+<td>Project guide / peer</td>
+</tr>
+</tbody>
+</table>
+<h2>5. Configuration Identification</h2>
+<h3>5.1 Naming Convention</h3>
+<pre><code class="language-text">CI-&lt;TYPE&gt;-&lt;NN&gt;       TYPE ∈ { SRC (source), DB (database), DOC (document),
+                              DGM (diagram), TST (test), CFG (configuration), REL (release) }
+Version:  MAJOR.MINOR.PATCH   (Semantic Versioning)
+          MAJOR - incompatible change (e.g. DB schema redesign)
+          MINOR - new backward-compatible feature (e.g. CSV export)
+          PATCH - bug fix (e.g. seat-count correction)
+Git tags: v1.0.0, v1.0.1 …        Branches: feature/&lt;name&gt;, bugfix/&lt;id&gt;, release/&lt;x.y&gt;, hotfix/&lt;name&gt;
+</code></pre>
+<h3>5.2 Baselines</h3>
+<table>
+<thead>
+<tr>
+<th>Baseline</th>
+<th>Contents</th>
+<th>Milestone</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>BL-1 Requirements baseline</td>
+<td>CI-DOC-01, CI-DOC-02 (problem statement, SRS)</td>
+<td>End of analysis</td>
+</tr>
+<tr>
+<td>BL-2 Design baseline</td>
+<td>CI-DGM-01..15, design part of CI-DOC-02, CI-DB-01</td>
+<td>End of design</td>
+</tr>
+<tr>
+<td>BL-3 Code baseline</td>
+<td>All CI-SRC, CI-DB, CI-CFG</td>
+<td>Feature complete</td>
+</tr>
+<tr>
+<td>BL-4 Release baseline (v1.0.0)</td>
+<td>All CIs + test reports</td>
+<td>Viva / submission</td>
+</tr>
+</tbody>
+</table>
+<h2>6. Configuration Items</h2>
+<table>
+<thead>
+<tr>
+<th>CI ID</th>
+<th>Item name</th>
+<th>Description</th>
+<th>Version</th>
+<th>Owner</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CI-SRC-01</td>
+<td><code>backend/app/__init__.py</code></td>
+<td>Application factory, blueprint registration, error handlers, CLI</td>
+<td>1.0.0</td>
+<td>Developer</td>
+<td>Baselined</td>
+</tr>
+<tr>
+<td>CI-SRC-02</td>
+<td><code>backend/app/config.py</code></td>
+<td>Environment-based configuration classes</td>
+<td>1.0.0</td>
+<td>Developer</td>
+<td>Baselined</td>
+</tr>
+<tr>
+<td>CI-SRC-03</td>
+<td><code>backend/app/models.py</code></td>
+<td>ORM models: Category, Student, Admin, Course, Reservation</td>
+<td>1.0.0</td>
+<td>Developer</td>
+<td>Baselined</td>
+</tr>
+<tr>
+<td>CI-SRC-04</td>
+<td><code>backend/app/security.py</code></td>
+<td>Sessions, role decorators, CSRF, safe redirect</td>
+<td>1.0.0</td>
+<td>Developer</td>
+<td>Baselined</td>
+</tr>
+<tr>
+<td>CI-SRC-05</td>
+<td><code>backend/app/services/auth_service.py</code></td>
+<td>Registration and authentication logic</td>
+<td>1.0.0</td>
+<td>Developer</td>
+<td>Baselined</td>
+</tr>
+<tr>
+<td>CI-SRC-06</td>
+<td><code>backend/app/services/course_service.py</code></td>
+<td>Search, CRUD and status logic</td>
+<td>1.0.0</td>
+<td>Developer</td>
+<td>Baselined</td>
+</tr>
+<tr>
+<td>CI-SRC-07</td>
+<td><code>backend/app/services/reservation_service.py</code></td>
+<td>Atomic reserve, cancel, approve, reject</td>
+<td>1.0.0</td>
+<td>Developer</td>
+<td>Baselined</td>
+</tr>
+<tr>
+<td>CI-SRC-08</td>
+<td><code>backend/app/services/report_service.py</code></td>
+<td>Statistics and reports</td>
+<td>1.0.0</td>
+<td>Developer</td>
+<td>Baselined</td>
+</tr>
+<tr>
+<td>CI-SRC-09</td>
+<td><code>backend/app/services/validators.py</code></td>
+<td>Input-validation rules</td>
+<td>1.0.0</td>
+<td>Developer</td>
+<td>Baselined</td>
+</tr>
+<tr>
+<td>CI-SRC-10</td>
+<td><code>backend/app/routes/*.py</code></td>
+<td>Six blueprints (main, auth, courses, student, admin, api)</td>
+<td>1.0.0</td>
+<td>Developer</td>
+<td>Baselined</td>
+</tr>
+<tr>
+<td>CI-SRC-11</td>
+<td><code>frontend/templates/**</code></td>
+<td>21 Jinja2 templates</td>
+<td>1.0.0</td>
+<td>Developer / UI designer</td>
+<td>Baselined</td>
+</tr>
+<tr>
+<td>CI-SRC-12</td>
+<td><code>frontend/static/css/style.css</code></td>
+<td>Design system stylesheet</td>
+<td>1.0.0</td>
+<td>UI designer</td>
+<td>Baselined</td>
+</tr>
+<tr>
+<td>CI-SRC-13</td>
+<td><code>frontend/static/js/app.js</code></td>
+<td>Client behaviour (dialogs, validation, live seats)</td>
+<td>1.0.0</td>
+<td>Developer</td>
+<td>Baselined</td>
+</tr>
+<tr>
+<td>CI-DB-01</td>
+<td><code>database/schema.sql</code></td>
+<td>MySQL DDL: tables, constraints, indexes, views, stored procedure</td>
+<td>1.0.0</td>
+<td>DB designer</td>
+<td>Baselined</td>
+</tr>
+<tr>
+<td>CI-DB-02</td>
+<td><code>database/sample_data.sql</code></td>
+<td>Demo data</td>
+<td>1.0.0</td>
+<td>DB designer</td>
+<td>Baselined</td>
+</tr>
+<tr>
+<td>CI-DB-03</td>
+<td><code>backend/app/seed.py</code></td>
+<td>Programmatic seed data</td>
+<td>1.0.0</td>
+<td>Developer</td>
+<td>Baselined</td>
+</tr>
+<tr>
+<td>CI-CFG-01</td>
+<td><code>requirements.txt</code></td>
+<td>Pinned Python dependencies</td>
+<td>1.0.0</td>
+<td>Config. manager</td>
+<td>Baselined</td>
+</tr>
+<tr>
+<td>CI-CFG-02</td>
+<td><code>.env.example</code></td>
+<td>Template of environment variables (no secrets)</td>
+<td>1.0.0</td>
+<td>Config. manager</td>
+<td>Baselined</td>
+</tr>
+<tr>
+<td>CI-CFG-03</td>
+<td><code>.gitignore</code></td>
+<td>Excludes <code>.env</code>, <code>venv/</code>, caches, local DB</td>
+<td>1.0.0</td>
+<td>Config. manager</td>
+<td>Baselined</td>
+</tr>
+<tr>
+<td>CI-CFG-04</td>
+<td><code>pytest.ini</code></td>
+<td>Test configuration and markers</td>
+<td>1.0.0</td>
+<td>Tester</td>
+<td>Baselined</td>
+</tr>
+<tr>
+<td>CI-TST-01</td>
+<td><code>tests/unit/test_unit.py</code></td>
+<td>39 unit tests</td>
+<td>1.0.0</td>
+<td>Tester</td>
+<td>Baselined</td>
+</tr>
+<tr>
+<td>CI-TST-02</td>
+<td><code>tests/integration/*.py</code></td>
+<td>26 integration/system tests incl. concurrency</td>
+<td>1.0.0</td>
+<td>Tester</td>
+<td>Baselined</td>
+</tr>
+<tr>
+<td>CI-TST-03</td>
+<td><code>tests/whitebox/test_whitebox.py</code></td>
+<td>29 white-box tests</td>
+<td>1.0.0</td>
+<td>Tester</td>
+<td>Baselined</td>
+</tr>
+<tr>
+<td>CI-TST-04</td>
+<td><code>tests/blackbox/test_blackbox.py</code></td>
+<td>62 black-box tests</td>
+<td>1.0.0</td>
+<td>Tester</td>
+<td>Baselined</td>
+</tr>
+<tr>
+<td>CI-TST-05</td>
+<td><code>tools/capture_screenshots.py</code></td>
+<td>End-to-end scenario with 15 checks</td>
+<td>1.0.0</td>
+<td>Tester</td>
+<td>Baselined</td>
+</tr>
+<tr>
+<td>CI-DGM-01..15</td>
+<td><code>diagrams/drawio/*.drawio</code></td>
+<td>15 editable diagrams + generator</td>
+<td>1.0.0</td>
+<td>Designer</td>
+<td>Baselined</td>
+</tr>
+<tr>
+<td>CI-DOC-01</td>
+<td>Exercise 1</td>
+<td>Problem statement</td>
+<td>1.0</td>
+<td>Analyst</td>
+<td>Approved</td>
+</tr>
+<tr>
+<td>CI-DOC-02</td>
+<td>Exercise 2</td>
+<td>SRS, SDD and test documents</td>
+<td>1.0</td>
+<td>Analyst</td>
+<td>Approved</td>
+</tr>
+<tr>
+<td>CI-DOC-03</td>
+<td>Exercise 3A / 3B</td>
+<td>SCM plan / risk management</td>
+<td>1.0</td>
+<td>Config. manager</td>
+<td>Approved</td>
+</tr>
+<tr>
+<td>CI-DOC-04..07</td>
+<td>Exercises 4–8</td>
+<td>CASE study, design, test cases, demonstration</td>
+<td>1.0</td>
+<td>Team</td>
+<td>Approved</td>
+</tr>
+<tr>
+<td>CI-DOC-08</td>
+<td><code>README.md</code></td>
+<td>Installation and run guide</td>
+<td>1.0</td>
+<td>Developer</td>
+<td>Approved</td>
+</tr>
+<tr>
+<td>CI-REL-01</td>
+<td>Git tag <code>v1.0.0</code></td>
+<td>Release baseline BL-4</td>
+<td>1.0.0</td>
+<td>Config. manager</td>
+<td>Released</td>
+</tr>
+</tbody>
+</table>
+<h2>7. Version Control Strategy</h2>
+<ul>
+<li><strong>Tool:</strong> Git (distributed VCS) with a private GitHub remote repository <code>online-course-reservation-system</code>.</li>
+<li><strong>Single repository</strong> holds code, SQL, diagrams (text-based <code>.drawio</code> XML, so they can be diffed), tests and documents.</li>
+<li><strong>Commit rules:</strong></li>
+<li>small, atomic commits, each with a clear message in <em>Conventional Commits</em> style: <code>feat(reservation): prevent duplicate active reservations</code>, <code>fix(admin): correct active count</code>, <code>docs(srs): add use cases</code>, <code>test(blackbox): add BVA for seats</code>;</li>
+<li>every commit on <code>develop</code> and <code>main</code> must pass the full test suite;</li>
+<li>secrets are never committed: <code>.env</code> is in <code>.gitignore</code>, and <code>.env.example</code> documents the variables.</li>
+<li><strong>Semantic version</strong> numbers are recorded in Git tags and in the CI register.</li>
+</ul>
+<h2>8. Change Management Process</h2>
+<pre><code class="language-text"> ┌────────────┐   ┌──────────────┐   ┌───────────┐   ┌───────────────┐   ┌──────────┐   ┌─────────┐
+ │ 1. Change  │ → │ 2. Impact    │ → │ 3. CCB    │ → │ 4. Implement  │ → │ 5. Test &amp; │ → │ 6. Merge │
+ │  Request   │   │  analysis    │   │ decision  │   │ on branch     │   │  review   │   │ &amp; record│
+ └────────────┘   └──────────────┘   └───────────┘   └───────────────┘   └──────────┘   └─────────┘
+                                         │ reject → close CR with reason
+</code></pre>
+<ol>
+<li><strong>Raise a change request (CR)</strong> as a GitHub Issue using the template below.</li>
+<li><strong>Impact analysis:</strong> list the affected CIs (code, DB, diagrams, documents, tests), effort and risk.</li>
+<li><strong>CCB decision:</strong> approve, reject or defer.</li>
+<li><strong>Implement</strong> on a <code>feature/</code> or <code>bugfix/</code> branch.</li>
+<li><strong>Verify:</strong> all tests pass, new tests are added, and the pull request is reviewed.</li>
+<li><strong>Merge</strong> into <code>develop</code>, update the CI versions and status accounting, and close the CR.</li>
+</ol>
+<p><strong>Change request template</strong></p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CR ID</td>
+<td>CR-007</td>
+</tr>
+<tr>
+<td>Title</td>
+<td>Allow administrators to export reservations as CSV</td>
+</tr>
+<tr>
+<td>Requested by / date</td>
+<td>Institute admin, 20 Oct 2026</td>
+</tr>
+<tr>
+<td>Description / reason</td>
+<td>Monthly reporting to management</td>
+</tr>
+<tr>
+<td>Affected CIs</td>
+<td>CI-SRC-10 (admin routes), CI-SRC-11 (reservations template), CI-DOC-02 (FR-ADM-10), CI-TST-02</td>
+</tr>
+<tr>
+<td>Priority / effort</td>
+<td>Medium / 3 h</td>
+</tr>
+<tr>
+<td>CCB decision</td>
+<td>Approved, 21 Oct 2026</td>
+</tr>
+<tr>
+<td>Implemented in</td>
+<td>branch <code>feature/csv-export</code>, PR #12, release v1.0.0</td>
+</tr>
+</tbody>
+</table>
+<h2>9. Configuration Status Accounting</h2>
+<p>Status accounting records the state of each CI and CR so that anyone can answer "what changed, and where is it now?".</p>
+<table>
+<thead>
+<tr>
+<th>CR ID</th>
+<th>Description</th>
+<th>CIs affected</th>
+<th>Status</th>
+<th>Branch / PR</th>
+<th>Release</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CR-001</td>
+<td>Initial project skeleton and configuration</td>
+<td>CI-SRC-01/02, CI-CFG-*</td>
+<td>Closed</td>
+<td><code>feature/setup</code></td>
+<td>v0.1.0</td>
+</tr>
+<tr>
+<td>CR-002</td>
+<td>Database model and SQL schema</td>
+<td>CI-SRC-03, CI-DB-01/02</td>
+<td>Closed</td>
+<td><code>feature/database</code></td>
+<td>v0.2.0</td>
+</tr>
+<tr>
+<td>CR-003</td>
+<td>Student registration and login</td>
+<td>CI-SRC-04/05, templates</td>
+<td>Closed</td>
+<td><code>feature/auth</code></td>
+<td>v0.3.0</td>
+</tr>
+<tr>
+<td>CR-004</td>
+<td>Course catalogue, search and filters</td>
+<td>CI-SRC-06, templates</td>
+<td>Closed</td>
+<td><code>feature/catalogue</code></td>
+<td>v0.4.0</td>
+</tr>
+<tr>
+<td>CR-005</td>
+<td>Transaction-safe reservation and cancellation</td>
+<td>CI-SRC-07, CI-TST-02</td>
+<td>Closed</td>
+<td><code>feature/reservation-module</code></td>
+<td>v0.5.0</td>
+</tr>
+<tr>
+<td>CR-006</td>
+<td>Admin dashboard and course management</td>
+<td>CI-SRC-08/10</td>
+<td>Closed</td>
+<td><code>feature/admin-dashboard</code></td>
+<td>v0.6.0</td>
+</tr>
+<tr>
+<td>CR-007</td>
+<td>CSV export of reservations</td>
+<td>CI-SRC-10</td>
+<td>Closed</td>
+<td><code>feature/csv-export</code></td>
+<td>v1.0.0</td>
+</tr>
+<tr>
+<td>CR-008</td>
+<td>Fix open redirect in cancel form (DEF-004)</td>
+<td>CI-SRC-10</td>
+<td>Closed</td>
+<td><code>bugfix/def-004</code></td>
+<td>v1.0.0</td>
+</tr>
+<tr>
+<td>CR-009</td>
+<td>Fix inverted active count on student list (DEF-003)</td>
+<td>CI-SRC-03/11</td>
+<td>Closed</td>
+<td><code>bugfix/def-003</code></td>
+<td>v1.0.0</td>
+</tr>
+</tbody>
+</table>
+<p>Useful Git commands for status accounting:</p>
+<pre><code class="language-bash">git log --oneline --graph --decorate --all      # history of all branches
+git tag -n                                     # releases with notes
+git diff v0.6.0 v1.0.0 --stat                  # what changed between releases
+git log --follow backend/app/services/reservation_service.py   # history of one CI
+</code></pre>
+<h2>10. Configuration Audits</h2>
+<table>
+<thead>
+<tr>
+<th>Audit</th>
+<th>When</th>
+<th>Checklist</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Functional Configuration Audit (FCA)</strong></td>
+<td>Before each release</td>
+<td>Every FR in the SRS has an implementation and at least one passing test (traceability matrix in Exercise 6); the full test suite passes; the E2E scenario passes.</td>
+</tr>
+<tr>
+<td><strong>Physical Configuration Audit (PCA)</strong></td>
+<td>Before each release</td>
+<td>The release tag contains every CI listed in §6 at the stated version; <code>requirements.txt</code> installs cleanly into a fresh venv; <code>schema.sql</code> runs on a fresh MySQL; README instructions work; no secrets in the repository (<code>git grep -i password</code>).</td>
+</tr>
+<tr>
+<td><strong>In-process audit</strong></td>
+<td>Every pull request</td>
+<td>Branch naming; commit messages; review approval; tests green.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>FCA/PCA result for v1.0.0 (03 Nov 2026):</strong> 156/156 tests passed, 93% coverage, 15/15 E2E checks passed, all CIs present, no secrets committed. <strong>Audit passed.</strong></p>
+<h2>11. Backup and Recovery Strategy</h2>
+<table>
+<thead>
+<tr>
+<th>Asset</th>
+<th>Backup method</th>
+<th>Frequency</th>
+<th>Retention</th>
+<th>Recovery</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Source code, docs, diagrams</td>
+<td>Push to GitHub remote (off-site) + local clone</td>
+<td>Every working session</td>
+<td>Full history</td>
+<td><code>git clone</code> / <code>git checkout &lt;tag&gt;</code></td>
+</tr>
+<tr>
+<td>Release snapshot</td>
+<td>Git tag + ZIP archive on cloud drive / USB</td>
+<td>Each release</td>
+<td>All releases</td>
+<td>Extract archive</td>
+</tr>
+<tr>
+<td>MySQL database</td>
+<td><code>mysqldump --single-transaction course_reservation_db &gt; backup_YYYYMMDD.sql</code></td>
+<td>Daily (scheduled task)</td>
+<td>7 daily + 4 weekly</td>
+<td><code>mysql course_reservation_db &lt; backup_YYYYMMDD.sql</code></td>
+</tr>
+<tr>
+<td>Configuration secrets (<code>.env</code>)</td>
+<td>Stored separately in a password manager</td>
+<td>On change</td>
+<td>Current + previous</td>
+<td>Recreate from <code>.env.example</code> + password manager</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Recovery test:</strong> a backup is restored into a scratch database once per month, and <code>useful_queries.sql</code> query 4 (seat consistency) is run on it.</p>
+<h2>12. Release Management</h2>
+<table>
+<thead>
+<tr>
+<th>Step</th>
+<th>Activity</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Create <code>release/x.y</code> from <code>develop</code> when the features for the release are complete.</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Freeze features; only bug fixes go into the release branch.</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Run the full regression suite, the E2E scenario and the FCA/PCA audits.</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Update the version in the CI register and write the release notes (CHANGELOG).</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Merge into <code>main</code>, tag <code>vX.Y.Z</code>, and merge back into <code>develop</code>.</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Deploy: <code>pip install -r requirements.txt</code> → apply <code>schema.sql</code> (or migration) → <code>python backend/run.py</code>.</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Post-release: monitor; urgent fixes go through <code>hotfix/*</code> → patch release.</td>
+</tr>
+</tbody>
+</table>
+<h2>13. Git and GitHub Workflow</h2>
+<pre><code class="language-bash"># one-time setup
+git init
+git remote add origin https://github.com/&lt;user&gt;/online-course-reservation-system.git
+git checkout -b develop
+
+# feature work
+git checkout -b feature/reservation-module develop
+# ... edit code, write tests ...
+python -m pytest                    # must be green
+git add backend/app/services/reservation_service.py tests/unit/test_unit.py
+git commit -m &quot;feat(reservation): atomic seat decrement and duplicate prevention&quot;
+git push -u origin feature/reservation-module
+# open Pull Request feature/reservation-module → develop on GitHub, request review, merge
+
+# release
+git checkout -b release/1.0 develop
+git checkout main &amp;&amp; git merge --no-ff release/1.0
+git tag -a v1.0.0 -m &quot;EduReserve 1.0.0 - first complete release&quot;
+git push origin main --tags
+git checkout develop &amp;&amp; git merge --no-ff release/1.0
+</code></pre>
+<p><strong>GitHub features used:</strong> Issues (change requests and defects), Pull Requests with review, branch protection on <code>main</code> and <code>develop</code> (no direct pushes; tests must pass), Releases (tag + notes), and optionally GitHub Actions to run <code>pytest</code> automatically on every push.</p>
+<h2>14. Branching Strategy</h2>
+<p>A simplified <strong>Git Flow</strong> model is used.</p>
+<p><img alt="Figure 14: Git branching strategy" src="../../diagrams/svg/14_git_branching.svg" /></p>
+<p><em>Figure 14: Git branching strategy.</em></p>
+<table>
+<thead>
+<tr>
+<th>Branch</th>
+<th>Purpose</th>
+<th>Created from</th>
+<th>Merged into</th>
+<th>Lifetime</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>main</code></td>
+<td>Production-ready code; every commit is a tagged release</td>
+<td>—</td>
+<td>—</td>
+<td>Permanent</td>
+</tr>
+<tr>
+<td><code>develop</code></td>
+<td>Integration of completed features</td>
+<td><code>main</code></td>
+<td><code>release/*</code></td>
+<td>Permanent</td>
+</tr>
+<tr>
+<td><code>feature/*</code></td>
+<td>One feature or CR (e.g. <code>feature/reservation-module</code>)</td>
+<td><code>develop</code></td>
+<td><code>develop</code></td>
+<td>Until merged</td>
+</tr>
+<tr>
+<td><code>bugfix/*</code></td>
+<td>Non-urgent defect fix</td>
+<td><code>develop</code></td>
+<td><code>develop</code></td>
+<td>Until merged</td>
+</tr>
+<tr>
+<td><code>release/*</code></td>
+<td>Stabilise a release (e.g. <code>release/1.0</code>)</td>
+<td><code>develop</code></td>
+<td><code>main</code> and <code>develop</code></td>
+<td>Until released</td>
+</tr>
+<tr>
+<td><code>hotfix/*</code></td>
+<td>Urgent fix to production (e.g. <code>hotfix/seat-count</code>)</td>
+<td><code>main</code></td>
+<td><code>main</code> and <code>develop</code></td>
+<td>Until merged</td>
+</tr>
+</tbody>
+</table>
+<h2>15. Sample Version History</h2>
+<table>
+<thead>
+<tr>
+<th>Version</th>
+<th>Date</th>
+<th>Type</th>
+<th>Description</th>
+<th>Author</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0.1.0</td>
+<td>06 Oct 2026</td>
+<td>Minor</td>
+<td>Project skeleton, Flask app factory, configuration, <code>.env.example</code></td>
+<td>Developer</td>
+</tr>
+<tr>
+<td>0.2.0</td>
+<td>10 Oct 2026</td>
+<td>Minor</td>
+<td>ORM models, MySQL schema, seed data</td>
+<td>Developer</td>
+</tr>
+<tr>
+<td>0.3.0</td>
+<td>13 Oct 2026</td>
+<td>Minor</td>
+<td>Student registration, login/logout, password hashing, CSRF</td>
+<td>Developer</td>
+</tr>
+<tr>
+<td>0.4.0</td>
+<td>16 Oct 2026</td>
+<td>Minor</td>
+<td>Course listing, search, filters, details page</td>
+<td>Developer</td>
+</tr>
+<tr>
+<td>0.5.0</td>
+<td>20 Oct 2026</td>
+<td>Minor</td>
+<td>Atomic reservation, duplicate prevention, cancellation, confirmation</td>
+<td>Developer</td>
+</tr>
+<tr>
+<td>0.6.0</td>
+<td>24 Oct 2026</td>
+<td>Minor</td>
+<td>Admin dashboard, course CRUD, student and reservation management</td>
+<td>Developer</td>
+</tr>
+<tr>
+<td>0.7.0</td>
+<td>28 Oct 2026</td>
+<td>Minor</td>
+<td>Reports, CSV export, JSON API, live seat refresh</td>
+<td>Developer</td>
+</tr>
+<tr>
+<td>0.9.0</td>
+<td>31 Oct 2026</td>
+<td>Minor</td>
+<td>Complete test suite (unit, integration, white/black box), diagrams</td>
+<td>Tester / Designer</td>
+</tr>
+<tr>
+<td>1.0.0</td>
+<td>03 Nov 2026</td>
+<td>Major</td>
+<td>First complete release: defect fixes DEF-001..004, documentation, screenshots</td>
+<td>Config. manager</td>
+</tr>
+<tr>
+<td>1.0.1</td>
+<td>(planned)</td>
+<td>Patch</td>
+<td>Hot-fix branch example: seat-count consistency check script</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<p><em>The dates above illustrate the planned SCM process for the practical file.</em></p>
+<h2>16. Conclusion</h2>
+<p>The SCM plan identifies 30+ configuration items. It defines a Git-based version control and Git Flow branching strategy, a formal change-control procedure, status accounting, audits, backup/recovery and release management. Following this plan ensures that the EduReserve release demonstrated and submitted (v1.0.0) is complete, consistent, reproducible and traceable.</p></body></html>

@@ -1,0 +1,24 @@
+# Render Blueprint: https://render.com/docs/blueprint-spec
+# Free plan: the site sleeps after 15 idle minutes, and its SQLite demo data is
+# recreated from seed.py on every restart.
+services:
+  - type: web
+    name: edureserve-courses
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements-prod.txt
+    startCommand: python backend/run.py --init-db && gunicorn --chdir backend --bind 0.0.0.0:$PORT --workers 1 --threads 4 --timeout 120 run:app
+    healthCheckPath: /api/health
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.11.9
+      - key: FLASK_ENV
+        value: production
+      - key: DATABASE_URL
+        value: sqlite:///ocrs_demo.db
+      - key: TZ
+        value: Asia/Kolkata
+      - key: SECRET_KEY
+        generateValue: true
+      - key: ADMIN_PASSWORD
+        sync: false        # Render asks for this when the Blueprint is created

@@ -1,0 +1,572 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Exercise 8: Final Project Integration and Demonstration</title><style>
+@page { size: A4; margin: 18mm 16mm 20mm 16mm; }
+:root { --ink:#101828; --muted:#475467; --line:#d0d5dd; --brand:#2547d0; --soft:#eef2ff; }
+* { box-sizing: border-box; }
+body { font-family: "Segoe UI", "Calibri", Arial, sans-serif; color: var(--ink); font-size: 10.5pt;
+       line-height: 1.55; max-width: 980px; margin: 0 auto; padding: 24px 28px 60px; background: #fff; }
+h1 { font-size: 21pt; color: var(--brand); border-bottom: 3px solid var(--brand); padding-bottom: 6px; margin: 0 0 14px; }
+h2 { font-size: 15pt; color: #1e3a8a; margin: 26px 0 10px; border-bottom: 1px solid var(--line); padding-bottom: 4px; }
+h3 { font-size: 12.5pt; margin: 20px 0 8px; color: #1f2937; }
+h4 { font-size: 11pt; margin: 16px 0 6px; }
+p { margin: 0 0 9px; text-align: justify; }
+a { color: var(--brand); }
+table { border-collapse: collapse; width: 100%; margin: 10px 0 16px; font-size: 9.2pt; page-break-inside: auto; }
+tr { page-break-inside: avoid; }
+th { background: var(--soft); color: #1e3a8a; text-align: left; font-weight: 700; }
+th, td { border: 1px solid var(--line); padding: 5px 7px; vertical-align: top; }
+tbody tr:nth-child(even) td { background: #fafbff; }
+code { font-family: Consolas, "Courier New", monospace; font-size: 9pt; background: #f2f4f7; padding: 1px 4px; border-radius: 3px; }
+pre { background: #0f172a; color: #e2e8f0; padding: 12px 14px; border-radius: 6px; overflow-x: auto; font-size: 8.6pt;
+      line-height: 1.45; page-break-inside: avoid; }
+pre code { background: none; color: inherit; padding: 0; font-size: inherit; }
+blockquote { margin: 10px 0; padding: 8px 14px; border-left: 4px solid var(--brand); background: var(--soft); color: #1f2937; }
+img { max-width: 100%; height: auto; display: block; margin: 10px auto 4px; border: 1px solid #e4e7ec; border-radius: 4px;
+      page-break-inside: avoid; }
+p > img + em, p > em:only-child { display: block; }
+p:has(> img) { text-align: center; page-break-inside: avoid; }
+em { color: var(--muted); }
+hr { border: 0; border-top: 1px solid var(--line); margin: 22px 0; }
+ul, ol { margin: 0 0 10px 20px; padding: 0; }
+li { margin: 2px 0; }
+.doc-break { page-break-before: always; }
+.cover { height: 250mm; display: flex; flex-direction: column; justify-content: center; text-align: center; page-break-after: always; }
+.cover .badge { display: inline-block; margin: 0 auto 18px; background: var(--brand); color: #fff; padding: 6px 16px; border-radius: 99px; font-weight: 700; letter-spacing: .05em; font-size: 10pt; }
+.cover h1 { border: 0; font-size: 30pt; margin-bottom: 6px; }
+.cover .sub { font-size: 14pt; color: var(--muted); margin-bottom: 36px; }
+.cover table { width: 70%; margin: 0 auto; font-size: 11pt; }
+.toc { page-break-after: always; }
+.toc ol { font-size: 12pt; line-height: 2; }
+nav.top { font-size: 9.5pt; margin-bottom: 14px; color: var(--muted); }
+@media print { nav.top { display: none; } body { padding: 0; max-width: none; } }
+</style></head><body><nav class="top"><a href="index.html">&larr; Contents</a></nav><h1>Exercise 8: Final Project Integration and Demonstration</h1>
+<p><strong>Project:</strong> Online Course Reservation System (EduReserve)</p>
+<p><strong>Aim:</strong> To integrate all modules of the Online Course Reservation System, set up and run the complete application with its MySQL database, demonstrate the main student and administrator workflows, and summarise the final test results.</p>
+<hr />
+<h2>1. Complete System Integration</h2>
+<p>The modules developed in the earlier phases were integrated <strong>bottom-up</strong>:</p>
+<table>
+<thead>
+<tr>
+<th>Step</th>
+<th>Integrated components</th>
+<th>Verified by</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Configuration (<code>config.py</code>, <code>.env</code>) + database models (<code>models.py</code>) + MySQL / SQLite</td>
+<td><code>--init-db</code> creates all 5 tables and seeds data; <code>/api/health</code> = connected</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Models + services (auth, course, reservation, report, validators)</td>
+<td>36 unit tests, 29 white-box tests</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Services + Flask blueprints + security layer (sessions, CSRF, roles)</td>
+<td>18 integration tests incl. the concurrency test</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Blueprints + Jinja2 templates + CSS/JS front end</td>
+<td>8 system tests render every page (public, student, admin)</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Front end + JSON API (live seat refresh)</td>
+<td>IT-07, E2E scenario</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Complete application in a real browser</td>
+<td>Automated E2E scenario (15 checks) and 35 screenshots</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Integrated request flow</strong> (example: reserving a seat):</p>
+<pre><code class="language-text">Browser (detail.html + app.js confirm dialog)
+   │  POST /courses/3/reserve  (csrf_token)
+   ▼
+security.csrf_protect → security.load_current_user → @student_required
+   ▼
+routes/courses.py::reserve → services/reservation_service.py::reserve_course
+   ▼
+SQLAlchemy ORM → PyMySQL → MySQL InnoDB  (UPDATE … WHERE available_seats &gt; 0; INSERT reservation; COMMIT)
+   ▼
+302 → /reservations/&lt;id&gt;/confirmation → student/confirmation.html
+</code></pre>
+<h2>2. Application Execution Instructions (Windows + VS Code)</h2>
+<h3>2.1 Prerequisites</h3>
+<table>
+<thead>
+<tr>
+<th>Software</th>
+<th>Download</th>
+<th>Check</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Python 3.10+ (3.11 recommended)</td>
+<td>python.org (tick <em>Add python.exe to PATH</em>)</td>
+<td><code>python --version</code></td>
+</tr>
+<tr>
+<td>MySQL Server 8.0 + MySQL Workbench</td>
+<td>dev.mysql.com/downloads/installer</td>
+<td><code>mysql --version</code></td>
+</tr>
+<tr>
+<td>Visual Studio Code + <em>Python</em> extension</td>
+<td>code.visualstudio.com</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Git (optional)</td>
+<td>git-scm.com</td>
+<td><code>git --version</code></td>
+</tr>
+</tbody>
+</table>
+<h3>2.2 Open the project and create a virtual environment</h3>
+<ol>
+<li><em>VS Code → File → Open Folder…</em> → select <code>online-course-reservation-system</code>.</li>
+<li><em>Terminal → New Terminal</em> (PowerShell) and run:</li>
+</ol>
+<pre><code class="language-bash">python -m venv venv
+</code></pre>
+<pre><code class="language-bash">venv\Scripts\activate
+</code></pre>
+<pre><code class="language-bash">pip install -r requirements.txt
+</code></pre>
+<p>If PowerShell blocks activation, run <code>Set-ExecutionPolicy -Scope CurrentUser RemoteSigned</code> once, then activate again. Select the interpreter in VS Code: <em>Ctrl+Shift+P → Python: Select Interpreter → .\venv\Scripts\python.exe</em>.</p>
+<h3>2.3 Run</h3>
+<pre><code class="language-bash">python backend/run.py
+</code></pre>
+<p>Open <strong>http://127.0.0.1:5000</strong> in the browser. Stop the server with <em>Ctrl + C</em>.</p>
+<h2>3. Database Setup</h2>
+<h3>Option A: MySQL (recommended, as specified)</h3>
+<ol>
+<li>Start the MySQL service (<em>Services → MySQL80 → Start</em>, or it starts automatically after installation).</li>
+<li>Create the database, the application user, the tables, the views and the stored procedure. In a terminal:</li>
+</ol>
+<pre><code class="language-bash">mysql -u root -p &lt; database/schema.sql
+</code></pre>
+<p>(or open <code>database/schema.sql</code> in <strong>MySQL Workbench</strong> and click ⚡ <em>Execute</em>). The script creates <code>course_reservation_db</code> and the user <code>ocrs_user</code> with password <code>Ocrs@2026</code>. Change this password in the script before running it if you wish.</p>
+<ol start="3">
+<li>Load the sample data:</li>
+</ol>
+<pre><code class="language-bash">mysql -u root -p course_reservation_db &lt; database/sample_data.sql
+</code></pre>
+<ol start="4">
+<li>Configure the application. Copy <code>.env.example</code> to <code>.env</code> and set:</li>
+</ol>
+<pre><code class="language-text">FLASK_ENV=development
+SECRET_KEY=&lt;any long random string&gt;
+DB_HOST=localhost
+DB_PORT=3306
+DB_NAME=course_reservation_db
+DB_USER=ocrs_user
+DB_PASSWORD=Ocrs@2026
+</code></pre>
+<p>Make sure the line <code>DATABASE_URL=...</code> is <strong>absent or commented out</strong>, because it overrides the MySQL settings.</p>
+<ol start="5">
+<li><em>(Alternative to steps 2–3)</em> After creating an empty database and user, the application can create the tables and data itself:</li>
+</ol>
+<pre><code class="language-bash">python backend/run.py --init-db
+</code></pre>
+<ol start="6">
+<li>Verify connectivity: open <strong>http://127.0.0.1:5000/api/health</strong>. The expected response is <code>{"database":"connected","engine":"mysql","status":"ok"}</code>.</li>
+</ol>
+<h3>Option B: Quick demo without MySQL (fallback)</h3>
+<p>Put <code>DATABASE_URL=sqlite:///ocrs_demo.db</code> in <code>.env</code>, then run <code>python backend/run.py --init-db</code> and <code>python backend/run.py</code>. The same code runs on SQLite, which is useful if MySQL is unavailable during the examination (risk R-06).</p>
+<h3>Reset the demo data at any time</h3>
+<pre><code class="language-bash">python backend/run.py --reset-db
+</code></pre>
+<h2>4. Demonstration Accounts</h2>
+<table>
+<thead>
+<tr>
+<th>Role</th>
+<th>Login</th>
+<th>Password</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Administrator</strong></td>
+<td><code>admin</code> (at <code>/admin/login</code>)</td>
+<td><code>Admin@123</code></td>
+</tr>
+<tr>
+<td><strong>Student</strong></td>
+<td><code>aarav.sharma@example.com</code></td>
+<td><code>Student@123</code></td>
+</tr>
+<tr>
+<td>Student</td>
+<td><code>priya.verma@example.com</code></td>
+<td><code>Student@123</code></td>
+</tr>
+<tr>
+<td>Student</td>
+<td><code>rohan.mehta@example.com</code></td>
+<td><code>Student@123</code></td>
+</tr>
+</tbody>
+</table>
+<p>Demo data (dates are relative to the day of seeding): 14 courses in 7 categories. REACT-210 is <strong>Full</strong> (2/2), DEVOPS-310 is <strong>Upcoming</strong>, SE-250 is <strong>in progress</strong> (started, so cancellation is closed), and the rest are open. There are 9 reservations in all four statuses.</p>
+<h2>5. Screenshots of All Important Pages</h2>
+<p>All screenshots below were captured automatically from the running application by <code>tools/capture_screenshots.py</code> (Microsoft Edge, 1366 px wide; mobile 390 px).</p>
+<h3>5.1 Public pages</h3>
+<p><img alt="Landing page" src="../../screenshots/01_landing_page.png" /></p>
+<p><em>Screenshot 1: Landing page with hero search, live "filling fast" panel, featured courses, categories and call to action.</em></p>
+<p><img alt="Course listing" src="../../screenshots/02_course_listing.png" /></p>
+<p><em>Screenshot 2: Course listing page with filter chips (category, level, duration, availability), sort and course cards with seat meters.</em></p>
+<p><img alt="Search and filter" src="../../screenshots/03_course_search_and_filter.png" /></p>
+<p><em>Screenshot 3: Search "data" combined with the Beginner level filter returns exactly one course.</em></p>
+<h3>5.2 Registration and login</h3>
+<p><img alt="Registration validation" src="../../screenshots/04_registration_validation_errors.png" /></p>
+<p><em>Screenshot 4: Client-side validation highlights invalid name, e-mail, password (strength checklist) and mismatched confirmation.</em></p>
+<p><img alt="Registration filled" src="../../screenshots/05_registration_form_filled.png" /></p>
+<p><em>Screenshot 5: Valid registration form with the password strength meter at full strength.</em></p>
+<p><img alt="New student dashboard" src="../../screenshots/06_new_student_dashboard.png" /></p>
+<p><em>Screenshot 6: After registration the new student lands on an empty dashboard with recommendations.</em></p>
+<p><img alt="Login failed" src="../../screenshots/07_login_failed.png" /></p>
+<p><em>Screenshot 7: Wrong password shows the generic error "Invalid email or password".</em></p>
+<p><img alt="Student login" src="../../screenshots/08_student_login.png" /></p>
+<p><em>Screenshot 8: Sample student login (demo credentials shown on the page).</em></p>
+<p><img alt="Student dashboard" src="../../screenshots/09_student_dashboard.png" /></p>
+<p><em>Screenshot 9: Student dashboard showing statistics, enrolled courses, recent activity and recommended courses.</em></p>
+<h3>5.3 Course reservation demonstration</h3>
+<p><img alt="Course details" src="../../screenshots/10_course_details.png" /></p>
+<p><em>Screenshot 10: Course details page (DSA-301) with all course attributes, live seat availability (30 of 30) and the Reserve button.</em></p>
+<p><img alt="Reservation confirm dialog" src="../../screenshots/11_reservation_confirm_dialog.png" /></p>
+<p><em>Screenshot 11: Confirmation dialog before reserving.</em></p>
+<p><img alt="Booking confirmation" src="../../screenshots/12_booking_confirmation.png" /></p>
+<p><em>Screenshot 12: Booking confirmation page with the unique reservation ID, course, student, schedule, amount and status Pending.</em></p>
+<p><img alt="Course already reserved" src="../../screenshots/13_course_already_reserved.png" /></p>
+<p><em>Screenshot 13: The course now shows 29 of 30 seats, and the student sees "You have a pending reservation" instead of the reserve button (duplicate prevention in the UI).</em></p>
+<p><img alt="Full course" src="../../screenshots/14_full_course.png" /></p>
+<p><em>Screenshot 14: Full-capacity restriction. REACT-210 has 0 seats, so the button is disabled with the message "All seats are taken".</em></p>
+<p><img alt="Upcoming course" src="../../screenshots/15_upcoming_course.png" /></p>
+<p><em>Screenshot 15: An Upcoming course cannot be reserved yet.</em></p>
+<p><img alt="My reservations" src="../../screenshots/16_my_reservations.png" /></p>
+<p><em>Screenshot 16: My Reservations, active tab, listing the new reservation with View and Cancel actions.</em></p>
+<h3>5.4 Reservation cancellation demonstration</h3>
+<p><img alt="Cancel dialog" src="../../screenshots/17_cancel_confirm_dialog.png" /></p>
+<p><em>Screenshot 17: Cancellation confirmation dialog (danger style).</em></p>
+<p><img alt="After cancellation" src="../../screenshots/18_after_cancellation.png" /></p>
+<p><em>Screenshot 18: Success notification. The reservation leaves the active list and the seat is restored (30 of 30 again, verified by the script).</em></p>
+<p><img alt="Reservation history" src="../../screenshots/19_reservation_history.png" /></p>
+<p><em>Screenshot 19: Reservation history tab (Cancelled / Rejected) showing the student's cancelled reservations with reservation and closing timestamps.</em></p>
+<p><img alt="Student profile" src="../../screenshots/20_student_profile.png" /></p>
+<p><em>Screenshot 20: Profile management (personal details and change password).</em></p>
+<h3>5.5 Administrator demonstration</h3>
+<p><img alt="Admin login" src="../../screenshots/21_admin_login.png" /></p>
+<p><em>Screenshot 21: Sample administrator login.</em></p>
+<p><img alt="Admin dashboard" src="../../screenshots/22_admin_dashboard.png" /></p>
+<p><em>Screenshot 22: Admin dashboard with statistics, pending-approval alert, recent reservations with one-click approve, seat availability monitor and category utilisation.</em></p>
+<p><img alt="Course management" src="../../screenshots/23_course_management.png" /></p>
+<p><em>Screenshot 23: Course management table with seat meters, status and Edit/Delete actions.</em></p>
+<p><img alt="Add course" src="../../screenshots/24_add_course_form.png" /></p>
+<p><em>Screenshot 24: Add course form (CYB-210 "Network Security Essentials", 25 seats).</em></p>
+<p><img alt="Course created" src="../../screenshots/25_course_created.png" /></p>
+<p><em>Screenshot 25: The course was created successfully and appears in the list.</em></p>
+<p><img alt="Edit course" src="../../screenshots/26_edit_course.png" /></p>
+<p><em>Screenshot 26: Editing the course capacity to 30 seats.</em></p>
+<p><img alt="Delete course" src="../../screenshots/27_delete_course_dialog.png" /></p>
+<p><em>Screenshot 27: Delete confirmation dialog. The course was then deleted.</em></p>
+<p><img alt="Student management" src="../../screenshots/28_student_management.png" /></p>
+<p><em>Screenshot 28: Student management showing registered students, active reservations and activate/deactivate actions.</em></p>
+<p><img alt="Reservation management" src="../../screenshots/29_reservation_management_pending.png" /></p>
+<p><em>Screenshot 29: Reservation management filtered to Pending, with Approve / Reject actions and CSV export.</em></p>
+<p><img alt="Reservation approved" src="../../screenshots/30_reservation_approved.png" /></p>
+<p><em>Screenshot 30: A pending reservation approved (status → Confirmed).</em></p>
+<p><img alt="Reports" src="../../screenshots/31_reports.png" /></p>
+<p><em>Screenshot 31: Reports and statistics: utilisation, revenue, status breakdown, category performance and course occupancy.</em></p>
+<h3>5.6 API, error handling and responsive design</h3>
+<p><img alt="API health" src="../../screenshots/32_api_health.png" /></p>
+<p><em>Screenshot 32: <code>/api/health</code> confirms frontend → backend → database connectivity.</em></p>
+<p><img alt="404" src="../../screenshots/33_error_404.png" /></p>
+<p><em>Screenshot 33: Custom 404 error page.</em></p>
+<table>
+<thead>
+<tr>
+<th>Mobile landing</th>
+<th>Mobile course details</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><img alt="Mobile landing" src="../../screenshots/34_mobile_landing.png" /></td>
+<td><img alt="Mobile details" src="../../screenshots/35_mobile_course_details.png" /></td>
+</tr>
+</tbody>
+</table>
+<p><em>Screenshots 34–35: Responsive layout on a 390 px phone screen.</em></p>
+<h2>6. Demonstration Script for the Viva (≈ 10 minutes)</h2>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Action</th>
+<th>What to point out</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Open <code>/api/health</code></td>
+<td>Backend ↔ MySQL connectivity</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Landing page → Browse → search "python", filter <em>Beginner</em></td>
+<td>Search, filters, live seat meter</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Register a new student with a weak password, then a strong one</td>
+<td>Client and server validation, password hashing</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Log in as <code>aarav.sharma@example.com</code></td>
+<td>Session, dashboard statistics</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Open DSA-301 → <em>Reserve my seat</em> → confirm</td>
+<td>Confirmation dialog, unique RSV-ID, seats 30 → 29</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Open DSA-301 again</td>
+<td>Duplicate prevention ("you have a pending reservation")</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Open REACT-210</td>
+<td>Full-capacity restriction</td>
+</tr>
+<tr>
+<td>8</td>
+<td>My Reservations → Cancel</td>
+<td>Cancellation dialog, seat restored</td>
+</tr>
+<tr>
+<td>9</td>
+<td>Log in as <code>admin</code> → Dashboard</td>
+<td>Statistics, seat monitor</td>
+</tr>
+<tr>
+<td>10</td>
+<td>Courses → Add → Edit capacity → Delete</td>
+<td>Course CRUD, capacity validation</td>
+</tr>
+<tr>
+<td>11</td>
+<td>Reservations → Pending → Approve / Reject</td>
+<td>Approval workflow, seat release on reject</td>
+</tr>
+<tr>
+<td>12</td>
+<td>Reports → Download CSV</td>
+<td>Reports</td>
+</tr>
+<tr>
+<td>13</td>
+<td>Terminal: <code>python -m pytest -q</code></td>
+<td>156 automated tests pass</td>
+</tr>
+<tr>
+<td>14</td>
+<td>MySQL Workbench: <code>CALL sp_reserve_seat(1, 7, @r); SELECT @r;</code></td>
+<td>Transaction-safe procedure returns <code>FULL</code></td>
+</tr>
+</tbody>
+</table>
+<h2>7. Final Testing Summary</h2>
+<table>
+<thead>
+<tr>
+<th>Test level</th>
+<th>Tool</th>
+<th>Cases</th>
+<th>Passed</th>
+<th>Failed</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Unit testing (Ex. 6)</td>
+<td>Pytest</td>
+<td>36 cases / 39 executions</td>
+<td>39</td>
+<td>0</td>
+</tr>
+<tr>
+<td>Integration + system testing (Ex. 6)</td>
+<td>Pytest + Flask test client</td>
+<td>26</td>
+<td>26</td>
+<td>0</td>
+</tr>
+<tr>
+<td>Concurrency (last seat, 10 threads)</td>
+<td>Pytest + threads (included above as IT-18)</td>
+<td>1</td>
+<td>1</td>
+<td>0</td>
+</tr>
+<tr>
+<td>White-box testing (Ex. 7)</td>
+<td>Pytest + coverage</td>
+<td>29</td>
+<td>29</td>
+<td>0</td>
+</tr>
+<tr>
+<td>Black-box testing (Ex. 7)</td>
+<td>Pytest</td>
+<td>62</td>
+<td>62</td>
+<td>0</td>
+</tr>
+<tr>
+<td><strong>Total automated</strong></td>
+<td></td>
+<td><strong>156</strong></td>
+<td><strong>156</strong></td>
+<td><strong>0</strong></td>
+</tr>
+<tr>
+<td>End-to-end in real browser</td>
+<td>Playwright + Microsoft Edge</td>
+<td>15 checks</td>
+<td>15</td>
+<td>0</td>
+</tr>
+<tr>
+<td>Code coverage (statement + branch)</td>
+<td>pytest-cov</td>
+<td>—</td>
+<td><strong>93%</strong></td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Validation checklist (Part 8 of the brief):</strong></p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Check</th>
+<th>Evidence</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Project runs</td>
+<td>Server started on port 5000; all pages render (ST-02/03/05)</td>
+<td>✔</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Main workflows</td>
+<td>E2E scenario: register, login, reserve, cancel, admin CRUD, approve</td>
+<td>✔</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Frontend ↔ backend connectivity</td>
+<td>Forms, fetch() to <code>/api/courses/&lt;id&gt;/availability</code> (IT-07)</td>
+<td>✔</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Database connectivity</td>
+<td><code>/api/health</code> = connected (E2E check)</td>
+<td>✔</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Registration and authentication</td>
+<td>UT-01..10, IT-01..04</td>
+<td>✔</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Course reservation</td>
+<td>UT-24, IT-08, E2E</td>
+<td>✔</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Duplicate reservation prevention</td>
+<td>UT-27, IT-10, WB-P6</td>
+<td>✔</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Full-capacity restriction</td>
+<td>UT-29, IT-09, BB-BV19, E2E</td>
+<td>✔</td>
+</tr>
+<tr>
+<td>9</td>
+<td>Cancellation</td>
+<td>UT-30..33, IT-11, E2E</td>
+<td>✔</td>
+</tr>
+<tr>
+<td>10</td>
+<td>Admin operations</td>
+<td>IT-12..16, ST-05..08, E2E</td>
+<td>✔</td>
+</tr>
+<tr>
+<td>11</td>
+<td>Automated tests</td>
+<td>156/156</td>
+<td>✔</td>
+</tr>
+<tr>
+<td>12</td>
+<td>Errors fixed</td>
+<td>DEF-001..004 closed (Ex. 2 §24)</td>
+<td>✔</td>
+</tr>
+</tbody>
+</table>
+<p>Raw evidence files: <code>tests/reports/pytest_output.txt</code>, <code>tests/reports/junit.xml</code>, <code>tests/reports/coverage_html/index.html</code>, <code>screenshots/e2e_results.txt</code>.</p>
+<h2>8. Project Conclusion</h2>
+<p>The Online Course Reservation System (EduReserve) was developed through the full software engineering life-cycle:</p>
+<ul>
+<li><strong>Problem statement and feasibility</strong> (Ex. 1) established the need and viability.</li>
+<li><strong>SRS</strong> (Ex. 2) defined 41 functional and 20 non-functional requirements with unique IDs, and the <strong>design</strong> (Ex. 2, 5) turned them into a layered architecture, a 3NF MySQL database and 15 consistent Draw.io diagrams.</li>
+<li><strong>SCM and risk management</strong> (Ex. 3) put the work under version control and addressed the critical risks, most importantly double-booking of the last seat, through design decisions that were later proven by tests.</li>
+<li><strong>Implementation</strong> delivered a modern, responsive web application with secure authentication, atomic reservations, duplicate prevention, cancellation with seat restoration, an admin dashboard and reports.</li>
+<li><strong>Testing</strong> (Ex. 6, 7, 8) applied unit, integration, white-box and black-box techniques. All 156 automated tests and all 15 end-to-end browser checks pass with 93% code coverage.</li>
+</ul>
+<p>The product meets its objectives (OBJ-1 to OBJ-8). It can be installed and run on a laptop, demonstrated in the practical examination and explained using the accompanying documentation.</p>
+<h2>9. Future Enhancements</h2>
+<ol>
+<li><strong>Online payments</strong> (Razorpay / Stripe test mode) with automatic confirmation on successful payment, plus refunds on cancellation.</li>
+<li><strong>E-mail / SMS notifications</strong> for booking, approval, rejection and reminders before the course starts.</li>
+<li><strong>Waiting list:</strong> when a full course has a cancellation, automatically offer the seat to the first student in the queue.</li>
+<li><strong>Instructor portal</strong> to view enrolled students, take attendance and upload materials.</li>
+<li><strong>Course ratings and reviews</strong>, and personalised recommendations based on history.</li>
+<li><strong>Certificates</strong> generated as PDF after course completion.</li>
+<li><strong>Analytics dashboard</strong> with charts of demand trends and revenue forecasts.</li>
+<li><strong>REST API with token authentication</strong> and a mobile app (Flutter / React Native).</li>
+<li><strong>Social login (OAuth 2.0)</strong> and two-factor authentication for administrators.</li>
+<li><strong>Cloud deployment</strong> with Docker, CI/CD through GitHub Actions, HTTPS and automated database backups.</li>
+<li><strong>Multi-institute (multi-tenant)</strong> support and role-based permissions for several admin levels.</li>
+<li><strong>Accessibility audit (WCAG 2.1 AA)</strong> and multi-language support (English/Hindi).</li>
+</ol></body></html>

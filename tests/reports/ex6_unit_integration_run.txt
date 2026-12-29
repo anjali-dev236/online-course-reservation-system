@@ -1,0 +1,13 @@
+﻿============================= test session starts =============================
+platform win32 -- Python 3.11.9, pytest-9.2.0, pluggy-1.7.0
+rootdir: C:\Users\Anjali\softwear engineering\online-course-reservation-system
+configfile: pytest.ini
+plugins: cov-7.1.0
+collected 65 items
+
+tests\unit\test_unit.py .......................................          [ 60%]
+tests\integration\test_concurrency.py .                                  [ 61%]
+tests\integration\test_integration.py .................                  [ 87%]
+tests\integration\test_system.py ........                                [100%]
+
+======================= 65 passed in 179.60s (0:02:59) ========================
